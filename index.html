@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .bulbs i::before{content:'';position:absolute;top:-4px;left:3px;width:6px;height:5px;background:#3a4257;border-radius:2px}
 @keyframes blink{50%{opacity:.4;box-shadow:none}}
 
-#head{position:absolute;top:64px;left:0;right:0;text-align:center;padding:0 16px;z-index:140}
+#head{position:absolute;top:clamp(84px,14vh,130px);left:0;right:0;text-align:center;padding:0 16px;z-index:140}
 h1{font:700 clamp(36px,6.5vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;margin:0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 #head p{margin:6px auto 16px;max-width:34em;color:#d6e6f8;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 #call{background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #8f1424,0 12px 30px rgba(0,0,0,.35);transition:transform .2s,opacity .3s;min-height:48px}
@@ -160,7 +160,6 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 .front svg{width:80cqw;height:80cqw}
 #pick{inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:14px;padding:16px;background:rgba(6,14,34,.6);text-align:center;overflow:auto}
 #pick h3{margin:0;font:700 clamp(30px,5.5vw,46px)/1.05 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
-#pickSub{margin:0;color:#e3eefb;font-size:17px;max-width:30em;min-height:1.5em}
 .big{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2.2vw,24px);max-width:920px}
 .bc{width:clamp(128px,19vw,200px);aspect-ratio:5/7;border:0;padding:0;background:none;perspective:900px;container-type:inline-size;cursor:default;border-radius:9%;transition:opacity .5s,filter .5s,transform .5s}
 .big.ready .bc{cursor:pointer}
@@ -172,7 +171,6 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 #hearts{inset:0;pointer-events:none;z-index:22}
 #hearts i{position:absolute;bottom:30%;width:26px;height:26px;animation:up 2.4s ease-out forwards}
 @keyframes up{from{transform:translateY(0) scale(.4);opacity:1}to{transform:translate(var(--x),-55vh) scale(1.2);opacity:0}}
-#again{margin-top:4px;background:#fff;color:#8a3a12;border:0;border-radius:999px;padding:13px 26px;min-height:48px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #b45a22}
 
 @media(prefers-reduced-motion:reduce){#snow{display:none}.pg *,.bulbs i,.flames path,.flick,.ib,.deer *,#mist,.aurora,#stars i,#spark i,#door,#aurora{animation:none!important}}
 @media(max-width:600px){#moon{top:31%;right:7%;width:44px}}
@@ -244,8 +242,6 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
  <div id="ground"><div id="spark"></div></div>
 
  <div id="head">
-  <h1>Il pinguino di Natale</h1>
-  <p>Al Polo Nord c'è un pinguino con un biglietto rosso. Dice che è per te.</p>
   <button id="call" type="button">Chiama pinguino</button>
  </div>
 
@@ -371,9 +367,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
  </div>
  <div id="pick" hidden>
   <h3 id="pickH">Scegli il tuo animaletto</h3>
-  <p id="pickSub"></p>
   <div class="big" id="big"></div>
-  <div><button id="again" type="button" hidden>Ricomincia</button></div>
  </div>
  <div id="hearts" aria-hidden="true"></div>
 </section>
@@ -632,14 +626,15 @@ async function enterIgloo(){
  italk('In ognuna di queste carte c\'è un animaletto.');
  await wait(2600);
  italk('Scegline uno da aprire oggi nel calendario!');
- await wait(2400);
+ await wait(2600);
+ italk('Mi dispiace, ma non puoi scegliere me!');
+ await wait(2600);
  italk('');
  revealCards();
 }
 
 async function revealCards(){
  $('#pickH').textContent='Scegli il tuo animaletto';
- $('#pickSub').textContent='Quello che scegli lo apri oggi nel calendario.';
  pk.hidden=false;
  await Promise.all(bcs.map((b,i)=>{
   const a=tcs[i].getBoundingClientRect(),t=b.getBoundingClientRect();
@@ -657,26 +652,12 @@ async function choose(i){
  if(!bigEl.classList.contains('ready'))return;
  bigEl.classList.remove('ready');
  bcs.forEach((b,j)=>{b.disabled=true;b.classList.toggle('chosen',j===i);b.classList.toggle('dim',j!==i)});
- $('#pickH').textContent='Ottima scelta!';
- $('#pickSub').innerHTML='';
- const em=document.createElement('b');em.textContent=AN[i][1];
- $('#pickSub').append('Oggi nel calendario apri ',em,'.');
+ await wait(1300);
+ await anim(pk,[{opacity:1},{opacity:0}],{duration:600});
+ pk.hidden=true;
+ italk('Ottima scelta! Fammi sapere se ti piace.');
  $('#hearts').innerHTML=Array.from({length:14},(_,k)=>`<i style="left:${rnd(25,75)}%;--x:${rnd(-140,140)}px;animation-delay:${k*.1}s"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></i>`).join('');
- await wait(1200);
- $('#again').hidden=false;$('#again').focus();
 }
-
-$('#again').addEventListener('click',()=>{
- [hm,scene,fade,tk,btn,ip,ipw,...bcs].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
- bcs.forEach((b,i)=>{b.classList.remove('flip','chosen','dim');b.disabled=true;b.setAttribute('aria-label','Carta coperta '+(i+1))});bigEl.classList.remove('ready');
- tcs.forEach(c=>c.classList.remove('gone'));pk.hidden=true;$('#again').hidden=true;italk('');ipw.style.visibility='';
- pos='translate(0px,0px) scale(1)';
- inside.hidden=true;$('#stage').hidden=false;fade.hidden=true;layer.hidden=true;
- $('#hearts').innerHTML='';
- btn.hidden=false;btn.classList.remove('free');btn.style.left=btn.style.top='';slot.append(btn);
- fleeing=false;dodges=0;card.style.visibility='';talk('');
- call.classList.remove('gone');busy=false;call.focus();
-});
 }
 </script>
 </body>
