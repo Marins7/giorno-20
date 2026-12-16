@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Il pinguino di Natale</title>
-<meta name="claude:search" content="Una scena natalizia notturna e realistica al Polo, con aurora boreale, montagne di ghiaccio, abeti innevati e tanti pinguini imperatore con i loro pulcini. In primo piano un pinguino con il cappello di Babbo Natale stringe nella pinna un biglietto rosso. Premendo Chiama pinguino consegna un biglietto vincente, ma il bottone per riscattarlo scappa dal cursore e alla fine il pinguino ti porta nel suo igloo rotondo arredato, con caminetto, divano, due renne e un tavolino dove scegliere una di sei carte coperte. Ricorda una cartolina di Natale animata.">
+<meta name="claude:search" content="Una scena natalizia notturna e realistica al Polo, con aurora boreale, montagne di ghiaccio, abeti innevati e tanti pinguini imperatore con i loro pulcini. In primo piano un pinguino con il cappello di Babbo Natale stringe nella pinna un biglietto rosso. Premendo Chiama pinguino consegna un biglietto vincente, ma il bottone per riscattarlo scappa dal cursore e alla fine il pinguino ti porta nel suo igloo rotondo arredato, con caminetto, divano, due renne e un tavolino con quattro carte: si sceglie un animaletto (scimmia, koala, mucca o giraffa) da aprire oggi nel calendario dell'avvento. Ricorda una cartolina di Natale animata.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -149,25 +149,30 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 #ip{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%}
 #isay{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(260px,72vw);background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.3;padding:10px 14px;border-radius:16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .3s cubic-bezier(.2,1.4,.4,1);z-index:2}
 #isay::after{content:'';position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
-.cards{position:absolute;left:50%;top:7%;width:54%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7% 8%;transform:translateX(-50%) perspective(900px) rotateX(46deg)}
+.cards{position:absolute;left:50%;top:9%;width:30%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6% 16%;transform:translateX(-50%) perspective(900px) rotateX(46deg)}
 .cardb{display:block;aspect-ratio:5/7;border:0;padding:0;background:none;cursor:default;perspective:700px;container-type:inline-size;border-radius:8%}
-.cards.ready .cardb{cursor:pointer}
 .cin{position:relative;display:block;width:100%;height:100%;transition:transform .75s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
-.cards.ready .cardb:hover .cin,.cards.ready .cardb:focus-visible .cin{transform:translateY(-8%)}
 .cardb.flip .cin{transform:rotateY(180deg)}
 .back,.front{position:absolute;inset:0;border-radius:9%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 8px rgba(60,20,0,.4);display:grid;place-items:center}
 .back{background:radial-gradient(circle,#d62839 0 30%,transparent 31%),repeating-linear-gradient(45deg,#b3202c 0 5px,#8f1822 5px 10px);border:2px solid #fff;color:#ffc94a;font-size:42cqw;line-height:1}
-.cards.ready .back{box-shadow:0 0 0 2px #ffc94a,0 0 16px #ffc94a}
-.front{transform:rotateY(180deg);background:#fff8ee;border:2px solid #d62839;color:#d62839;font-weight:800;font-size:15cqw;line-height:1.1;text-align:center;align-content:center;gap:4cqw}
-.front svg{width:42cqw;height:42cqw}
-#smack{left:50%;top:27%;transform:translateX(-50%);z-index:8;font:700 clamp(44px,9vw,64px)/1 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 4px 0 var(--red);animation:smack .6s cubic-bezier(.2,1.6,.4,1)}
-@keyframes smack{from{transform:translateX(-50%) scale(.2) rotate(-20deg);opacity:0}}
-#hearts{inset:0;pointer-events:none;z-index:8}
-#hearts i{position:absolute;bottom:40%;width:26px;height:26px;animation:up 2.4s ease-out forwards}
+.cardb.gone{visibility:hidden}
+.front{transform:rotateY(180deg);background:#fff8ee;border:3px solid #d62839;color:#8a1520;font-weight:800;font-size:13cqw;line-height:1.1;text-align:center;align-content:center;gap:2cqw}
+.front svg{width:80cqw;height:80cqw}
+#pick{inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:14px;padding:16px;background:rgba(6,14,34,.6);text-align:center;overflow:auto}
+#pick h3{margin:0;font:700 clamp(30px,5.5vw,46px)/1.05 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#pickSub{margin:0;color:#e3eefb;font-size:17px;max-width:30em;min-height:1.5em}
+.big{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2.2vw,24px);max-width:920px}
+.bc{width:clamp(128px,19vw,200px);aspect-ratio:5/7;border:0;padding:0;background:none;perspective:900px;container-type:inline-size;cursor:default;border-radius:9%;transition:opacity .5s,filter .5s,transform .5s}
+.big.ready .bc{cursor:pointer}
+.big.ready .bc:hover,.big.ready .bc:focus-visible{transform:translateY(-6px) rotate(-1.5deg)}
+.bc.flip .cin{transform:rotateY(180deg)}
+.bc.dim{opacity:.7;filter:grayscale(.85) brightness(.6);transform:scale(.9)}
+.bc.chosen{transform:scale(1.1)}
+.bc.chosen .front{box-shadow:0 0 0 4px #ffc94a,0 0 34px #ffc94a}
+#hearts{inset:0;pointer-events:none;z-index:22}
+#hearts i{position:absolute;bottom:30%;width:26px;height:26px;animation:up 2.4s ease-out forwards}
 @keyframes up{from{transform:translateY(0) scale(.4);opacity:1}to{transform:translate(var(--x),-55vh) scale(1.2);opacity:0}}
-#done{left:50%;top:4%;transform:translateX(-50%);z-index:9;width:max-content;max-width:92vw;text-align:center;background:rgba(70,25,8,.85);color:#fff;padding:14px 22px 18px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-#done p{margin:0 0 4px;font-size:18px}
-#again{margin-top:8px;background:#fff;color:#8a3a12;border:0;border-radius:999px;padding:13px 26px;min-height:48px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #b45a22}
+#again{margin-top:4px;background:#fff;color:#8a3a12;border:0;border-radius:999px;padding:13px 26px;min-height:48px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #b45a22}
 
 @media(prefers-reduced-motion:reduce){#snow{display:none}.pg *,.bulbs i,.flames path,.flick,.ib,.deer *,#mist,.aurora,#stars i,#spark i,#door,#aurora{animation:none!important}}
 @media(max-width:600px){#moon{top:31%;right:7%;width:44px}}
@@ -364,9 +369,13 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <div class="cards" id="cards"></div>
  </div>
  </div>
+ <div id="pick" hidden>
+  <h3 id="pickH">Scegli il tuo animaletto</h3>
+  <p id="pickSub"></p>
+  <div class="big" id="big"></div>
+  <div><button id="again" type="button" hidden>Ricomincia</button></div>
+ </div>
  <div id="hearts" aria-hidden="true"></div>
- <div id="smack" hidden>Smack!</div>
- <div id="done" hidden><p><b>Bacino riscattato.</b> Buon Natale!</p><button id="again" type="button">Ricomincia</button></div>
 </section>
 
 <script>
@@ -415,11 +424,40 @@ const F=[[7,34,.5],[19,35,.45],[30,33,.5],[61,35,.45],[66,34,.35],[4,21,.75],[15
 $('#flock').innerHTML=F.map(([l,b,s],i)=>`<svg class="peng pg" viewBox="0 0 100 120" style="left:${l}%;bottom:${b}%;--s:${s};z-index:${100-b};${vars()}">${peng(SC[i%5])}</svg>`).join('');
 const hs0=document.getElementById('hs');hs0.innerHTML=peng('#1f7a4d',1,'card');hs0.style.cssText=vars();
 $('#ip').innerHTML=peng('#1f7a4d',1,'');$('#ip').style.cssText=vars();
-$('#cards').innerHTML=Array.from({length:6},(_,i)=>`<button class="cardb" type="button" disabled aria-label="Carta ${i+1}"><span class="cin"><span class="back">★</span><span class="front">UN<br>BACINO<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg></span></span></button>`).join('');
-const cardsEl=$('#cards'),cbs=[...cardsEl.children],ipw=$('#ipw'),ip=$('#ip'),isay=$('#isay');
+const AN=[
+ ['Scimmia','la scimmia',`<circle cx="18" cy="50" r="14" fill="#7a4a2a"/><circle cx="18" cy="50" r="8" fill="#f2c9a0"/><circle cx="82" cy="50" r="14" fill="#7a4a2a"/><circle cx="82" cy="50" r="8" fill="#f2c9a0"/>
+  <circle cx="50" cy="50" r="34" fill="#8b5a33"/><path d="M45 18Q50 6 55 18M55 18Q60 10 63 20" stroke="#8b5a33" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M50 36C44 26 28 28 28 42C28 50 32 54 34 58C30 64 30 78 50 82C70 78 70 64 66 58C68 54 72 50 72 42C72 28 56 26 50 36Z" fill="#f2c9a0"/>
+  <circle cx="40" cy="46" r="4.2" fill="#2a1a10"/><circle cx="41.3" cy="44.7" r="1.3" fill="#fff"/><circle cx="60" cy="46" r="4.2" fill="#2a1a10"/><circle cx="61.3" cy="44.7" r="1.3" fill="#fff"/>
+  <ellipse cx="46" cy="61" rx="1.8" ry="2.4" fill="#5a3a20"/><ellipse cx="54" cy="61" rx="1.8" ry="2.4" fill="#5a3a20"/>
+  <path d="M40 69Q50 78 60 69" stroke="#5a3a20" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="34" cy="64" r="3.5" fill="#ff8fa3" opacity=".55"/><circle cx="66" cy="64" r="3.5" fill="#ff8fa3" opacity=".55"/>`],
+ ['Koala','il koala',`<circle cx="20" cy="36" r="18" fill="#8e959e"/><circle cx="20" cy="36" r="11" fill="#eceef1"/><circle cx="80" cy="36" r="18" fill="#8e959e"/><circle cx="80" cy="36" r="11" fill="#eceef1"/>
+  <ellipse cx="50" cy="57" rx="34" ry="31" fill="#a6adb6"/><ellipse cx="50" cy="78" rx="15" ry="8" fill="#cfd3d9"/>
+  <circle cx="37" cy="52" r="3.8" fill="#1d2228"/><circle cx="38.2" cy="50.8" r="1.2" fill="#fff"/><circle cx="63" cy="52" r="3.8" fill="#1d2228"/><circle cx="64.2" cy="50.8" r="1.2" fill="#fff"/>
+  <ellipse cx="50" cy="63" rx="9" ry="12" fill="#2b2f36"/><ellipse cx="47" cy="58" rx="2" ry="3" fill="#fff" opacity=".35"/>
+  <path d="M44 78Q50 82 56 78" stroke="#2b2f36" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="3.5" fill="#ff8fa3" opacity=".5"/><circle cx="70" cy="64" r="3.5" fill="#ff8fa3" opacity=".5"/>`],
+ ['Mucca','la mucca',`<path d="M32 24Q24 12 30 6Q33 15 39 21Z" fill="#eadcbf"/><path d="M68 24Q76 12 70 6Q67 15 61 21Z" fill="#eadcbf"/>
+  <ellipse cx="16" cy="40" rx="13" ry="7" fill="#fff" stroke="#2a2a2a" stroke-width="1.5" transform="rotate(-20 16 40)"/><ellipse cx="17" cy="40" rx="7" ry="3.5" fill="#f4a6b4" transform="rotate(-20 17 40)"/>
+  <ellipse cx="84" cy="40" rx="13" ry="7" fill="#fff" stroke="#2a2a2a" stroke-width="1.5" transform="rotate(20 84 40)"/><ellipse cx="83" cy="40" rx="7" ry="3.5" fill="#f4a6b4" transform="rotate(20 83 40)"/>
+  <ellipse cx="50" cy="48" rx="30" ry="31" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/>
+  <path d="M27 34Q35 22 45 31Q41 42 29 41Z" fill="#2a2a2a"/><ellipse cx="68" cy="52" rx="7" ry="5" fill="#2a2a2a"/><path d="M44 20Q50 13 56 20" stroke="#2a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="40" cy="46" r="4" fill="#1b1b1b"/><circle cx="41.3" cy="44.7" r="1.3" fill="#fff"/><circle cx="60" cy="46" r="4" fill="#1b1b1b"/><circle cx="61.3" cy="44.7" r="1.3" fill="#fff"/>
+  <ellipse cx="50" cy="72" rx="24" ry="16" fill="#f4a6b4"/><ellipse cx="42" cy="71" rx="3" ry="4" fill="#b85a6e"/><ellipse cx="58" cy="71" rx="3" ry="4" fill="#b85a6e"/><path d="M44 81Q50 84 56 81" stroke="#b85a6e" stroke-width="2" fill="none" stroke-linecap="round"/>`],
+ ['Giraffa','la giraffa',`<path d="M39 22V9M61 22V9" stroke="#d29a3a" stroke-width="5" stroke-linecap="round"/><circle cx="39" cy="8" r="5" fill="#8a5a1e"/><circle cx="61" cy="8" r="5" fill="#8a5a1e"/>
+  <ellipse cx="22" cy="36" rx="12" ry="6" fill="#f2c14e" transform="rotate(-25 22 36)"/><ellipse cx="78" cy="36" rx="12" ry="6" fill="#f2c14e" transform="rotate(25 78 36)"/>
+  <path d="M38 70L35 100H65L62 70Z" fill="#f2c14e"/><path d="M40 82l7-3 4 6-5 5-6-2zM55 92l6-2 3 6h-9z" fill="#c8802e"/>
+  <ellipse cx="50" cy="43" rx="24" ry="26" fill="#f2c14e"/>
+  <path d="M33 30l7-5 5 5-3 7-7 0zM58 24l7 1 1 7-6 3-4-5zM62 44l6-2 2 6-5 3z" fill="#c8802e"/>
+  <ellipse cx="50" cy="61" rx="17" ry="12" fill="#f8dc94"/>
+  <circle cx="40" cy="42" r="4" fill="#2a1a10"/><circle cx="41.3" cy="40.7" r="1.3" fill="#fff"/><circle cx="60" cy="42" r="4" fill="#2a1a10"/><circle cx="61.3" cy="40.7" r="1.3" fill="#fff"/>
+  <path d="M35 37l-3-3M38 36l-1-4M65 37l3-3M62 36l1-4" stroke="#2a1a10" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="44" cy="59" r="2" fill="#8a5a1e"/><circle cx="56" cy="59" r="2" fill="#8a5a1e"/><path d="M43 66Q50 71 57 66" stroke="#8a5a1e" stroke-width="2" fill="none" stroke-linecap="round"/>`]];
+$('#cards').innerHTML=AN.map(()=>`<span class="cardb"><span class="cin"><span class="back">★</span></span></span>`).join('');
+$('#big').innerHTML=AN.map(([n],i)=>`<button class="bc" type="button" disabled aria-label="Carta coperta ${i+1}"><span class="cin"><span class="back">★</span><span class="front"><svg viewBox="0 0 100 100" aria-hidden="true">${AN[i][2]}</svg>${n}</span></span></button>`).join('');
+const cardsEl=$('#cards'),tcs=[...cardsEl.children],bigEl=$('#big'),bcs=[...bigEl.children],ipw=$('#ipw'),ip=$('#ip'),isay=$('#isay'),pk=$('#pick');
 const italk=t=>{isay.textContent=t;isay.hidden=!t};
-const cardsOn=on=>{cardsEl.classList.toggle('ready',on);cbs.forEach(b=>b.disabled=!on)};
-cbs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+bcs.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+
 const flock=[...document.querySelectorAll('.peng')];
 async function pace(el){
  let x=0;
@@ -589,40 +627,52 @@ async function enterIgloo(){
  await anim(ipw,[{transform:`translate(${dx}px,${dy}px) scale(.72)`,opacity:0},{transform:`translate(${dx*.93}px,${dy*.93}px) scale(.74)`,opacity:1,offset:.1},{transform:'none',opacity:1}],{duration:Math.max(2400,Math.hypot(dx,dy)*7),easing:'linear'});
  ip.classList.remove('walk');
  await anim(ipw,[{transform:'none'},{transform:'translateY(-22%)',offset:.45},{transform:'translateY(5%)'}],{duration:650,easing:'ease-out'});
- italk('Benvenuto nel mio igloo!');
- await wait(2000);
- italk('Siediti qui. Scegli una carta!');
- cardsOn(true);cbs[0].focus({preventScroll:true});
+ italk('Ho qualcosa di meglio da offrirti!');
+ await wait(2400);
+ italk('In ognuna di queste carte c\'è un animaletto.');
+ await wait(2600);
+ italk('Scegline uno da aprire oggi nel calendario!');
+ await wait(2400);
+ italk('');
+ revealCards();
 }
 
-async function pick(b){
- if(!cardsEl.classList.contains('ready'))return;
- cardsOn(false);italk('');
- b.classList.add('flip');
- await wait(1000);
- italk('Ma guarda che fortuna!');
- await wait(1600);
- for(const o of cbs)if(o!==b){o.classList.add('flip');await wait(260)}
- await wait(500);
- italk('Hehe… erano tutte uguali.');
- await wait(2200);italk('');
- kiss();
+async function revealCards(){
+ $('#pickH').textContent='Scegli il tuo animaletto';
+ $('#pickSub').textContent='Quello che scegli lo apri oggi nel calendario.';
+ pk.hidden=false;
+ await Promise.all(bcs.map((b,i)=>{
+  const a=tcs[i].getBoundingClientRect(),t=b.getBoundingClientRect();
+  return b.animate([{transform:`translate(${a.left+a.width/2-(t.left+t.width/2)}px,${a.top+a.height/2-(t.top+t.height/2)}px) scale(${(a.width/t.width).toFixed(3)})`,opacity:.6},{transform:'none',opacity:1}],{duration:R?1:750,delay:R?0:i*120,easing:'cubic-bezier(.2,1.2,.4,1)',fill:'backwards'}).finished;
+ }));
+ tcs.forEach(c=>c.classList.add('gone'));
+ await wait(300);
+ for(const b of bcs){b.classList.add('flip');await wait(280)}
+ await wait(600);
+ bcs.forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-label',AN[i][0])});
+ bigEl.classList.add('ready');bcs[0].focus({preventScroll:true});
 }
 
-async function kiss(){
- await anim(ip,[{transform:'none'},{transform:'scale(1.12) translateY(-3%) rotate(-3deg)'},{transform:'none'}],{duration:900});
- $('#smack').hidden=false;
- $('#hearts').innerHTML=Array.from({length:12},(_,i)=>`<i style="left:${rnd(30,70)}%;--x:${rnd(-120,120)}px;animation-delay:${i*.12}s"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></i>`).join('');
- await wait(900);
- $('#done').hidden=false;$('#again').focus();
+async function choose(i){
+ if(!bigEl.classList.contains('ready'))return;
+ bigEl.classList.remove('ready');
+ bcs.forEach((b,j)=>{b.disabled=true;b.classList.toggle('chosen',j===i);b.classList.toggle('dim',j!==i)});
+ $('#pickH').textContent='Ottima scelta!';
+ $('#pickSub').innerHTML='';
+ const em=document.createElement('b');em.textContent=AN[i][1];
+ $('#pickSub').append('Oggi nel calendario apri ',em,'.');
+ $('#hearts').innerHTML=Array.from({length:14},(_,k)=>`<i style="left:${rnd(25,75)}%;--x:${rnd(-140,140)}px;animation-delay:${k*.1}s"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></i>`).join('');
+ await wait(1200);
+ $('#again').hidden=false;$('#again').focus();
 }
 
 $('#again').addEventListener('click',()=>{
- [hm,scene,fade,tk,btn,ip,ipw].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
- cbs.forEach(b=>b.classList.remove('flip'));cardsOn(false);italk('');ipw.style.visibility='';
+ [hm,scene,fade,tk,btn,ip,ipw,...bcs].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+ bcs.forEach((b,i)=>{b.classList.remove('flip','chosen','dim');b.disabled=true;b.setAttribute('aria-label','Carta coperta '+(i+1))});bigEl.classList.remove('ready');
+ tcs.forEach(c=>c.classList.remove('gone'));pk.hidden=true;$('#again').hidden=true;italk('');ipw.style.visibility='';
  pos='translate(0px,0px) scale(1)';
  inside.hidden=true;$('#stage').hidden=false;fade.hidden=true;layer.hidden=true;
- ['#smack','#done'].forEach(s=>$(s).hidden=true);$('#hearts').innerHTML='';
+ $('#hearts').innerHTML='';
  btn.hidden=false;btn.classList.remove('free');btn.style.left=btn.style.top='';slot.append(btn);
  fleeing=false;dodges=0;card.style.visibility='';talk('');
  call.classList.remove('gone');busy=false;call.focus();
