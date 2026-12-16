@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il pinguino di Natale</title>
+<meta name="claude:search" content="Una scena natalizia notturna sulla neve, piena di pinguini, con un pinguino al centro che porta il cappello di Babbo Natale e tiene in mano un biglietto rosso. Premendo Chiama pinguino arriva e consegna un biglietto vincente, ma il bottone per riscattarlo scappa dal cursore. Alla fine il pinguino si riprende il biglietto e ti porta nel suo igloo. Ricorda una cartolina di Natale animata o un piccolo scherzo interattivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#0b2347;--snow:#f2f7fd;--red:#d62839;--green:#1f7a4d;--gold:#ffc94a;--ink:#14213d}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+button{font-family:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+#stage{position:fixed;inset:0;overflow:hidden}
+#scene{position:relative;height:100dvh;min-height:540px;overflow:hidden;background:var(--sky)}
+#moon{position:absolute;top:13%;right:9%;width:clamp(46px,8vmin,80px);aspect-ratio:1;border-radius:50%;background:#fff4d6;box-shadow:0 0 40px 10px rgba(255,244,214,.25)}
+#stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+#hill{position:absolute;left:-15%;width:75%;bottom:30%;height:22%;border-radius:50%;background:#cfdff2}
+#hill2{position:absolute;right:-20%;width:70%;bottom:31%;height:18%;border-radius:50%;background:#dde9f7}
+#ground{position:absolute;inset:auto 0 0;height:40%;background:var(--snow);border-radius:50% 50% 0 0/12% 12% 0 0}
+
+#garland{position:absolute;top:0;left:0;right:0;height:60px;z-index:5}
+#garland svg{position:absolute;inset:0;width:100%;height:100%}
+#bulbs i{position:absolute;width:12px;height:18px;margin-top:2px;transform:translateX(-50%);border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 14px var(--c);animation:blink 1.4s ease-in-out infinite}
+#bulbs i::before{content:'';position:absolute;top:-4px;left:3px;width:6px;height:5px;background:#3a4257;border-radius:2px}
+@keyframes blink{50%{opacity:.35;box-shadow:none}}
+
+#head{position:absolute;top:64px;left:0;right:0;text-align:center;padding:0 16px;z-index:100}
+h1{font:700 clamp(36px,6.5vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;margin:0;color:#fff}
+#head p{margin:6px auto 16px;max-width:34em;color:#cfe0f5;font-size:16px}
+#call{background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #8f1424,0 12px 30px rgba(0,0,0,.35);transition:transform .2s,opacity .3s;min-height:48px}
+#call:hover{transform:translateY(-2px)}
+#call:active{transform:translateY(3px);box-shadow:0 3px 0 #8f1424}
+#call.gone{opacity:0;transform:scale(.85);pointer-events:none}
+
+.peng{position:absolute;width:calc(var(--s) * clamp(80px,14vmin,140px));transform:translateX(-50%) scaleX(var(--f));transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{50%{transform:translateX(-50%) scaleX(var(--f)) rotate(3deg)}}
+.peng.hop{animation:hop .45s ease-out 3}
+@keyframes hop{50%{transform:translate(-50%,-22%) scaleX(var(--f))}}
+
+#igloo{position:absolute;right:2%;bottom:27%;width:clamp(150px,26vmin,270px);z-index:70}
+#igloo svg{display:block;width:100%;height:auto}
+#door{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.75}}
+
+#hero{position:absolute;left:50%;bottom:7%;width:clamp(120px,24vmin,230px);transform:translateX(-50%);z-index:90}
+#hm{position:relative;transform-origin:50% 100%}
+#hs{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:idle 3s ease-in-out infinite}
+#hs.walk{animation:waddle .34s ease-in-out infinite alternate}
+@keyframes idle{50%{transform:rotate(2deg)}}
+@keyframes waddle{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-3%)}}
+#cardWig{transform-box:fill-box;transform-origin:center;animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(-8deg) scale(1.06)}}
+#say{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(250px,70vw);background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.3;padding:10px 14px;border-radius:16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+#say::after{content:'';position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+
+#snow{position:absolute;inset:0;pointer-events:none;z-index:95}
+#snow i{position:absolute;top:-10px;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.85;animation:fall var(--d) linear infinite}
+@keyframes fall{to{transform:translate(var(--x),105dvh)}}
+
+#layer{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(4,12,28,.55)}
+#ticket{position:relative;width:min(440px,100%);background:var(--red);color:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+#ticket::before,#ticket::after{content:'';position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#0a1f3f}
+#ticket::before{left:-14px}#ticket::after{right:-14px}
+.in{border:2px dashed rgba(255,255,255,.65);border-radius:12px;padding:26px 20px 22px}
+.in small{font-size:14px;color:#ffd6db;font-weight:700}
+.in svg{display:block;margin:10px auto 0;width:46px;height:46px}
+h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;margin:8px 0 4px}
+#slot{min-height:60px;display:grid;place-items:center;margin-top:16px}
+#redeem{background:#fff;color:var(--red);font-size:17px;font-weight:800;border:0;border-radius:999px;padding:14px 26px;min-height:48px;cursor:pointer;box-shadow:0 6px 0 #9c1426;white-space:nowrap}
+#redeem.free{position:fixed;z-index:3;transition:left .3s cubic-bezier(.3,1.5,.5,1),top .3s cubic-bezier(.3,1.5,.5,1)}
+#quip{min-height:24px;margin:12px 0 0;font-weight:700;color:#fff}
+
+#fade{position:fixed;inset:0;z-index:140;background:#5a2a12;opacity:0}
+#inside{position:fixed;inset:0;z-index:150;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;gap:4px;padding:24px;text-align:center;overflow:hidden;
+ background:repeating-radial-gradient(circle at 50% 115%,transparent 0 62px,rgba(255,225,190,.13) 62px 65px),radial-gradient(circle at 50% 65%,#ffb35c 0,#e0782e 32%,#7a3416 68%,#3d1a0b)}
+#ip{width:clamp(150px,32vmin,250px);height:auto;margin-bottom:22px;transform-origin:50% 100%;overflow:visible}
+#inside h2{color:#fff3e0;margin-top:10px}
+#inside p{margin:4px auto 0;max-width:30em;color:#ffe9d2;font-size:17px}
+#smack{position:absolute;left:50%;top:9%;transform:translateX(-50%);font:700 clamp(44px,9vw,64px)/1 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 4px 0 var(--red);animation:smack .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes smack{from{transform:translateX(-50%) scale(.2) rotate(-20deg);opacity:0}}
+#hearts{position:absolute;inset:0;pointer-events:none}
+#hearts i{position:absolute;bottom:40%;width:26px;height:26px;animation:up 2.4s ease-out forwards}
+@keyframes up{from{transform:translateY(0) scale(.4);opacity:1}to{transform:translate(var(--x),-55vh) scale(1.2);opacity:0}}
+#again{margin-top:18px;background:#fff;color:#8a3a12;border:0;border-radius:999px;padding:13px 26px;min-height:48px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #b45a22}
+
+@media(prefers-reduced-motion:reduce){#snow{display:none}.peng,#hs,#cardWig,#bulbs i,#stars i,#door{animation:none!important}}
+@media(max-width:600px){#moon{top:31%;right:7%;width:44px}}
+@media(max-height:620px){#head{top:56px}#head p{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="p" viewBox="0 0 100 120">
+   <ellipse cx="50" cy="116" rx="32" ry="5" fill="#000" opacity=".12"/>
+   <ellipse cx="36" cy="114" rx="11" ry="5" fill="#f4a024"/><ellipse cx="64" cy="114" rx="11" ry="5" fill="#f4a024"/>
+   <ellipse cx="14" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(18 14 72)"/>
+   <ellipse cx="86" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(-18 86 72)"/>
+   <ellipse cx="50" cy="66" rx="36" ry="46" fill="#1b2230"/>
+   <ellipse cx="50" cy="78" rx="25" ry="33" fill="#fff"/>
+   <path d="M28 38Q50 22 72 38Q72 57 50 57Q28 57 28 38Z" fill="#fff"/>
+   <circle cx="41" cy="40" r="4" fill="#1b2230"/><circle cx="59" cy="40" r="4" fill="#1b2230"/>
+   <circle cx="42.3" cy="38.6" r="1.3" fill="#fff"/><circle cx="60.3" cy="38.6" r="1.3" fill="#fff"/>
+   <path d="M44 47H56L50 55Z" fill="#f4a024"/>
+   <circle cx="33" cy="49" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="67" cy="49" r="3.5" fill="#ff8fa3" opacity=".7"/>
+   <path d="M22 60Q50 72 78 60V67Q50 79 22 67Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="h" viewBox="-8 -22 132 142">
+   <ellipse cx="50" cy="116" rx="32" ry="5" fill="#000" opacity=".14"/>
+   <ellipse cx="36" cy="114" rx="11" ry="5" fill="#f4a024"/><ellipse cx="64" cy="114" rx="11" ry="5" fill="#f4a024"/>
+   <ellipse cx="14" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(18 14 72)"/>
+   <ellipse cx="88" cy="52" rx="9" ry="23" fill="#1b2230" transform="rotate(40 88 52)"/>
+   <ellipse cx="50" cy="66" rx="36" ry="46" fill="#1b2230"/>
+   <ellipse cx="50" cy="78" rx="25" ry="33" fill="#fff"/>
+   <path d="M28 38Q50 22 72 38Q72 57 50 57Q28 57 28 38Z" fill="#fff"/>
+   <circle cx="41" cy="41" r="4" fill="#1b2230"/><circle cx="59" cy="41" r="4" fill="#1b2230"/>
+   <circle cx="42.3" cy="39.6" r="1.3" fill="#fff"/><circle cx="60.3" cy="39.6" r="1.3" fill="#fff"/>
+   <path d="M44 48H56L50 56Z" fill="#f4a024"/>
+   <circle cx="33" cy="50" r="3.5" fill="#ff8fa3" opacity=".8"/><circle cx="67" cy="50" r="3.5" fill="#ff8fa3" opacity=".8"/>
+   <path d="M22 60Q50 72 78 60V67Q50 79 22 67Z" fill="#1f7a4d"/>
+   <path d="M64 64h8v18h-8z" fill="#1f7a4d"/>
+   <path d="M26 23Q38 -8 80 -13Q72 4 75 23Z" fill="#d62839"/>
+   <circle cx="81" cy="-13" r="7" fill="#fff"/>
+   <rect x="21" y="19" width="58" height="12" rx="6" fill="#fff"/>
+  </symbol>
+  <symbol id="cardShape" viewBox="0 0 26 18">
+   <rect x=".75" y=".75" width="24.5" height="16.5" rx="3" fill="#d62839" stroke="#fff" stroke-width="1.5"/>
+   <path d="M5 7h16M5 11h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff4d6d"/></symbol>
+ </defs>
+</svg>
+
+<div id="stage"><main id="scene">
+ <div id="stars"></div>
+ <div id="moon"></div>
+ <div id="garland"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path id="wire" fill="none" stroke="#3a4257" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div id="bulbs"></div></div>
+ <div id="hill"></div><div id="hill2"></div>
+ <div id="ground"></div>
+
+ <div id="head">
+  <h1>Il pinguino di Natale</h1>
+  <p>Al Polo Nord c'è un pinguino con un biglietto rosso. Dice che è per te.</p>
+  <button id="call" type="button">Chiama pinguino</button>
+ </div>
+
+ <div id="igloo" aria-hidden="true">
+  <svg viewBox="0 0 200 122">
+   <path d="M10 120A90 90 0 0 1 190 120Z" fill="#eef6ff" stroke="#b9cde3" stroke-width="2"/>
+   <path d="M15 92H185M30 64H170M55 42H145" stroke="#b9cde3" stroke-width="2"/>
+   <path d="M60 120V92M110 120V92M160 120V92M45 92V64M95 92V64M145 92V64M80 64V42M120 64V42" stroke="#b9cde3" stroke-width="2"/>
+   <path d="M26 120V94A27 27 0 0 1 80 94V120Z" fill="#f7fbff" stroke="#b9cde3" stroke-width="2"/>
+   <path id="door" d="M37 120V98A16 16 0 0 1 69 98V120Z" fill="#ffb347"/>
+  </svg>
+ </div>
+
+ <div id="flock" aria-hidden="true"></div>
+
+ <div id="hero">
+  <div id="hm">
+   <div id="say" role="status" aria-live="polite" hidden></div>
+   <svg id="hs" viewBox="-8 -22 132 142" role="img" aria-label="Pinguino con cappello di Babbo Natale e un biglietto rosso in mano">
+    <use href="#h"/>
+    <g id="card"><g transform="rotate(12 107 25)"><use id="cardWig" href="#cardShape" x="94" y="16" width="26" height="18"/></g></g>
+   </svg>
+  </div>
+ </div>
+
+ <div id="snow" aria-hidden="true"></div>
+</main></div>
+
+<div id="layer" hidden>
+ <div id="ticket" role="dialog" aria-modal="true" aria-labelledby="win">
+  <div class="in">
+   <small>Biglietto ufficiale del Polo Nord</small>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="#ffc94a"/></svg>
+   <h2 id="win">HAI VINTO UN BACINO</h2>
+   <div id="slot"><button id="redeem" type="button">Premi per riscattare</button></div>
+   <p id="quip"></p>
+  </div>
+ </div>
+</div>
+
+<div id="fade" hidden></div>
+
+<section id="inside" hidden>
+ <div id="hearts" aria-hidden="true"></div>
+ <svg id="ip" viewBox="-8 -22 132 142" role="img" aria-label="Il pinguino nel suo igloo"><use href="#h"/><g transform="rotate(12 107 25)"><use href="#cardShape" x="94" y="16" width="26" height="18"/></g></svg>
+ <h2>Benvenuto nel mio igloo</h2>
+ <p>Il bacino non si riscatta con un bottone. Si riscatta qui, al calduccio.</p>
+ <div id="smack" hidden>Smack!</div>
+ <p id="done" hidden><b>Bacino riscattato.</b> Buon Natale!</p>
+ <div><button id="again" type="button" hidden>Ricomincia</button></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,R?Math.min(ms,300):ms));
+const anim=(el,kf,o)=>el.animate(kf,{duration:R?1:o.duration,easing:o.easing||'ease-in-out',fill:'forwards'}).finished;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+const F=[[8,33,.5,'#d62839',0],[21,35,.45,'#ffc94a',1],[33,32,.5,'#4cc9f0',0],[63,34,.45,'#d62839',1],
+ [5,20,.75,'#1f7a4d',0],[18,23,.7,'#d62839',1],[31,19,.72,'#ffc94a',0],[67,20,.7,'#4cc9f0',1],
+ [10,4,1,'#4cc9f0',0],[25,8,.92,'#d62839',1],[74,6,.95,'#ffc94a',1],[90,3,1.02,'#1f7a4d',0],[82,15,.45,'#ff8fa3',0]];
+$('#flock').innerHTML=F.map(([l,b,s,c,f],i)=>`<svg class="peng" viewBox="0 0 100 120" style="left:${l}%;bottom:${b}%;--s:${s};--f:${f?-1:1};color:${c};z-index:${100-b};animation-delay:${-(i*.37)%2.6}s"><use href="#p"/></svg>`).join('');
+$('#snow').innerHTML=Array.from({length:70},()=>`<i style="left:${rnd(0,100)}%;--d:${rnd(7,15)}s;--z:${rnd(2,6)}px;--x:${rnd(-30,30)}px;animation-delay:-${rnd(0,15)}s"></i>`).join('');
+$('#stars').innerHTML=Array.from({length:45},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(6,55)}%;animation-delay:-${rnd(0,3)}s"></i>`).join('');
+
+const yv=x=>8+24*Math.sin(Math.PI*((x*3)%1));
+let d='M0 8';for(let k=1;k<=300;k++){const x=k/300;d+=` L${x*1000} ${yv(x).toFixed(1)}`}
+$('#wire').setAttribute('d',d);
+const C=['#ff3b4e','#ffc94a','#3ddc84','#4cc9f0'],N=22;
+$('#bulbs').innerHTML=Array.from({length:N},(_,i)=>{const x=(i+.5)/N;return `<i style="left:${x*100}%;top:${yv(x).toFixed(1)}px;--c:${C[i%4]};animation-delay:${(i%4)*.35}s"></i>`}).join('');
+
+const hero=$('#hero'),hm=$('#hm'),hs=$('#hs'),card=$('#card'),say=$('#say'),call=$('#call'),layer=$('#layer'),tk=$('#ticket'),btn=$('#redeem'),quip=$('#quip'),scene=$('#scene'),door=$('#door'),inside=$('#inside'),fade=$('#fade'),slot=$('#slot');
+let busy=false,pos='translate(0px,0px) scale(1)',dodges=0,last=0,fleeing=false;
+const talk=t=>{say.textContent=t;say.hidden=!t};
+async function moveTo(t,ms){hs.classList.add('walk');await anim(hm,[{transform:pos},{transform:t}],{duration:ms});pos=t;hs.classList.remove('walk')}
+const center=r=>[r.left+r.width/2,r.top+r.height/2];
+
+call.addEventListener('click',async()=>{
+ if(busy)return;busy=true;call.classList.add('gone');
+ document.querySelectorAll('.peng').forEach(p=>{p.classList.add('hop');setTimeout(()=>p.classList.remove('hop'),1400)});
+ talk('Arrivo!');
+ await moveTo('translate(0px,3%) scale(1.3)',1500);
+ talk('Questo è per te!');
+ await wait(1100);
+ talk('');
+ openTicket();
+});
+
+function openTicket(){
+ layer.hidden=false;dodges=0;fleeing=false;quip.textContent='';
+ const [cx,cy]=center(card.getBoundingClientRect()),[tx,ty]=center(tk.getBoundingClientRect());
+ card.style.visibility='hidden';
+ tk.animate([{transform:`translate(${cx-tx}px,${cy-ty}px) scale(.06) rotate(-25deg)`,opacity:.6},{transform:'none',opacity:1}],{duration:R?1:700,easing:'cubic-bezier(.2,1.3,.4,1)'});
+}
+
+const Q=['Ops! Troppo lento.','Quasi… ma no.','Il bottone è un po\' timido.','Ultimo tentativo?'];
+function dodge(e){
+ e.preventDefault();
+ if(fleeing)return;
+ const now=performance.now();if(now-last<200)return;last=now;
+ const r=btn.getBoundingClientRect();
+ if(btn.parentElement!==layer){layer.append(btn);btn.classList.add('free');btn.style.left=r.left+'px';btn.style.top=r.top+'px';void btn.offsetWidth}
+ dodges++;
+ const kb=!e.clientX&&!e.clientY,px=kb?r.left+r.width/2:e.clientX,py=kb?r.top+r.height/2:e.clientY;
+ if(dodges>4){flee(px,py);return}
+ quip.textContent=Q[dodges-1];
+ const W=innerWidth,H=innerHeight,m=12;let x,y,n=0;
+ do{x=m+Math.random()*(W-r.width-2*m);y=m+Math.random()*(H-r.height-2*m);n++}
+ while(n<40&&Math.hypot(x+r.width/2-px,y+r.height/2-py)<Math.min(W,H)*.35);
+ btn.style.left=x+'px';btn.style.top=y+'px';
+}
+btn.addEventListener('pointerenter',dodge);
+btn.addEventListener('pointerdown',dodge);
+btn.addEventListener('click',dodge);
+
+function flee(px,py){
+ fleeing=true;quip.textContent='Ciao ciao, bottone!';
+ const [cx,cy]=center(btn.getBoundingClientRect());
+ let vx=cx-px,vy=cy-py;const L=Math.hypot(vx,vy)||1;vx/=L;vy/=L;
+ if(Math.abs(vx)<.2&&Math.abs(vy)<.2)vx=1;
+ const D=Math.max(innerWidth,innerHeight)*1.4;
+ btn.animate([{transform:'none'},{transform:`translate(${vx*D}px,${vy*D-120}px) rotate(${vx>=0?720:-720}deg) scale(.6)`}],{duration:R?1:1000,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'})
+  .finished.then(()=>{btn.hidden=true;takeBack()});
+}
+
+async function takeBack(){
+ await wait(700);
+ quip.textContent='';
+ card.style.visibility='';
+ const [cx,cy]=center(card.getBoundingClientRect()),[tx,ty]=center(tk.getBoundingClientRect());
+ card.style.visibility='hidden';
+ await anim(tk,[{transform:'none',opacity:1},{transform:`translate(${cx-tx}px,${cy-ty}px) scale(.06) rotate(25deg)`,opacity:.6}],{duration:750,easing:'cubic-bezier(.6,0,.4,1)'});
+ layer.hidden=true;tk.getAnimations().forEach(a=>a.cancel());
+ card.style.visibility='';
+ talk('Ehm… questo me lo riprendo io.');
+ await wait(2000);
+ talk('E tu vieni con me, nel mio igloo!');
+ await wait(2000);talk('');
+ const h=hero.getBoundingClientRect(),dr=door.getBoundingClientRect();
+ const dx=dr.left+dr.width/2-(h.left+h.width/2),dy=dr.bottom-h.bottom;
+ await moveTo(`translate(${dx}px,${dy}px) scale(.4)`,2800);
+ await anim(hm,[{opacity:1},{opacity:0}],{duration:450});
+ const s=scene.getBoundingClientRect(),d2=door.getBoundingClientRect();
+ scene.style.transformOrigin=`${d2.left+d2.width/2-s.left}px ${d2.top+d2.height*.6-s.top}px`;
+ fade.hidden=false;
+ await Promise.all([anim(scene,[{transform:'scale(1)'},{transform:'scale(10)'}],{duration:1500,easing:'ease-in'}),anim(fade,[{opacity:0},{opacity:1}],{duration:1500,easing:'ease-in'})]);
+ inside.hidden=false;$('#stage').hidden=true;
+ await anim(fade,[{opacity:1},{opacity:0}],{duration:900});
+ fade.hidden=true;
+ await wait(1300);
+ kiss();
+}
+
+async function kiss(){
+ const ip=$('#ip');
+ await anim(ip,[{transform:'none'},{transform:'scale(1.15) translateY(-4%) rotate(-4deg)'},{transform:'none'}],{duration:900});
+ $('#smack').hidden=false;
+ $('#hearts').innerHTML=Array.from({length:12},(_,i)=>`<i style="left:${rnd(30,70)}%;--x:${rnd(-120,120)}px;animation-delay:${i*.12}s"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></i>`).join('');
+ await wait(900);
+ $('#done').hidden=false;$('#again').hidden=false;$('#again').focus();
+}
+
+$('#again').addEventListener('click',()=>{
+ [hm,scene,fade,tk,btn,$('#ip')].forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+ pos='translate(0px,0px) scale(1)';
+ inside.hidden=true;$('#stage').hidden=false;fade.hidden=true;layer.hidden=true;
+ ['#smack','#done','#again'].forEach(s=>$(s).hidden=true);$('#hearts').innerHTML='';
+ btn.hidden=false;btn.classList.remove('free');btn.style.left=btn.style.top='';slot.append(btn);
+ fleeing=false;dodges=0;card.style.visibility='';talk('');
+ call.classList.remove('gone');busy=false;call.focus();
+});
+}
+</script>
+</body>
+</html>
