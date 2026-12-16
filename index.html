@@ -53,24 +53,39 @@ h1{font:700 clamp(36px,6.5vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;m
 #call.gone{opacity:0;transform:scale(.85);pointer-events:none}
 
 .tree{position:absolute;transform:translateX(-50%);pointer-events:none}
-.peng{position:absolute;transform:translateX(-50%) scaleX(var(--f));transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
-.peng.p{width:calc(var(--s) * clamp(56px,9.5vmin,100px))}
-.peng.c{width:calc(var(--s) * clamp(42px,7vmin,74px))}
-@keyframes sway{50%{transform:translateX(-50%) scaleX(var(--f)) rotate(2.5deg)}}
-.peng.hop{animation:hop .45s ease-out 3}
-@keyframes hop{50%{transform:translate(-50%,-18%) scaleX(var(--f))}}
+.peng{position:absolute;width:calc(var(--s) * clamp(76px,12.5vmin,130px));transform:translateX(-50%);overflow:visible}
+.pg *{transform-box:view-box}
+.pg .bd{transform-origin:50px 114px;animation:breath 3.4s ease-in-out infinite var(--b)}
+.pg .ey{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite var(--b)}
+.pg .wl{transform-origin:20px 55px;animation:idleL var(--w) ease-in-out infinite var(--b)}
+.pg .wr{transform-origin:80px 55px;animation:idleR var(--w) ease-in-out infinite var(--b)}
+@keyframes breath{50%{transform:scale(1.01,1.025)}}
+@keyframes blink{0%,93%,97%,100%{transform:none}95%{transform:scaleY(.1)}}
+@keyframes idleL{0%,84%,92%,100%{transform:none}88%,96%{transform:rotate(22deg)}}
+@keyframes idleR{0%,84%,92%,100%{transform:none}88%,96%{transform:rotate(-22deg)}}
+.pg.walk .bd{animation:rock .56s ease-in-out infinite}
+.pg.walk .fl{animation:stepL .56s ease-in-out infinite}
+.pg.walk .fr{animation:stepR .56s ease-in-out infinite}
+.pg.walk .wl{animation:balL .56s ease-in-out infinite}
+.pg.walk .wr{animation:balR .56s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-6deg)}25%,75%{transform:translateY(-2.5px)}50%{transform:rotate(6deg)}}
+@keyframes stepL{0%,30%,70%,100%{transform:none}50%{transform:translateY(-4px)}}
+@keyframes stepR{20%,80%{transform:none}0%,100%{transform:translateY(-4px)}}
+@keyframes balL{0%,100%{transform:rotate(4deg)}50%{transform:rotate(18deg)}}
+@keyframes balR{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-4deg)}}
+.pg.ex .wl{animation:flapL .16s ease-in-out 8 alternate}
+.pg.ex .wr{animation:flapR .16s ease-in-out 8 alternate}
+@keyframes flapL{to{transform:rotate(30deg)}}
+@keyframes flapR{to{transform:rotate(-30deg)}}
 
 #igloo{position:absolute;right:1%;bottom:26%;width:clamp(170px,30vmin,330px);z-index:70}
 #igloo svg{display:block;width:100%;height:auto;overflow:visible}
 #door{animation:glow 2.6s ease-in-out infinite}
 @keyframes glow{50%{opacity:.8}}
 
-#hero{position:absolute;left:50%;bottom:1%;width:clamp(170px,34vmin,330px);transform:translateX(-50%);z-index:120}
+#hero{position:absolute;left:50%;bottom:1%;width:clamp(160px,30vmin,300px);transform:translateX(-50%);z-index:120}
 #hm{position:relative;transform-origin:50% 100%}
-#hs{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:idle 3.4s ease-in-out infinite}
-#hs.walk{animation:waddle .36s ease-in-out infinite alternate}
-@keyframes idle{50%{transform:rotate(1.5deg) scaleY(1.01)}}
-@keyframes waddle{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-2%)}}
+#hs{display:block;width:100%;height:auto;overflow:visible}
 #say{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(260px,72vw);background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.3;padding:10px 14px;border-radius:16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
 #say::after{content:'';position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
 @keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
@@ -109,7 +124,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 @keyframes up{from{transform:translateY(0) scale(.4);opacity:1}to{transform:translate(var(--x),-55vh) scale(1.2);opacity:0}}
 #again{margin-top:18px;background:#fff;color:#8a3a12;border:0;border-radius:999px;padding:13px 26px;min-height:48px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #b45a22}
 
-@media(prefers-reduced-motion:reduce){#snow{display:none}.peng,#hs,#bulbs i,#stars i,#spark i,#door,#aurora{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.pg *,#bulbs i,#stars i,#spark i,#door,#aurora{animation:none!important}}
 @media(max-width:600px){#moon{top:31%;right:7%;width:44px}}
 @media(max-height:620px){#head{top:56px}#head p{display:none}}
 </style>
@@ -137,53 +152,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <linearGradient id="gAur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ddc97" stop-opacity="0"/><stop offset=".3" stop-color="#3ddc97"/><stop offset=".65" stop-color="#4cc9f0"/><stop offset="1" stop-color="#9b5de5" stop-opacity="0"/></linearGradient>
   <clipPath id="igClip"><path d="M12 132A98 98 0 0 1 208 132Z"/></clipPath>
 
-  <g id="pCore">
-   <ellipse cx="60" cy="192" rx="42" ry="7" fill="#1d3557" opacity=".2"/>
-   <ellipse cx="47" cy="186" rx="11" ry="5" fill="#1e2228"/><ellipse cx="73" cy="186" rx="11" ry="5" fill="#1e2228"/>
-   <path d="M36 74C22 96 16 128 18 158C26 144 32 122 40 100Z" fill="url(#gFlip)"/>
-   <path d="M60 6C80 6 90 22 89 40C88 52 85 58 87 68C101 92 106 122 102 152C98 174 84 188 60 189C36 188 22 174 18 152C14 122 19 92 33 68C35 58 32 52 31 40C30 22 40 6 60 6Z" fill="url(#gBody)"/>
-   <path d="M60 56C75 58 84 72 88 94C93 124 91 158 80 176C72 185 48 185 40 176C29 158 27 124 32 94C36 72 45 58 60 56Z" fill="url(#gBelly)"/>
-   <ellipse cx="60" cy="74" rx="25" ry="17" fill="url(#gYellow)"/>
-   <path d="M36 46C32 54 33 63 40 69C41 61 41 53 39 46Z" fill="url(#gEar)"/>
-   <path d="M84 46C88 54 87 63 80 69C79 61 79 53 81 46Z" fill="url(#gEar)"/>
-   <path d="M46 110q4 3 8 0M62 120q4 3 8 0M50 136q4 3 8 0M66 146q4 3 8 0M44 158q4 3 8 0M58 100q4 3 8 0" fill="none" stroke="#9fb0c4" stroke-width=".8" opacity=".45"/>
-   <ellipse cx="50" cy="20" rx="12" ry="7" fill="#fff" opacity=".09"/>
-   <circle cx="48" cy="30" r="2.7" fill="#020305" stroke="#4a5566" stroke-width=".8"/><circle cx="48.8" cy="29.2" r=".9" fill="#fff"/>
-   <circle cx="72" cy="30" r="2.7" fill="#020305" stroke="#4a5566" stroke-width=".8"/><circle cx="72.8" cy="29.2" r=".9" fill="#fff"/>
-   <path d="M55 34Q60 31 65 34L61.5 60Q60 62 58.5 60Z" fill="#14181e"/>
-   <path d="M58.3 47Q60 46 61.7 47L60.8 57.5Q60 58.5 59.2 57.5Z" fill="#f07a3a" opacity=".92"/>
-   <path d="M57 35Q60 33.5 62 35" stroke="#4a5566" stroke-width=".7" fill="none"/>
-  </g>
-  <path id="flipR" d="M84 74C98 96 104 128 102 158C94 144 88 122 80 100Z" fill="url(#gFlip)"/>
-  <path id="flipUp" d="M84 70C98 62 111 48 120 30C125 36 123 48 116 60C107 74 97 86 88 98Z" fill="url(#gFlip)"/>
-  <g id="hat">
-   <path d="M34 12Q46 -30 98 -32Q88 -10 86 12Z" fill="url(#gHat)"/>
-   <path d="M52 2Q66 -18 92 -26" stroke="#ff7a84" stroke-width="2" fill="none" opacity=".45"/>
-   <circle cx="99" cy="-32" r="9" fill="url(#gFur)"/>
-   <rect x="30" y="7" width="60" height="15" rx="7.5" fill="url(#gFur)"/>
-   <path d="M34 18h52" stroke="#c4cfdb" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>
-  </g>
-  <g id="cardG" transform="translate(99 15) rotate(-14)">
-   <rect x="0" y="0" width="42" height="29" rx="3.5" fill="url(#gCard)" stroke="#fff" stroke-width="1.6"/>
-   <rect x="3" y="3" width="36" height="23" rx="2" fill="none" stroke="#ffd6db" stroke-width=".7" stroke-dasharray="2 1.5"/>
-   <text x="21" y="12.5" font-size="6.2" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,Arial,sans-serif">HAI VINTO</text>
-   <text x="21" y="21" font-size="6.2" font-weight="800" text-anchor="middle" fill="#ffc94a" font-family="Nunito,Arial,sans-serif">UN BACINO</text>
-  </g>
  </defs>
- <symbol id="p" viewBox="0 0 120 200"><use href="#pCore"/><use href="#flipR"/></symbol>
- <symbol id="c" viewBox="0 0 100 120">
-  <ellipse cx="50" cy="115" rx="30" ry="5" fill="#1d3557" opacity=".2"/>
-  <ellipse cx="40" cy="111" rx="8" ry="4" fill="#2a2e35"/><ellipse cx="60" cy="111" rx="8" ry="4" fill="#2a2e35"/>
-  <path d="M22 66C14 78 12 92 15 102C20 94 24 84 28 76Z" fill="#9aa2ab"/><path d="M78 66C86 78 88 92 85 102C80 94 76 84 72 76Z" fill="#8a929b"/>
-  <ellipse cx="50" cy="76" rx="31" ry="36" fill="url(#gDown)"/>
-  <path d="M24 70q3-4 6 0M66 64q3-4 6 0M34 92q3-4 6 0M58 98q3-4 6 0M46 80q3-4 6 0" stroke="#fff" stroke-width="1" fill="none" opacity=".6"/>
-  <circle cx="50" cy="34" r="23" fill="#16191e"/>
-  <path d="M33 35C33 23 44 21 50 29C56 21 67 23 67 35C67 47 59 53 50 53C41 53 33 47 33 35Z" fill="#f5f7f9"/>
-  <circle cx="43" cy="36" r="2.8" fill="#0b0d10"/><circle cx="43.8" cy="35.2" r=".9" fill="#fff"/>
-  <circle cx="57" cy="36" r="2.8" fill="#0b0d10"/><circle cx="57.8" cy="35.2" r=".9" fill="#fff"/>
-  <path d="M47 42L53 42L50 50Z" fill="#23272d"/>
- </symbol>
- <symbol id="h" viewBox="-4 -44 162 244"><use href="#pCore"/><use href="#hat"/></symbol>
  <symbol id="tree" viewBox="0 0 100 170">
   <ellipse cx="50" cy="166" rx="34" ry="5" fill="#1d3557" opacity=".2"/>
   <rect x="44" y="140" width="12" height="26" fill="#4a3224"/>
@@ -244,11 +213,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
  <div id="hero">
   <div id="hm">
    <div id="say" role="status" aria-live="polite" hidden></div>
-   <svg id="hs" viewBox="-4 -44 162 244" role="img" aria-label="Pinguino imperatore con il cappello di Babbo Natale che stringe nella pinna un biglietto rosso">
-    <use href="#h" x="-4" y="-44" width="162" height="244"/>
-    <g id="card"><use href="#cardG"/></g>
-    <use href="#flipUp"/>
-   </svg>
+   <svg id="hs" class="pg" viewBox="-8 -22 136 142" role="img" aria-label="Pinguino con il cappello di Babbo Natale che stringe nella pinna un biglietto rosso"></svg>
   </div>
  </div>
 
@@ -271,7 +236,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 
 <section id="inside" hidden>
  <div id="hearts" aria-hidden="true"></div>
- <svg id="ip" viewBox="-4 -44 162 244" role="img" aria-label="Il pinguino nel suo igloo"><use href="#h" x="-4" y="-44" width="162" height="244"/><use href="#cardG"/><use href="#flipUp"/></svg>
+ <svg id="ip" class="pg" viewBox="-8 -22 136 142" role="img" aria-label="Il pinguino nel suo igloo"></svg>
  <h2>Benvenuto nel mio igloo</h2>
  <p>Il bacino non si riscatta con un bottone. Si riscatta qui, al calduccio.</p>
  <div id="smack" hidden>Smack!</div>
@@ -292,10 +257,51 @@ $('#mtnSvg').innerHTML=`<path d="M0 420V250L110 190L220 245L340 150L460 235L570 
  P.map(([x,y,w])=>{const d=w*.18;return `<path d="M${x-w} 420L${x} ${y}L${x+d} 420Z" fill="url(#gMtn)"/><path d="M${x} ${y}L${x+w} 420L${x+d} 420Z" fill="url(#gMtnS)"/><path d="M${x} ${y}L${x-w*.28} ${y+75}L${x-w*.12} ${y+62}L${x} ${y+82}L${x+w*.1} ${y+60}L${x+w*.26} ${y+72}Z" fill="#fff" opacity=".9"/>`}).join('')+
  `<rect y="330" width="1600" height="90" fill="url(#gHaze)"/>`;
 
-const F=[[7,34,.5,'p',0],[19,35,.45,'p',1],[30,33,.5,'p',0],[61,35,.45,'p',1],[66,34,.42,'c',0],
- [4,21,.75,'p',0],[15,23,.7,'p',1],[22,20,.72,'c',0],[30,19,.72,'p',0],[68,20,.7,'p',1],
- [9,4,1,'p',0],[20,6,.9,'c',1],[28,8,.92,'p',1],[73,5,.95,'p',1],[83,12,.78,'c',0],[91,3,1.05,'p',0]];
-$('#flock').innerHTML=F.map(([l,b,s,t,f],i)=>`<svg class="peng ${t}" viewBox="${t=='p'?'0 0 120 200':'0 0 100 120'}" style="left:${l}%;bottom:${b}%;--s:${s};--f:${f?-1:1};z-index:${100-b};animation-delay:${-(i*.37)%3}s"><use href="#${t}"/></svg>`).join('');
+const SC=['#d62839','#ffc94a','#4cc9f0','#1f7a4d','#ff8fa3'];
+const peng=(scarf,hero,cardId)=>{
+ const wr=`<g class="wr"><ellipse cx="86" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(-18 86 72)"/></g>`;
+ return `<ellipse cx="50" cy="116" rx="32" ry="5" fill="#0d2240" opacity=".16"/>
+ <ellipse class="fl" cx="36" cy="114" rx="11" ry="5" fill="#f4a024"/><ellipse class="fr" cx="64" cy="114" rx="11" ry="5" fill="#f4a024"/>
+ <g class="bd">
+  <g class="wl"><ellipse cx="14" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(18 14 72)"/></g>
+  ${hero?'':wr}
+  <ellipse cx="50" cy="66" rx="36" ry="46" fill="#1b2230"/>
+  <ellipse cx="44" cy="40" rx="16" ry="12" fill="#fff" opacity=".06"/>
+  <ellipse cx="50" cy="78" rx="25" ry="33" fill="#fff"/>
+  <path d="M28 38Q50 22 72 38Q72 57 50 57Q28 57 28 38Z" fill="#fff"/>
+  <g class="ey"><circle cx="41" cy="40" r="4" fill="#1b2230"/><circle cx="42.3" cy="38.6" r="1.3" fill="#fff"/></g>
+  <g class="ey"><circle cx="59" cy="40" r="4" fill="#1b2230"/><circle cx="60.3" cy="38.6" r="1.3" fill="#fff"/></g>
+  <path d="M44 47H56L50 55Z" fill="#f4a024"/>
+  <circle cx="33" cy="49" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="67" cy="49" r="3.5" fill="#ff8fa3" opacity=".7"/>
+  <path d="M22 60Q50 72 78 60V67Q50 79 22 67Z" fill="${scarf}"/>
+  ${hero?`<path d="M64 64h8v18h-8z" fill="${scarf}"/>
+  <path d="M26 23Q38 -8 80 -13Q72 4 75 23Z" fill="url(#gHat)"/><circle cx="81" cy="-13" r="7" fill="url(#gFur)"/>
+  <rect x="21" y="19" width="58" height="12" rx="6" fill="url(#gFur)"/>
+  <g ${cardId?`id="${cardId}"`:''} transform="translate(92 18) rotate(-14)">
+   <rect width="30" height="21" rx="2.5" fill="url(#gCard)" stroke="#fff" stroke-width="1.3"/>
+   <rect x="2.2" y="2.2" width="25.6" height="16.6" rx="1.5" fill="none" stroke="#ffd6db" stroke-width=".5" stroke-dasharray="1.5 1"/>
+   <text x="15" y="9.3" font-size="4.6" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,Arial,sans-serif">HAI VINTO</text>
+   <text x="15" y="15.6" font-size="4.6" font-weight="800" text-anchor="middle" fill="#ffc94a" font-family="Nunito,Arial,sans-serif">UN BACINO</text>
+  </g>
+  <ellipse cx="88" cy="52" rx="9" ry="23" fill="#1b2230" transform="rotate(40 88 52)"/>`:''}
+ </g>`};
+const vars=()=>`--b:-${rnd(0,6).toFixed(2)}s;--w:${rnd(6,11).toFixed(1)}s`;
+const F=[[7,34,.5],[19,35,.45],[30,33,.5],[61,35,.45],[66,34,.35],[4,21,.75],[15,23,.7],[22,20,.5],[30,19,.72],[68,20,.7],[9,4,1],[20,6,.6],[28,8,.92],[73,5,.95],[83,12,.55],[91,3,1.05]];
+$('#flock').innerHTML=F.map(([l,b,s],i)=>`<svg class="peng pg" viewBox="0 0 100 120" style="left:${l}%;bottom:${b}%;--s:${s};z-index:${100-b};${vars()}">${peng(SC[i%5])}</svg>`).join('');
+const hs0=document.getElementById('hs');hs0.innerHTML=peng('#1f7a4d',1,'card');hs0.style.cssText=vars();
+$('#ip').innerHTML=peng('#1f7a4d',1,'');
+const flock=[...document.querySelectorAll('.peng')];
+async function pace(el){
+ let x=0;
+ for(;;){
+  await new Promise(r=>setTimeout(r,rnd(2500,7000)));
+  let d=rnd(25,60)*(Math.random()<.5?-1:1);if(Math.abs(x+d)>70)d=-d;
+  el.classList.add('walk');
+  await el.animate([{translate:`${x}px 0`},{translate:`${x+d}px 0`}],{duration:Math.abs(d)*45,fill:'forwards',easing:'linear'}).finished;
+  x+=d;el.classList.remove('walk');
+ }
+}
+if(!R)[6,13,3].forEach(i=>pace(flock[i]));
 $('#trees').innerHTML=[[3,34,1],[12,35.5,.75],[39,36,.6]].map(([l,b,s])=>`<svg class="tree" viewBox="0 0 100 170" style="left:${l}%;bottom:${b}%;width:calc(${s} * clamp(70px,11vmin,130px));z-index:${60-b|0}"><use href="#tree"/></svg>`).join('');
 $('#snow').innerHTML=Array.from({length:80},()=>`<i style="left:${rnd(0,100)}%;--d:${rnd(7,15)}s;--z:${rnd(2,7)}px;--x:${rnd(-30,30)}px;animation-delay:-${rnd(0,15)}s"></i>`).join('');
 $('#stars').innerHTML=Array.from({length:70},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(4,55)}%;animation-delay:-${rnd(0,3)}s"></i>`).join('');
@@ -315,9 +321,9 @@ const center=r=>[r.left+r.width/2,r.top+r.height/2];
 
 call.addEventListener('click',async()=>{
  if(busy)return;busy=true;call.classList.add('gone');
- document.querySelectorAll('.peng').forEach(p=>{p.classList.add('hop');setTimeout(()=>p.classList.remove('hop'),1400)});
+ flock.forEach(p=>{setTimeout(()=>{p.classList.add('ex');setTimeout(()=>p.classList.remove('ex'),1400)},rnd(0,400))});
  talk('Arrivo!');
- await moveTo('translate(0px,2%) scale(1.12)',1400);
+ await moveTo('translate(0px,2%) scale(1.15)',1700);
  talk('Questo è per te!');
  await wait(1100);
  talk('');
