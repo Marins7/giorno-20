@@ -5,70 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Il pinguino di Natale</title>
-<meta name="claude:search" content="Una scena natalizia notturna sulla neve, piena di pinguini, con un pinguino al centro che porta il cappello di Babbo Natale e tiene in mano un biglietto rosso. Premendo Chiama pinguino arriva e consegna un biglietto vincente, ma il bottone per riscattarlo scappa dal cursore. Alla fine il pinguino si riprende il biglietto e ti porta nel suo igloo. Ricorda una cartolina di Natale animata o un piccolo scherzo interattivo.">
+<meta name="claude:search" content="Una scena natalizia notturna e realistica al Polo, con aurora boreale, montagne di ghiaccio, abeti innevati e tanti pinguini imperatore con i loro pulcini. In primo piano un pinguino con il cappello di Babbo Natale stringe nella pinna un biglietto rosso. Premendo Chiama pinguino consegna un biglietto vincente, ma il bottone per riscattarlo scappa dal cursore e alla fine il pinguino ti porta nel suo igloo. Ricorda una cartolina di Natale animata.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sky:#0b2347;--snow:#f2f7fd;--red:#d62839;--green:#1f7a4d;--gold:#ffc94a;--ink:#14213d}
+:root{color-scheme:dark;--red:#d62839;--gold:#ffc94a;--ink:#14213d}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--sky);color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:#050b1f;color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
 button{font-family:inherit}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 #stage{position:fixed;inset:0;overflow:hidden}
-#scene{position:relative;height:100dvh;min-height:540px;overflow:hidden;background:var(--sky)}
-#moon{position:absolute;top:13%;right:9%;width:clamp(46px,8vmin,80px);aspect-ratio:1;border-radius:50%;background:#fff4d6;box-shadow:0 0 40px 10px rgba(255,244,214,.25)}
+#scene{position:relative;height:100dvh;min-height:540px;overflow:hidden;background:linear-gradient(#040a1c 0%,#0a1d3d 38%,#173b66 62%,#2c5b88 70%)}
+#aurora{position:absolute;left:-5%;right:-5%;top:6%;height:42%;filter:blur(16px);opacity:.6;animation:aur 14s ease-in-out infinite alternate;pointer-events:none}
+#aurora svg{width:100%;height:100%}
+@keyframes aur{to{transform:translateX(3%) skewX(-4deg);opacity:.42}}
 #stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+#stars i:nth-child(5n){width:3px;height:3px;box-shadow:0 0 6px #fff}
 @keyframes tw{50%{opacity:.25}}
-#hill{position:absolute;left:-15%;width:75%;bottom:30%;height:22%;border-radius:50%;background:#cfdff2}
-#hill2{position:absolute;right:-20%;width:70%;bottom:31%;height:18%;border-radius:50%;background:#dde9f7}
-#ground{position:absolute;inset:auto 0 0;height:40%;background:var(--snow);border-radius:50% 50% 0 0/12% 12% 0 0}
+#moon{position:absolute;top:12%;right:9%;width:clamp(46px,8vmin,84px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 62% 38%,rgba(150,140,110,.18) 0 9%,transparent 10%),radial-gradient(circle at 35% 62%,rgba(150,140,110,.16) 0 13%,transparent 14%),radial-gradient(circle at 40% 30%,#fffdf2,#efe4c4 70%,#d9caa0);
+ box-shadow:0 0 50px 14px rgba(255,244,214,.22),0 0 140px 50px rgba(160,200,255,.12)}
+#mtn{position:absolute;left:0;right:0;bottom:33%;height:30%;pointer-events:none}
+#mtn svg{display:block;width:100%;height:100%}
+.hill{position:absolute;border-radius:50%}
+#hill{left:-15%;width:75%;bottom:29%;height:20%;background:linear-gradient(#f1f7fe,#c9dcef 60%)}
+#hill2{right:-20%;width:72%;bottom:30%;height:17%;background:linear-gradient(#eef5fd,#cfe0f1 60%)}
+#ground{position:absolute;inset:auto 0 0;height:40%;border-radius:50% 50% 0 0/12% 12% 0 0;
+ background:radial-gradient(ellipse at 50% 0%,#ffffff 0,transparent 55%),linear-gradient(#e6f0fa,#f7fbff 35%,#dce8f5 80%,#cfdeef);box-shadow:inset 0 10px 24px rgba(120,150,190,.25)}
+#spark i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px #cfe8ff;animation:tw 2.4s ease-in-out infinite}
 
 #garland{position:absolute;top:0;left:0;right:0;height:60px;z-index:5}
 #garland svg{position:absolute;inset:0;width:100%;height:100%}
-#bulbs i{position:absolute;width:12px;height:18px;margin-top:2px;transform:translateX(-50%);border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 14px var(--c);animation:blink 1.4s ease-in-out infinite}
+#bulbs i{position:absolute;width:12px;height:18px;margin-top:2px;transform:translateX(-50%);border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c) 45%);box-shadow:0 0 16px var(--c);animation:blink 1.4s ease-in-out infinite}
 #bulbs i::before{content:'';position:absolute;top:-4px;left:3px;width:6px;height:5px;background:#3a4257;border-radius:2px}
-@keyframes blink{50%{opacity:.35;box-shadow:none}}
+@keyframes blink{50%{opacity:.4;box-shadow:none}}
 
-#head{position:absolute;top:64px;left:0;right:0;text-align:center;padding:0 16px;z-index:100}
-h1{font:700 clamp(36px,6.5vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;margin:0;color:#fff}
-#head p{margin:6px auto 16px;max-width:34em;color:#cfe0f5;font-size:16px}
+#head{position:absolute;top:64px;left:0;right:0;text-align:center;padding:0 16px;z-index:140}
+h1{font:700 clamp(36px,6.5vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;margin:0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+#head p{margin:6px auto 16px;max-width:34em;color:#d6e6f8;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 #call{background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #8f1424,0 12px 30px rgba(0,0,0,.35);transition:transform .2s,opacity .3s;min-height:48px}
 #call:hover{transform:translateY(-2px)}
 #call:active{transform:translateY(3px);box-shadow:0 3px 0 #8f1424}
 #call.gone{opacity:0;transform:scale(.85);pointer-events:none}
 
-.peng{position:absolute;width:calc(var(--s) * clamp(80px,14vmin,140px));transform:translateX(-50%) scaleX(var(--f));transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite}
-@keyframes sway{50%{transform:translateX(-50%) scaleX(var(--f)) rotate(3deg)}}
+.tree{position:absolute;transform:translateX(-50%);pointer-events:none}
+.peng{position:absolute;transform:translateX(-50%) scaleX(var(--f));transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
+.peng.p{width:calc(var(--s) * clamp(56px,9.5vmin,100px))}
+.peng.c{width:calc(var(--s) * clamp(42px,7vmin,74px))}
+@keyframes sway{50%{transform:translateX(-50%) scaleX(var(--f)) rotate(2.5deg)}}
 .peng.hop{animation:hop .45s ease-out 3}
-@keyframes hop{50%{transform:translate(-50%,-22%) scaleX(var(--f))}}
+@keyframes hop{50%{transform:translate(-50%,-18%) scaleX(var(--f))}}
 
-#igloo{position:absolute;right:2%;bottom:27%;width:clamp(150px,26vmin,270px);z-index:70}
-#igloo svg{display:block;width:100%;height:auto}
-#door{animation:glow 2.4s ease-in-out infinite}
-@keyframes glow{50%{opacity:.75}}
+#igloo{position:absolute;right:1%;bottom:26%;width:clamp(170px,30vmin,330px);z-index:70}
+#igloo svg{display:block;width:100%;height:auto;overflow:visible}
+#door{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.8}}
 
-#hero{position:absolute;left:50%;bottom:7%;width:clamp(120px,24vmin,230px);transform:translateX(-50%);z-index:90}
+#hero{position:absolute;left:50%;bottom:1%;width:clamp(170px,34vmin,330px);transform:translateX(-50%);z-index:120}
 #hm{position:relative;transform-origin:50% 100%}
-#hs{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:idle 3s ease-in-out infinite}
-#hs.walk{animation:waddle .34s ease-in-out infinite alternate}
-@keyframes idle{50%{transform:rotate(2deg)}}
-@keyframes waddle{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-3%)}}
-#cardWig{transform-box:fill-box;transform-origin:center;animation:wig 1.6s ease-in-out infinite}
-@keyframes wig{50%{transform:rotate(-8deg) scale(1.06)}}
-#say{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(250px,70vw);background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.3;padding:10px 14px;border-radius:16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+#hs{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:idle 3.4s ease-in-out infinite}
+#hs.walk{animation:waddle .36s ease-in-out infinite alternate}
+@keyframes idle{50%{transform:rotate(1.5deg) scaleY(1.01)}}
+@keyframes waddle{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-2%)}}
+#say{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(260px,72vw);background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.3;padding:10px 14px;border-radius:16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
 #say::after{content:'';position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
 @keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
 
-#snow{position:absolute;inset:0;pointer-events:none;z-index:95}
-#snow i{position:absolute;top:-10px;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.85;animation:fall var(--d) linear infinite}
+#snow{position:absolute;inset:0;pointer-events:none;z-index:130}
+#snow i{position:absolute;top:-10px;width:var(--z);height:var(--z);border-radius:50%;background:radial-gradient(#fff 40%,rgba(255,255,255,0));opacity:.9;animation:fall var(--d) linear infinite}
 @keyframes fall{to{transform:translate(var(--x),105dvh)}}
 
 #layer{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(4,12,28,.55)}
-#ticket{position:relative;width:min(440px,100%);background:var(--red);color:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+#ticket{position:relative;width:min(440px,100%);background:linear-gradient(135deg,#e5383b,#b5161f);color:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 #ticket::before,#ticket::after{content:'';position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#0a1f3f}
 #ticket::before{left:-14px}#ticket::after{right:-14px}
 .in{border:2px dashed rgba(255,255,255,.65);border-radius:12px;padding:26px 20px 22px}
@@ -82,18 +94,22 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 
 #fade{position:fixed;inset:0;z-index:140;background:#5a2a12;opacity:0}
 #inside{position:fixed;inset:0;z-index:150;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;gap:4px;padding:24px;text-align:center;overflow:hidden;
- background:repeating-radial-gradient(circle at 50% 115%,transparent 0 62px,rgba(255,225,190,.13) 62px 65px),radial-gradient(circle at 50% 65%,#ffb35c 0,#e0782e 32%,#7a3416 68%,#3d1a0b)}
-#ip{width:clamp(150px,32vmin,250px);height:auto;margin-bottom:22px;transform-origin:50% 100%;overflow:visible}
-#inside h2{color:#fff3e0;margin-top:10px}
-#inside p{margin:4px auto 0;max-width:30em;color:#ffe9d2;font-size:17px}
-#smack{position:absolute;left:50%;top:9%;transform:translateX(-50%);font:700 clamp(44px,9vw,64px)/1 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 4px 0 var(--red);animation:smack .6s cubic-bezier(.2,1.6,.4,1)}
+ background:radial-gradient(ellipse at 50% 72%,rgba(255,190,110,.75) 0,rgba(255,140,60,.35) 35%,transparent 65%),
+ repeating-linear-gradient(0deg,rgba(90,40,10,.28) 0 2px,transparent 2px 70px),
+ linear-gradient(#5b2a12,#a4521f 55%,#d9803a)}
+#inside::before{content:'';position:absolute;inset:auto -10% -6% -10%;height:24%;border-radius:50% 50% 0 0;background:linear-gradient(#e9a35a,#b8652b);box-shadow:0 -6px 30px rgba(255,190,110,.5)}
+#inside>*{position:relative}
+#ip{width:clamp(160px,32vmin,260px);height:auto;margin-bottom:18px;transform-origin:50% 100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(60,20,0,.45))}
+#inside h2{color:#fff3e0;margin-top:6px;text-shadow:0 2px 12px rgba(80,30,0,.6)}
+#inside p{margin:4px auto 0;max-width:30em;color:#fff0de;font-size:17px;text-shadow:0 1px 8px rgba(80,30,0,.6)}
+#smack{position:absolute!important;left:50%;top:7%;transform:translateX(-50%);font:700 clamp(44px,9vw,64px)/1 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 4px 0 var(--red);animation:smack .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes smack{from{transform:translateX(-50%) scale(.2) rotate(-20deg);opacity:0}}
-#hearts{position:absolute;inset:0;pointer-events:none}
+#hearts{position:absolute!important;inset:0;pointer-events:none}
 #hearts i{position:absolute;bottom:40%;width:26px;height:26px;animation:up 2.4s ease-out forwards}
 @keyframes up{from{transform:translateY(0) scale(.4);opacity:1}to{transform:translate(var(--x),-55vh) scale(1.2);opacity:0}}
 #again{margin-top:18px;background:#fff;color:#8a3a12;border:0;border-radius:999px;padding:13px 26px;min-height:48px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #b45a22}
 
-@media(prefers-reduced-motion:reduce){#snow{display:none}.peng,#hs,#cardWig,#bulbs i,#stars i,#door{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.peng,#hs,#bulbs i,#stars i,#spark i,#door,#aurora{animation:none!important}}
 @media(max-width:600px){#moon{top:31%;right:7%;width:44px}}
 @media(max-height:620px){#head{top:56px}#head p{display:none}}
 </style>
@@ -101,52 +117,97 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
-  <symbol id="p" viewBox="0 0 100 120">
-   <ellipse cx="50" cy="116" rx="32" ry="5" fill="#000" opacity=".12"/>
-   <ellipse cx="36" cy="114" rx="11" ry="5" fill="#f4a024"/><ellipse cx="64" cy="114" rx="11" ry="5" fill="#f4a024"/>
-   <ellipse cx="14" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(18 14 72)"/>
-   <ellipse cx="86" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(-18 86 72)"/>
-   <ellipse cx="50" cy="66" rx="36" ry="46" fill="#1b2230"/>
-   <ellipse cx="50" cy="78" rx="25" ry="33" fill="#fff"/>
-   <path d="M28 38Q50 22 72 38Q72 57 50 57Q28 57 28 38Z" fill="#fff"/>
-   <circle cx="41" cy="40" r="4" fill="#1b2230"/><circle cx="59" cy="40" r="4" fill="#1b2230"/>
-   <circle cx="42.3" cy="38.6" r="1.3" fill="#fff"/><circle cx="60.3" cy="38.6" r="1.3" fill="#fff"/>
-   <path d="M44 47H56L50 55Z" fill="#f4a024"/>
-   <circle cx="33" cy="49" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="67" cy="49" r="3.5" fill="#ff8fa3" opacity=".7"/>
-   <path d="M22 60Q50 72 78 60V67Q50 79 22 67Z" fill="currentColor"/>
-  </symbol>
-  <symbol id="h" viewBox="-8 -22 132 142">
-   <ellipse cx="50" cy="116" rx="32" ry="5" fill="#000" opacity=".14"/>
-   <ellipse cx="36" cy="114" rx="11" ry="5" fill="#f4a024"/><ellipse cx="64" cy="114" rx="11" ry="5" fill="#f4a024"/>
-   <ellipse cx="14" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(18 14 72)"/>
-   <ellipse cx="88" cy="52" rx="9" ry="23" fill="#1b2230" transform="rotate(40 88 52)"/>
-   <ellipse cx="50" cy="66" rx="36" ry="46" fill="#1b2230"/>
-   <ellipse cx="50" cy="78" rx="25" ry="33" fill="#fff"/>
-   <path d="M28 38Q50 22 72 38Q72 57 50 57Q28 57 28 38Z" fill="#fff"/>
-   <circle cx="41" cy="41" r="4" fill="#1b2230"/><circle cx="59" cy="41" r="4" fill="#1b2230"/>
-   <circle cx="42.3" cy="39.6" r="1.3" fill="#fff"/><circle cx="60.3" cy="39.6" r="1.3" fill="#fff"/>
-   <path d="M44 48H56L50 56Z" fill="#f4a024"/>
-   <circle cx="33" cy="50" r="3.5" fill="#ff8fa3" opacity=".8"/><circle cx="67" cy="50" r="3.5" fill="#ff8fa3" opacity=".8"/>
-   <path d="M22 60Q50 72 78 60V67Q50 79 22 67Z" fill="#1f7a4d"/>
-   <path d="M64 64h8v18h-8z" fill="#1f7a4d"/>
-   <path d="M26 23Q38 -8 80 -13Q72 4 75 23Z" fill="#d62839"/>
-   <circle cx="81" cy="-13" r="7" fill="#fff"/>
-   <rect x="21" y="19" width="58" height="12" rx="6" fill="#fff"/>
-  </symbol>
-  <symbol id="cardShape" viewBox="0 0 26 18">
-   <rect x=".75" y=".75" width="24.5" height="16.5" rx="3" fill="#d62839" stroke="#fff" stroke-width="1.5"/>
-   <path d="M5 7h16M5 11h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff4d6d"/></symbol>
+  <radialGradient id="gBody" cx=".42" cy=".22" r=".85"><stop offset="0" stop-color="#46505e"/><stop offset=".35" stop-color="#1c222b"/><stop offset="1" stop-color="#07090d"/></radialGradient>
+  <radialGradient id="gBelly" cx=".42" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f1f4f8"/><stop offset=".85" stop-color="#cdd7e3"/><stop offset="1" stop-color="#a9b6c6"/></radialGradient>
+  <radialGradient id="gYellow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#ffd66b" stop-opacity=".6"/><stop offset=".55" stop-color="#ffe7a3" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gEar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb21e"/><stop offset=".6" stop-color="#ffcf55"/><stop offset="1" stop-color="#fff1c2" stop-opacity=".2"/></linearGradient>
+  <linearGradient id="gFlip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35404e"/><stop offset=".5" stop-color="#151a21"/><stop offset="1" stop-color="#06080b"/></linearGradient>
+  <linearGradient id="gHat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0444f"/><stop offset=".6" stop-color="#c3141f"/><stop offset="1" stop-color="#7d0610"/></linearGradient>
+  <linearGradient id="gFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3dbe5"/></linearGradient>
+  <linearGradient id="gCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4146"/><stop offset="1" stop-color="#a3121b"/></linearGradient>
+  <radialGradient id="gDown" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#eef0f2"/><stop offset=".5" stop-color="#c3c8ce"/><stop offset="1" stop-color="#7f8790"/></radialGradient>
+  <radialGradient id="gIg" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e5eff9"/><stop offset=".8" stop-color="#b2c8e0"/><stop offset="1" stop-color="#8ea9c9"/></radialGradient>
+  <linearGradient id="gTun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#bfd1e6"/></linearGradient>
+  <radialGradient id="gDoor" cx=".5" cy=".65" r=".7"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".45" stop-color="#ffa646"/><stop offset="1" stop-color="#b44a14"/></radialGradient>
+  <radialGradient id="gSpill" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".6"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gPine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e7a4f"/><stop offset=".55" stop-color="#18533a"/><stop offset="1" stop-color="#0b2f22"/></linearGradient>
+  <linearGradient id="gMtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f9ff"/><stop offset="1" stop-color="#9cb6d4"/></linearGradient>
+  <linearGradient id="gMtnS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c0dc"/><stop offset="1" stop-color="#5f7ea6"/></linearGradient>
+  <linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfeaf6" stop-opacity="0"/><stop offset="1" stop-color="#dfeaf6"/></linearGradient>
+  <linearGradient id="gAur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ddc97" stop-opacity="0"/><stop offset=".3" stop-color="#3ddc97"/><stop offset=".65" stop-color="#4cc9f0"/><stop offset="1" stop-color="#9b5de5" stop-opacity="0"/></linearGradient>
+  <clipPath id="igClip"><path d="M12 132A98 98 0 0 1 208 132Z"/></clipPath>
+
+  <g id="pCore">
+   <ellipse cx="60" cy="192" rx="42" ry="7" fill="#1d3557" opacity=".2"/>
+   <ellipse cx="47" cy="186" rx="11" ry="5" fill="#1e2228"/><ellipse cx="73" cy="186" rx="11" ry="5" fill="#1e2228"/>
+   <path d="M36 74C22 96 16 128 18 158C26 144 32 122 40 100Z" fill="url(#gFlip)"/>
+   <path d="M60 6C80 6 90 22 89 40C88 52 85 58 87 68C101 92 106 122 102 152C98 174 84 188 60 189C36 188 22 174 18 152C14 122 19 92 33 68C35 58 32 52 31 40C30 22 40 6 60 6Z" fill="url(#gBody)"/>
+   <path d="M60 56C75 58 84 72 88 94C93 124 91 158 80 176C72 185 48 185 40 176C29 158 27 124 32 94C36 72 45 58 60 56Z" fill="url(#gBelly)"/>
+   <ellipse cx="60" cy="74" rx="25" ry="17" fill="url(#gYellow)"/>
+   <path d="M36 46C32 54 33 63 40 69C41 61 41 53 39 46Z" fill="url(#gEar)"/>
+   <path d="M84 46C88 54 87 63 80 69C79 61 79 53 81 46Z" fill="url(#gEar)"/>
+   <path d="M46 110q4 3 8 0M62 120q4 3 8 0M50 136q4 3 8 0M66 146q4 3 8 0M44 158q4 3 8 0M58 100q4 3 8 0" fill="none" stroke="#9fb0c4" stroke-width=".8" opacity=".45"/>
+   <ellipse cx="50" cy="20" rx="12" ry="7" fill="#fff" opacity=".09"/>
+   <circle cx="48" cy="30" r="2.7" fill="#020305" stroke="#4a5566" stroke-width=".8"/><circle cx="48.8" cy="29.2" r=".9" fill="#fff"/>
+   <circle cx="72" cy="30" r="2.7" fill="#020305" stroke="#4a5566" stroke-width=".8"/><circle cx="72.8" cy="29.2" r=".9" fill="#fff"/>
+   <path d="M55 34Q60 31 65 34L61.5 60Q60 62 58.5 60Z" fill="#14181e"/>
+   <path d="M58.3 47Q60 46 61.7 47L60.8 57.5Q60 58.5 59.2 57.5Z" fill="#f07a3a" opacity=".92"/>
+   <path d="M57 35Q60 33.5 62 35" stroke="#4a5566" stroke-width=".7" fill="none"/>
+  </g>
+  <path id="flipR" d="M84 74C98 96 104 128 102 158C94 144 88 122 80 100Z" fill="url(#gFlip)"/>
+  <path id="flipUp" d="M84 70C98 62 111 48 120 30C125 36 123 48 116 60C107 74 97 86 88 98Z" fill="url(#gFlip)"/>
+  <g id="hat">
+   <path d="M34 12Q46 -30 98 -32Q88 -10 86 12Z" fill="url(#gHat)"/>
+   <path d="M52 2Q66 -18 92 -26" stroke="#ff7a84" stroke-width="2" fill="none" opacity=".45"/>
+   <circle cx="99" cy="-32" r="9" fill="url(#gFur)"/>
+   <rect x="30" y="7" width="60" height="15" rx="7.5" fill="url(#gFur)"/>
+   <path d="M34 18h52" stroke="#c4cfdb" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>
+  </g>
+  <g id="cardG" transform="translate(99 15) rotate(-14)">
+   <rect x="0" y="0" width="42" height="29" rx="3.5" fill="url(#gCard)" stroke="#fff" stroke-width="1.6"/>
+   <rect x="3" y="3" width="36" height="23" rx="2" fill="none" stroke="#ffd6db" stroke-width=".7" stroke-dasharray="2 1.5"/>
+   <text x="21" y="12.5" font-size="6.2" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,Arial,sans-serif">HAI VINTO</text>
+   <text x="21" y="21" font-size="6.2" font-weight="800" text-anchor="middle" fill="#ffc94a" font-family="Nunito,Arial,sans-serif">UN BACINO</text>
+  </g>
  </defs>
+ <symbol id="p" viewBox="0 0 120 200"><use href="#pCore"/><use href="#flipR"/></symbol>
+ <symbol id="c" viewBox="0 0 100 120">
+  <ellipse cx="50" cy="115" rx="30" ry="5" fill="#1d3557" opacity=".2"/>
+  <ellipse cx="40" cy="111" rx="8" ry="4" fill="#2a2e35"/><ellipse cx="60" cy="111" rx="8" ry="4" fill="#2a2e35"/>
+  <path d="M22 66C14 78 12 92 15 102C20 94 24 84 28 76Z" fill="#9aa2ab"/><path d="M78 66C86 78 88 92 85 102C80 94 76 84 72 76Z" fill="#8a929b"/>
+  <ellipse cx="50" cy="76" rx="31" ry="36" fill="url(#gDown)"/>
+  <path d="M24 70q3-4 6 0M66 64q3-4 6 0M34 92q3-4 6 0M58 98q3-4 6 0M46 80q3-4 6 0" stroke="#fff" stroke-width="1" fill="none" opacity=".6"/>
+  <circle cx="50" cy="34" r="23" fill="#16191e"/>
+  <path d="M33 35C33 23 44 21 50 29C56 21 67 23 67 35C67 47 59 53 50 53C41 53 33 47 33 35Z" fill="#f5f7f9"/>
+  <circle cx="43" cy="36" r="2.8" fill="#0b0d10"/><circle cx="43.8" cy="35.2" r=".9" fill="#fff"/>
+  <circle cx="57" cy="36" r="2.8" fill="#0b0d10"/><circle cx="57.8" cy="35.2" r=".9" fill="#fff"/>
+  <path d="M47 42L53 42L50 50Z" fill="#23272d"/>
+ </symbol>
+ <symbol id="h" viewBox="-4 -44 162 244"><use href="#pCore"/><use href="#hat"/></symbol>
+ <symbol id="tree" viewBox="0 0 100 170">
+  <ellipse cx="50" cy="166" rx="34" ry="5" fill="#1d3557" opacity=".2"/>
+  <rect x="44" y="140" width="12" height="26" fill="#4a3224"/>
+  <path d="M50 70L10 145H90Z" fill="url(#gPine)"/><path d="M10 145Q30 132 50 140Q70 132 90 145Q70 138 50 146Q30 138 10 145Z" fill="#f4f9ff"/>
+  <path d="M50 42L16 110H84Z" fill="url(#gPine)"/><path d="M16 110Q32 98 50 106Q68 98 84 110Q68 104 50 112Q32 104 16 110Z" fill="#f4f9ff"/>
+  <path d="M50 16L24 78H76Z" fill="url(#gPine)"/><path d="M24 78Q38 68 50 75Q62 68 76 78Q62 73 50 80Q38 73 24 78Z" fill="#f4f9ff"/>
+  <path d="M50 16L40 40Q50 34 58 40Z" fill="#f4f9ff"/>
+  <circle cx="34" cy="128" r="3" fill="#ff3b4e"/><circle cx="62" cy="120" r="3" fill="#ffc94a"/><circle cx="44" cy="96" r="3" fill="#4cc9f0"/><circle cx="66" cy="92" r="2.6" fill="#ff3b4e"/><circle cx="48" cy="62" r="2.6" fill="#ffc94a"/><circle cx="72" cy="138" r="2.8" fill="#3ddc84"/>
+  <path d="M50 2l3.2 7 7.6.6-5.8 5 1.8 7.4L50 18l-6.8 4 1.8-7.4-5.8-5 7.6-.6z" fill="#ffd23f"/>
+ </symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff4d6d"/></symbol>
 </svg>
 
 <div id="stage"><main id="scene">
+ <div id="aurora" aria-hidden="true"><svg viewBox="0 0 1000 300" preserveAspectRatio="none">
+  <path d="M-50 190C150 70 300 230 500 130S850 70 1050 160" stroke="url(#gAur)" stroke-width="70" fill="none"/>
+  <path d="M-50 120C200 40 380 170 600 80S900 40 1050 100" stroke="url(#gAur)" stroke-width="36" fill="none" opacity=".7"/>
+ </svg></div>
  <div id="stars"></div>
  <div id="moon"></div>
+ <div id="mtn" aria-hidden="true"><svg viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" id="mtnSvg"></svg></div>
  <div id="garland"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path id="wire" fill="none" stroke="#3a4257" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div id="bulbs"></div></div>
- <div id="hill"></div><div id="hill2"></div>
- <div id="ground"></div>
+ <div id="hill" class="hill"></div><div id="hill2" class="hill"></div>
+ <div id="ground"><div id="spark"></div></div>
 
  <div id="head">
   <h1>Il pinguino di Natale</h1>
@@ -154,13 +215,27 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <button id="call" type="button">Chiama pinguino</button>
  </div>
 
+ <div id="trees" aria-hidden="true"></div>
+
  <div id="igloo" aria-hidden="true">
-  <svg viewBox="0 0 200 122">
-   <path d="M10 120A90 90 0 0 1 190 120Z" fill="#eef6ff" stroke="#b9cde3" stroke-width="2"/>
-   <path d="M15 92H185M30 64H170M55 42H145" stroke="#b9cde3" stroke-width="2"/>
-   <path d="M60 120V92M110 120V92M160 120V92M45 92V64M95 92V64M145 92V64M80 64V42M120 64V42" stroke="#b9cde3" stroke-width="2"/>
-   <path d="M26 120V94A27 27 0 0 1 80 94V120Z" fill="#f7fbff" stroke="#b9cde3" stroke-width="2"/>
-   <path id="door" d="M37 120V98A16 16 0 0 1 69 98V120Z" fill="#ffb347"/>
+  <svg viewBox="0 0 220 140">
+   <ellipse cx="112" cy="134" rx="106" ry="7" fill="#5f7ea6" opacity=".28"/>
+   <ellipse cx="40" cy="136" rx="48" ry="8" fill="url(#gSpill)"/>
+   <path d="M12 132A98 98 0 0 1 208 132Z" fill="url(#gIg)"/>
+   <g clip-path="url(#igClip)">
+    <g stroke="#8aa5c6" stroke-width="1.6" opacity=".85">
+     <path d="M0 108H220M0 84H220M0 62H220M0 44H220M0 28H220"/>
+     <path d="M40 132V108M80 132V108M120 132V108M160 132V108M196 132V108M25 108V84M62 108V84M100 108V84M140 108V84M180 108V84M45 84V62M85 84V62M125 84V62M165 84V62M70 62V44M110 62V44M150 62V44M92 44V28M130 44V28"/>
+    </g>
+    <path d="M0 110H220M0 86H220M0 64H220M0 46H220" stroke="#fff" stroke-width="1" opacity=".7"/>
+    <rect x="110" y="20" width="110" height="120" fill="#4d6c94" opacity=".14"/>
+   </g>
+   <path d="M66 50Q110 14 156 48Q146 40 136 44Q124 34 112 42Q100 34 88 42Q78 38 66 50Z" fill="#fff" opacity=".95"/>
+   <path d="M6 132V104A31 31 0 0 1 68 104V132Z" fill="url(#gTun)"/>
+   <path d="M6 116H68M37 104V116M20 116V132M54 116V132" stroke="#8aa5c6" stroke-width="1.3" opacity=".8"/>
+   <path d="M8 102Q37 64 66 102Q56 90 46 92Q37 82 28 92Q16 90 8 102Z" fill="#fff"/>
+   <path id="door" d="M19 132V109A18 18 0 0 1 55 109V132Z" fill="url(#gDoor)"/>
+   <path d="M22 100l2 7 2-7M32 96l1.6 6 1.6-6M44 97l2 8 2-8M52 101l1.5 5 1.5-5" fill="#e3f1ff"/>
   </svg>
  </div>
 
@@ -169,9 +244,10 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
  <div id="hero">
   <div id="hm">
    <div id="say" role="status" aria-live="polite" hidden></div>
-   <svg id="hs" viewBox="-8 -22 132 142" role="img" aria-label="Pinguino con cappello di Babbo Natale e un biglietto rosso in mano">
-    <use href="#h"/>
-    <g id="card"><g transform="rotate(12 107 25)"><use id="cardWig" href="#cardShape" x="94" y="16" width="26" height="18"/></g></g>
+   <svg id="hs" viewBox="-4 -44 162 244" role="img" aria-label="Pinguino imperatore con il cappello di Babbo Natale che stringe nella pinna un biglietto rosso">
+    <use href="#h" x="-4" y="-44" width="162" height="244"/>
+    <g id="card"><use href="#cardG"/></g>
+    <use href="#flipUp"/>
    </svg>
   </div>
  </div>
@@ -195,7 +271,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 
 <section id="inside" hidden>
  <div id="hearts" aria-hidden="true"></div>
- <svg id="ip" viewBox="-8 -22 132 142" role="img" aria-label="Il pinguino nel suo igloo"><use href="#h"/><g transform="rotate(12 107 25)"><use href="#cardShape" x="94" y="16" width="26" height="18"/></g></svg>
+ <svg id="ip" viewBox="-4 -44 162 244" role="img" aria-label="Il pinguino nel suo igloo"><use href="#h" x="-4" y="-44" width="162" height="244"/><use href="#cardG"/><use href="#flipUp"/></svg>
  <h2>Benvenuto nel mio igloo</h2>
  <p>Il bacino non si riscatta con un bottone. Si riscatta qui, al calduccio.</p>
  <div id="smack" hidden>Smack!</div>
@@ -211,12 +287,19 @@ const wait=ms=>new Promise(r=>setTimeout(r,R?Math.min(ms,300):ms));
 const anim=(el,kf,o)=>el.animate(kf,{duration:R?1:o.duration,easing:o.easing||'ease-in-out',fill:'forwards'}).finished;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
-const F=[[8,33,.5,'#d62839',0],[21,35,.45,'#ffc94a',1],[33,32,.5,'#4cc9f0',0],[63,34,.45,'#d62839',1],
- [5,20,.75,'#1f7a4d',0],[18,23,.7,'#d62839',1],[31,19,.72,'#ffc94a',0],[67,20,.7,'#4cc9f0',1],
- [10,4,1,'#4cc9f0',0],[25,8,.92,'#d62839',1],[74,6,.95,'#ffc94a',1],[90,3,1.02,'#1f7a4d',0],[82,15,.45,'#ff8fa3',0]];
-$('#flock').innerHTML=F.map(([l,b,s,c,f],i)=>`<svg class="peng" viewBox="0 0 100 120" style="left:${l}%;bottom:${b}%;--s:${s};--f:${f?-1:1};color:${c};z-index:${100-b};animation-delay:${-(i*.37)%2.6}s"><use href="#p"/></svg>`).join('');
-$('#snow').innerHTML=Array.from({length:70},()=>`<i style="left:${rnd(0,100)}%;--d:${rnd(7,15)}s;--z:${rnd(2,6)}px;--x:${rnd(-30,30)}px;animation-delay:-${rnd(0,15)}s"></i>`).join('');
-$('#stars').innerHTML=Array.from({length:45},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(6,55)}%;animation-delay:-${rnd(0,3)}s"></i>`).join('');
+const P=[[200,170,260],[560,100,310],[980,150,280],[1380,115,300]];
+$('#mtnSvg').innerHTML=`<path d="M0 420V250L110 190L220 245L340 150L460 235L570 175L700 255L820 130L960 245L1080 180L1200 255L1320 155L1460 235L1600 200V420Z" fill="#7d99be" opacity=".55"/>`+
+ P.map(([x,y,w])=>{const d=w*.18;return `<path d="M${x-w} 420L${x} ${y}L${x+d} 420Z" fill="url(#gMtn)"/><path d="M${x} ${y}L${x+w} 420L${x+d} 420Z" fill="url(#gMtnS)"/><path d="M${x} ${y}L${x-w*.28} ${y+75}L${x-w*.12} ${y+62}L${x} ${y+82}L${x+w*.1} ${y+60}L${x+w*.26} ${y+72}Z" fill="#fff" opacity=".9"/>`}).join('')+
+ `<rect y="330" width="1600" height="90" fill="url(#gHaze)"/>`;
+
+const F=[[7,34,.5,'p',0],[19,35,.45,'p',1],[30,33,.5,'p',0],[61,35,.45,'p',1],[66,34,.42,'c',0],
+ [4,21,.75,'p',0],[15,23,.7,'p',1],[22,20,.72,'c',0],[30,19,.72,'p',0],[68,20,.7,'p',1],
+ [9,4,1,'p',0],[20,6,.9,'c',1],[28,8,.92,'p',1],[73,5,.95,'p',1],[83,12,.78,'c',0],[91,3,1.05,'p',0]];
+$('#flock').innerHTML=F.map(([l,b,s,t,f],i)=>`<svg class="peng ${t}" viewBox="${t=='p'?'0 0 120 200':'0 0 100 120'}" style="left:${l}%;bottom:${b}%;--s:${s};--f:${f?-1:1};z-index:${100-b};animation-delay:${-(i*.37)%3}s"><use href="#${t}"/></svg>`).join('');
+$('#trees').innerHTML=[[3,34,1],[12,35.5,.75],[39,36,.6]].map(([l,b,s])=>`<svg class="tree" viewBox="0 0 100 170" style="left:${l}%;bottom:${b}%;width:calc(${s} * clamp(70px,11vmin,130px));z-index:${60-b|0}"><use href="#tree"/></svg>`).join('');
+$('#snow').innerHTML=Array.from({length:80},()=>`<i style="left:${rnd(0,100)}%;--d:${rnd(7,15)}s;--z:${rnd(2,7)}px;--x:${rnd(-30,30)}px;animation-delay:-${rnd(0,15)}s"></i>`).join('');
+$('#stars').innerHTML=Array.from({length:70},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(4,55)}%;animation-delay:-${rnd(0,3)}s"></i>`).join('');
+$('#spark').innerHTML=Array.from({length:30},()=>`<i style="left:${rnd(2,98)}%;top:${rnd(8,95)}%;animation-delay:-${rnd(0,2.4)}s"></i>`).join('');
 
 const yv=x=>8+24*Math.sin(Math.PI*((x*3)%1));
 let d='M0 8';for(let k=1;k<=300;k++){const x=k/300;d+=` L${x*1000} ${yv(x).toFixed(1)}`}
@@ -234,7 +317,7 @@ call.addEventListener('click',async()=>{
  if(busy)return;busy=true;call.classList.add('gone');
  document.querySelectorAll('.peng').forEach(p=>{p.classList.add('hop');setTimeout(()=>p.classList.remove('hop'),1400)});
  talk('Arrivo!');
- await moveTo('translate(0px,3%) scale(1.3)',1500);
+ await moveTo('translate(0px,2%) scale(1.12)',1400);
  talk('Questo è per te!');
  await wait(1100);
  talk('');
@@ -245,7 +328,7 @@ function openTicket(){
  layer.hidden=false;dodges=0;fleeing=false;quip.textContent='';
  const [cx,cy]=center(card.getBoundingClientRect()),[tx,ty]=center(tk.getBoundingClientRect());
  card.style.visibility='hidden';
- tk.animate([{transform:`translate(${cx-tx}px,${cy-ty}px) scale(.06) rotate(-25deg)`,opacity:.6},{transform:'none',opacity:1}],{duration:R?1:700,easing:'cubic-bezier(.2,1.3,.4,1)'});
+ tk.animate([{transform:`translate(${cx-tx}px,${cy-ty}px) scale(.08) rotate(-14deg)`,opacity:.7},{transform:'none',opacity:1}],{duration:R?1:700,easing:'cubic-bezier(.2,1.3,.4,1)'});
 }
 
 const Q=['Ops! Troppo lento.','Quasi… ma no.','Il bottone è un po\' timido.','Ultimo tentativo?'];
@@ -284,7 +367,7 @@ async function takeBack(){
  card.style.visibility='';
  const [cx,cy]=center(card.getBoundingClientRect()),[tx,ty]=center(tk.getBoundingClientRect());
  card.style.visibility='hidden';
- await anim(tk,[{transform:'none',opacity:1},{transform:`translate(${cx-tx}px,${cy-ty}px) scale(.06) rotate(25deg)`,opacity:.6}],{duration:750,easing:'cubic-bezier(.6,0,.4,1)'});
+ await anim(tk,[{transform:'none',opacity:1},{transform:`translate(${cx-tx}px,${cy-ty}px) scale(.08) rotate(-14deg)`,opacity:.7}],{duration:750,easing:'cubic-bezier(.6,0,.4,1)'});
  layer.hidden=true;tk.getAnimations().forEach(a=>a.cancel());
  card.style.visibility='';
  talk('Ehm… questo me lo riprendo io.');
@@ -293,7 +376,8 @@ async function takeBack(){
  await wait(2000);talk('');
  const h=hero.getBoundingClientRect(),dr=door.getBoundingClientRect();
  const dx=dr.left+dr.width/2-(h.left+h.width/2),dy=dr.bottom-h.bottom;
- await moveTo(`translate(${dx}px,${dy}px) scale(.4)`,2800);
+ const sc=Math.min(.45,dr.height*1.3/h.height);
+ await moveTo(`translate(${dx}px,${dy}px) scale(${sc.toFixed(3)})`,2800);
  await anim(hm,[{opacity:1},{opacity:0}],{duration:450});
  const s=scene.getBoundingClientRect(),d2=door.getBoundingClientRect();
  scene.style.transformOrigin=`${d2.left+d2.width/2-s.left}px ${d2.top+d2.height*.6-s.top}px`;
@@ -308,7 +392,7 @@ async function takeBack(){
 
 async function kiss(){
  const ip=$('#ip');
- await anim(ip,[{transform:'none'},{transform:'scale(1.15) translateY(-4%) rotate(-4deg)'},{transform:'none'}],{duration:900});
+ await anim(ip,[{transform:'none'},{transform:'scale(1.12) translateY(-3%) rotate(-3deg)'},{transform:'none'}],{duration:900});
  $('#smack').hidden=false;
  $('#hearts').innerHTML=Array.from({length:12},(_,i)=>`<i style="left:${rnd(30,70)}%;--x:${rnd(-120,120)}px;animation-delay:${i*.12}s"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></i>`).join('');
  await wait(900);
