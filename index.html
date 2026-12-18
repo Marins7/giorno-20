@@ -103,10 +103,13 @@ h1{font:700 clamp(36px,6.5vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;m
 .in small{font-size:14px;color:#ffd6db;font-weight:700}
 .in svg{display:block;margin:10px auto 0;width:46px;height:46px}
 h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;margin:8px 0 4px}
-#slot{min-height:60px;display:grid;place-items:center;margin-top:16px}
-#redeem{background:#fff;color:var(--red);font-size:17px;font-weight:800;border:0;border-radius:999px;padding:14px 26px;min-height:48px;cursor:pointer;box-shadow:0 6px 0 #9c1426;white-space:nowrap}
-#redeem.free{position:fixed;z-index:3;transition:left .3s cubic-bezier(.3,1.5,.5,1),top .3s cubic-bezier(.3,1.5,.5,1)}
-#quip{min-height:24px;margin:12px 0 0;font-weight:700;color:#fff}
+#ticket .rnote{margin:12px 0 2px;font-size:19px;font-weight:800;color:#fff}
+#go{background:none;border:0;color:#ffe3e6;font:inherit;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:5px;cursor:pointer;padding:8px 10px;animation:nudge 1.6s ease-in-out infinite}
+#go:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+@keyframes nudge{50%{transform:translateY(-3px);opacity:.75}}
+.tap{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#8b93a7;letter-spacing:.02em;animation:tapb 1.4s ease-in-out infinite}
+@keyframes tapb{50%{opacity:.45}}
+#say,#isay{cursor:pointer}
 
 #fade{position:fixed;inset:0;z-index:140;background:#5a2a12;opacity:0}
 #inside{--W:clamp(480px,96vw,120vh);--rb:max(8px,calc((100dvh - var(--W) * .7) / 2 - 30px));position:fixed;inset:0;z-index:150;overflow:hidden;background:linear-gradient(#040a1c,#0d2748 55%,#24507e)}
@@ -178,7 +181,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 @media(prefers-reduced-motion:reduce){#snow{display:none}.pg *,.bulbs i,.flames path,.flick,.ib,.deer *,#mist,.aurora,#stars i,#spark i,#door,#aurora{animation:none!important}}
 @media(max-width:600px){#moon{top:31%;right:7%;width:44px}}
 @media(max-height:620px){#head{top:56px}}
-@media(max-height:540px){#scene{min-height:0}#head{top:44px}#hero{width:clamp(120px,34vmin,300px)}#layer{padding:8px}.in{padding:10px 16px}.in svg{width:30px;height:30px;margin-top:4px}h2{font-size:34px;margin:4px 0 0}#slot{margin-top:6px}}
+@media(max-height:540px){#scene{min-height:0}#head{top:44px}#hero{width:clamp(120px,34vmin,300px)}#layer{padding:8px}.in{padding:10px 16px}.in svg{width:30px;height:30px;margin-top:4px}h2{font-size:34px;margin:4px 0 0}#ticket .rnote{margin-top:6px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -291,8 +294,8 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
    <small>Biglietto ufficiale del Polo Nord</small>
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="#ffc94a"/></svg>
    <h2 id="win">HAI VINTO UN BACINO</h2>
-   <div id="slot"><button id="redeem" type="button">Premi per riscattare</button></div>
-   <p id="quip"></p>
+   <p class="rnote">Riscattalo nell'igloo</p>
+   <button id="go" type="button">clicca per andare nell'igloo</button>
   </div>
  </div>
 </div>
@@ -569,8 +572,17 @@ layoutRoom();
 
 
 
-const hero=$('#hero'),hm=$('#hm'),hs=$('#hs'),card=$('#card'),say=$('#say'),call=$('#call'),layer=$('#layer'),tk=$('#ticket'),btn=$('#redeem'),quip=$('#quip'),scene=$('#scene'),door=$('#door'),inside=$('#inside'),fade=$('#fade'),slot=$('#slot');
-let busy=false,pos='translate(0px,0px) scale(1)',dodges=0,last=0,fleeing=false;
+const hero=$('#hero'),hm=$('#hm'),hs=$('#hs'),card=$('#card'),say=$('#say'),call=$('#call'),layer=$('#layer'),tk=$('#ticket'),go=$('#go'),scene=$('#scene'),door=$('#door'),inside=$('#inside'),fade=$('#fade');
+let busy=false,pos='translate(0px,0px) scale(1)';
+function waitTap(){return new Promise(res=>{
+ const f=e=>{if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}
+  removeEventListener('pointerup',f);removeEventListener('keydown',f);res()};
+ setTimeout(()=>{addEventListener('pointerup',f);addEventListener('keydown',f)},300)})}
+async function line(el,t){
+ el.textContent=t;const h=document.createElement('span');h.className='tap';h.textContent='clicca per continuare';el.append(h);
+ el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='';
+ await waitTap();
+}
 const talk=t=>{say.textContent=t;say.hidden=!t};
 async function moveTo(t,ms){hs.classList.add('walk');await anim(hm,[{transform:pos},{transform:t}],{duration:ms});pos=t;hs.classList.remove('walk')}
 const center=r=>[r.left+r.width/2,r.top+r.height/2];
@@ -578,64 +590,31 @@ const center=r=>[r.left+r.width/2,r.top+r.height/2];
 call.addEventListener('click',async()=>{
  if(busy)return;busy=true;call.classList.add('gone');
  flock.forEach(p=>{setTimeout(()=>{p.classList.add('ex');setTimeout(()=>p.classList.remove('ex'),1400)},rnd(0,400))});
- talk('Arrivo!');
  await moveTo('translate(0px,2%) scale(1.15)',1700);
- talk('Questo è per te!');
- await wait(1100);
+ await line(say,'Ciao Asietta, ti stavo aspettando!');
+ await line(say,'Ecco il tuo bigliettino!');
  talk('');
  openTicket();
 });
 
 function openTicket(){
- layer.hidden=false;dodges=0;fleeing=false;quip.textContent='';
+ layer.hidden=false;
  const [cx,cy]=center(card.getBoundingClientRect()),[tx,ty]=center(tk.getBoundingClientRect());
  card.style.visibility='hidden';
  tk.animate([{transform:`translate(${cx-tx}px,${cy-ty}px) scale(.08) rotate(-14deg)`,opacity:.7},{transform:'none',opacity:1}],{duration:R?1:700,easing:'cubic-bezier(.2,1.3,.4,1)'});
+ setTimeout(()=>go.focus({preventScroll:true}),700);
 }
 
-const Q=['Ops! Troppo lento.','Quasi… ma no.','Il bottone è un po\' timido.','Ultimo tentativo?'];
-function dodge(e){
- e.preventDefault();
- if(fleeing)return;
- const now=performance.now();if(now-last<200)return;last=now;
- const r=btn.getBoundingClientRect();
- if(btn.parentElement!==layer){layer.append(btn);btn.classList.add('free');btn.style.left=r.left+'px';btn.style.top=r.top+'px';void btn.offsetWidth}
- dodges++;
- const kb=!e.clientX&&!e.clientY,px=kb?r.left+r.width/2:e.clientX,py=kb?r.top+r.height/2:e.clientY;
- if(dodges>4){flee(px,py);return}
- quip.textContent=Q[dodges-1];
- const W=innerWidth,H=innerHeight,m=12;let x,y,n=0;
- do{x=m+Math.random()*(W-r.width-2*m);y=m+Math.random()*(H-r.height-2*m);n++}
- while(n<40&&Math.hypot(x+r.width/2-px,y+r.height/2-py)<Math.min(W,H)*.35);
- btn.style.left=x+'px';btn.style.top=y+'px';
-}
-btn.addEventListener('pointerenter',dodge);
-btn.addEventListener('pointerdown',dodge);
-btn.addEventListener('click',dodge);
-
-function flee(px,py){
- fleeing=true;quip.textContent='Ciao ciao, bottone!';
- const [cx,cy]=center(btn.getBoundingClientRect());
- let vx=cx-px,vy=cy-py;const L=Math.hypot(vx,vy)||1;vx/=L;vy/=L;
- if(Math.abs(vx)<.2&&Math.abs(vy)<.2)vx=1;
- const D=Math.max(innerWidth,innerHeight)*1.4;
- btn.animate([{transform:'none'},{transform:`translate(${vx*D}px,${vy*D-120}px) rotate(${vx>=0?720:-720}deg) scale(.6)`}],{duration:R?1:1000,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'})
-  .finished.then(()=>{btn.hidden=true;takeBack()});
-}
+go.addEventListener('click',()=>{if(go.disabled)return;go.disabled=true;takeBack()});
 
 async function takeBack(){
- await wait(700);
- quip.textContent='';
  card.style.visibility='';
  const [cx,cy]=center(card.getBoundingClientRect()),[tx,ty]=center(tk.getBoundingClientRect());
  card.style.visibility='hidden';
  await anim(tk,[{transform:'none',opacity:1},{transform:`translate(${cx-tx}px,${cy-ty}px) scale(.08) rotate(-14deg)`,opacity:.7}],{duration:750,easing:'cubic-bezier(.6,0,.4,1)'});
  layer.hidden=true;tk.getAnimations().forEach(a=>a.cancel());
  card.style.visibility='';
- talk('Ehm… questo me lo riprendo io.');
- await wait(2000);
- talk('E tu vieni con me, nel mio igloo!');
- await wait(2000);talk('');
+ await wait(400);
  const h=hero.getBoundingClientRect(),dr=door.getBoundingClientRect();
  const dx=dr.left+dr.width/2-(h.left+h.width/2),dy=dr.bottom-h.bottom;
  const sc=Math.min(.45,dr.height*1.3/h.height);
@@ -659,14 +638,12 @@ async function enterIgloo(){
  await anim(ipw,[{transform:`translate(${dx}px,${dy}px) scale(.72)`,opacity:0},{transform:`translate(${dx*.93}px,${dy*.93}px) scale(.74)`,opacity:1,offset:.1},{transform:'none',opacity:1}],{duration:Math.max(2400,Math.hypot(dx,dy)*7),easing:'linear'});
  ip.classList.remove('walk');
  await anim(ipw,[{transform:'none'},{transform:'translateY(-22%)',offset:.45},{transform:'translateY(5%)'}],{duration:650,easing:'ease-out'});
- italk('Ho qualcosa di meglio da offrirti!');
- await wait(2400);
- italk('In ognuna di queste carte c\'è un animaletto.');
- await wait(2600);
- italk('Scegline uno da aprire oggi nel calendario!');
- await wait(2600);
- italk('Mi dispiace, ma non puoi scegliere me!');
- await wait(2600);
+ await line(isay,'Eccoci!');
+ await line(isay,'In realtà ho di meglio da offrirti.');
+ await line(isay,'Ognuna di queste carte contiene un animaletto.');
+ await line(isay,'Ogni animaletto corrisponde a uno dei regali rimanenti.');
+ await line(isay,'Scegline uno da aprire oggi!');
+ await line(isay,'Mi dispiace, ma non puoi scegliere me!');
  italk('');
  revealCards();
 }
