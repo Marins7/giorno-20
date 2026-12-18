@@ -774,19 +774,20 @@ async function arrive(){
  flock.forEach(p=>{setTimeout(()=>{p.classList.add('ex');setTimeout(()=>p.classList.remove('ex'),1400)},rnd(600,1800))});
  await moveTo('translate(0px,2%) scale(1.15)',3200);
  const {t,done,back}=ST;
- if(t>24){for(const l of ['Ciao Asia, buon Natale!','Ti ho tenuto da parte tutti i tuoi regali.','Seguimi nell\'igloo magico!'])await line(say,l);talk('');goIn();return}
- if(done){for(const l of ['Bentornata, Asia!','Il regalo di oggi l\'hai già riscattato: è sul tavolo che ti aspetta.','Vieni, entriamo!'])await line(say,l);talk('');goIn();return}
+ if(t>24){for(const l of ['Ciao Asia, buon Natale!','Ti ho tenuto da parte tutti i tuoi regali.'])await line(say,l);await chat(say);await line(say,'Seguimi nell\'igloo magico!');talk('');goIn();return}
+ if(done){for(const l of ['Bentornata, Asia!','Il regalo di oggi l\'hai già riscattato: è sul tavolo che ti aspetta.'])await line(say,l);await chat(say);await line(say,'Vieni, entriamo!');talk('');goIn();return}
  if(back){
   await line(say,{21:'Bentornata, Asia!',22:'Eccoti di nuovo, Asia!',23:'Ciao Asia, che bello rivederti!',24:'Asia! Oggi è il grande giorno!'}[t]);
   await line(say,'Sei qui per riscattare il tuo regalo giornaliero, vero?');
   await line(say,ST.opened.includes(t-1)?`Ieri la sfera ti ha mostrato ${nameOf(ORDER[t-21])}: chissà chi uscirà oggi!`:'Chissà chi uscirà oggi dalla sfera!');
+  await chat(say);
   await line(say,'Seguimi, andiamo!');talk('');goIn();return}
  await line(say,'Ciao Asia, sono il pinguino stregone!');
  if(t===24)await line(say,'Oggi è il grande giorno!');
  await line(say,'Sei stata inviata al Polo Nord dal tuo fidanzato per scoprire il futuro del tuo calendario.');
+ await chat(say);
  await line(say,'Seguimi!');
- talk('');
- ask();
+ talk('');goIn();
 }
 hm.style.opacity='0';
 (document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}))).then(()=>{hm.style.opacity='';arrive()});
@@ -1026,12 +1027,11 @@ const CHAT=[
  [/chi sei|come ti chiami|tuo nome/,['Sono il pinguino stregone, custode della sfera magica del Polo Nord!']],
  [/quanti anni|eta|vecchio/,['Ho 347 anni... ma ne dimostro al massimo 200!']],
  [/babbo natale|santa|\belf/,['Babbo Natale? È un mio caro amico: ogni anno ci beviamo una tisana insieme.']],
- [/segret|indizi|spoiler|dimmi|cosa c e nel|che regalo/,['Non insistere: il mio becco è cucito!','Eh no, i segreti della sfera non si svelano così facilmente!']],
  [/grazie/,['Prego, è un piacere!','Figurati, per te questo e altro!']],
  [/scusa|scusami/,['Ma figurati, non c\'è niente da scusare!']],
  [/stupid|scem|brutt|antipatic|cattiv|odio/,['Ehi! Sono un pinguino sensibile, sai?','Mmh, faccio finta di non aver sentito...']],
  [/(ah|ha){2,}|lol|rido|divertent/,['Ahah! Mi fai ridere anche tu!','Che risata! Al Polo Nord ci voleva proprio.']],
- [/fame|mangi|pesc|cibo|cena|pranzo|dolc|panetton|pandoro/,['Io mangerei pesce a tutte le ore! Ma stasera c\'è il cenone.']],
+ [/fame|mangi|pesc|cibo|cena|pranzo|dolc|panetton|pandoro|pizz|past|gelat|cioccolat/,['Io mangerei pesce a tutte le ore! Ma stasera c\'è il cenone.']],
  [/mucca|scimm|koala|orsett|animal/,['Ah, i miei amici dei giorni scorsi! Li ricordo tutti con affetto.']],
  [/magi|incantesim|bacchett|potere/,['La magia non si spiega: si vive!']],
  [/natale|vigilia|feste/,['Natale è il momento più magico dell\'anno, e quest\'anno lo è ancora di più!']],
@@ -1050,27 +1050,57 @@ async function choose(q,a,b,col){const w=q24(`<p>${q}</p><div class="cbtns${col?
 async function ask24(q,ph){const w=q24(`<p>${q}</p><form><input type="text" maxlength="120" autocomplete="off" aria-label="${q}" placeholder="${ph}"><div class="cbtns"><button type="submit" disabled>Invia</button></div></form>`);
  const inp=w.querySelector('input'),btn=w.querySelector('button');inp.oninput=()=>btn.disabled=!inp.value.trim();setTimeout(()=>inp.focus(),250);
  const txt=await new Promise(r=>{w.querySelector('form').onsubmit=e=>{e.preventDefault();if(inp.value.trim())r(inp.value.trim())}});inp.blur();w.remove();return txt}
-// risponde a cio' che ha scritto: 'nut', 'stop' (niente da dire) oppure 'ok'
-async function answer(txt,first){
- if(isNut(txt))return 'nut';
- if(aboutDaniele(txt)){for(const l of DAN[dani++%DAN.length])await line(isay,l);return 'ok'}
- const n=norm(txt);
- if(/^(niente|nulla|no|boh|non so|nessuna cosa|niente di niente)$/.test(n)){await line(isay,first?'Ah, ok. Proseguiamo!':'Va bene, allora proseguiamo!');return 'stop'}
- const c=CHAT.find(([re])=>re.test(n));if(c&&!(first&&REPLY.some(([re])=>re.test(n)))){await line(isay,pick(c[1]));return 'ok'}
- const hit=REPLY.find(([re])=>re.test(n));if(hit){await line(isay,hit[1]);return 'ok'}
- if(first){await line(isay,`«${txt.length>32?txt.slice(0,30)+'…':txt}»? Mmh... non mi sembra, qui è tutto come sempre!`);return 'ok'}
- await line(isay,pick(/\?\s*$/.test(txt)||/^(perche|come|cosa|quando|dove|chi|quale|quanto)\b/.test(n)?ASKG:GEN));return 'ok';
+const SPOIL=['Eh no! Il Grande Capo mi ha severamente vietato di svelarti regali e simboli.','Mi piacerebbe tanto dirtelo... ma il Grande Capo me lo impedisce!','Top secret! Se il Grande Capo scopre che ho fatto spoiler, mi trasforma in un ghiacciolo.','Niente anticipazioni: ordini del Grande Capo!'];
+const HOW=[
+ [/grande capo|capo/,'Il Grande Capo? Non posso dirti chi è... ma ti vuole un mondo di bene!'],
+ [/come funzion|cosa devo fare|che devo fare|come si gioca|regol|istruzion|spiega|come faccio|a cosa serv|cosa si fa/,"È semplice: dal 20 al 24 dicembre entri nel mio igloo magico, la sfera rivela un animaletto e quell'animaletto ti dice quale regalo aprire quel giorno."],
+ [/quando|che ora|orario|a che ora|ogni quanto|quanto manca|conto alla rovescia|countdown/,'Ogni giorno si sblocca un nuovo segreto: dentro la sfera c\'è un conto alla rovescia che ti dice quanto manca al prossimo.'],
+ [/quant/,'Sono cinque giorni, dal 20 al 24 dicembre: un segreto al giorno, un regalo al giorno!'],
+ [/dove/,'I regali li custodisco io, sotto l\'albero del mio igloo: te li consegno uno alla volta.'],
+ [/torn|riveder|di nuovo|rientr|ricord/,'Puoi tornare quando vuoi! E nell\'igloo puoi toccare la sfera per rivedere il calendario.'],
+ [/sfera|calendari/,'La mia sfera magica custodisce il futuro del tuo calendario: ogni giorno mostra un nuovo animaletto.'],
+ [/igloo/,'Il mio igloo magico è qui dietro: dentro ci sono la sfera, l\'albero e tutti i tuoi regali.'],
+ [/perche|motivo|come mai/,'Perché qualcuno che ti vuole tanto bene voleva rendere speciale ogni giorno fino a Natale!'],
+ [/chi ti (manda|ha mandat)|chi ha (fatto|creato|organizzat)/,'Mi ha mandato il tuo fidanzato: un ragazzo davvero speciale!']];
+const isSpoil=n=>/spoiler|indizi|anticip|svel|sorpres|regal|simbol|animal|animalett|pacc|cosa c e dentro|chi esce|chi uscira|cosa esce|cosa uscira|domani|prossim/.test(n);
+// risponde a cio' che ha scritto. mode: 'out' (fuori), 'notice' (prima risposta del 24), 'chat'
+async function answer(txt,mode,el=isay){
+ const n=norm(txt),first=mode==='notice';
+ if(mode!=='out'&&isNut(txt))return 'nut';
+ if(aboutDaniele(txt)){for(const l of DAN[dani++%DAN.length])await line(el,l);return 'ok'}
+ if(/^(niente|nulla|no|boh|non so|nessuna cosa|niente di niente|nessuna|no grazie)$/.test(n)){await line(el,mode==='out'?'Nessuna domanda? Perfetto!':first?'Ah, ok. Proseguiamo!':'Va bene, allora proseguiamo!');return 'stop'}
+ if(!first){const h=HOW.find(([re])=>re.test(n));const how=h&&/come funzion|cosa devo|che devo|regol|istruzion|spiega|come faccio|grande capo/.test(n);
+  if(how){await line(el,h[1]);return 'ok'}
+  if(isSpoil(n)){await line(el,pick(SPOIL));return 'ok'}
+  if(h){await line(el,h[1]);return 'ok'}}
+ const c=CHAT.find(([re])=>re.test(n));if(c&&!(first&&REPLY.some(([re])=>re.test(n)))){await line(el,pick(c[1]));return 'ok'}
+ if(mode!=='out'){const hit=REPLY.find(([re])=>re.test(n));if(hit){await line(el,hit[1]);return 'ok'}}
+ if(first){await line(el,`«${txt.length>32?txt.slice(0,30)+'…':txt}»? Mmh... non mi sembra, qui è tutto come sempre!`);return 'ok'}
+ await line(el,pick(/\?\s*$/.test(txt)||/^(perche|come|cosa|quando|dove|chi|quale|quanto)\b/.test(n)?ASKG:GEN));return 'ok';
+}
+// "Hai qualcosa da chiedermi?" con casella di testo (fuori dall'igloo, ogni giorno)
+async function askOpt(q){const w=q24(`<p>${q}</p><form><input type="text" maxlength="120" autocomplete="off" aria-label="${q}" placeholder="Scrivi qui..."><div class="cbtns"><button type="submit" disabled>Chiedi</button><button type="button" class="n">No, andiamo!</button></div></form>`);
+ const inp=w.querySelector('input'),btn=w.querySelector('button');inp.oninput=()=>btn.disabled=!inp.value.trim();setTimeout(()=>inp.focus(),250);
+ const txt=await new Promise(r=>{w.querySelector('form').onsubmit=e=>{e.preventDefault();if(inp.value.trim())r(inp.value.trim())};w.querySelector('.n').onclick=()=>r(null)});inp.blur();w.remove();return txt}
+async function chat(el){
+ for(let k=0;;k++){
+  const q=k?'Hai qualcos\'altro da chiedermi?':'Hai qualcosa da chiedermi?';
+  el.textContent=q;el.hidden=false;
+  const txt=await askOpt(q);
+  if(txt===null)return;
+  if(await answer(txt,'out',el)==='stop')return;
+ }
 }
 async function notice(){
  italk('Noti qualcosa di diverso?');
  if(!await choose('Noti qualcosa di diverso?','Sì','No')){await line(isay,'Ah, ok. Proseguiamo!');return 'no'}
  italk('Cosa?');
- let r=await answer(await ask24('Cosa noti?','Scrivi qui...'),true);
+ let r=await answer(await ask24('Cosa noti?','Scrivi qui...'),'notice');
  while(r==='ok'){
   italk('');
   if(!await choose('Vuoi dire qualcos\'altro al pinguino?','Continua la conversazione','Prosegui',true)){await line(isay,'Va bene, proseguiamo!');return 'no'}
   italk('Dimmi pure!');
-  r=await answer(await ask24('Scrivi al pinguino','Scrivi qui...'),false);
+  r=await answer(await ask24('Scrivi al pinguino','Scrivi qui...'),'chat');
  }
  return r;
 }
@@ -1114,40 +1144,31 @@ async function nutScene(){
  await nl('Ascoltami bene: sono tenuto in ostaggio dentro un pacco...');
  await nl('...un pacco che ha come simbolo un pinguino! Ti prego, liberami!');
  nsay.hidden=true;
- // il pinguino stregone si arrabbia e ti accompagna fuori
+ // il pinguino stregone si arrabbia e se ne va
  shake(ipw,8,500);
  await line(isay,'EHM! Basta così, chiacchierone!');
  shake(ipw,8,500);
- await line(isay,'Asia, per oggi la visita è finita. Forza, ti accompagno fuori!');
+ await line(isay,'Hmpf! Io me ne vado. Arrangiatevi!');
  italk('');
  await anim(ipw,[{transform:'none'},{transform:'translateY(-18%)',offset:.5},{transform:'none'}],{duration:500,easing:'ease-out'});
  {const door=atAz(-29,{inset:.25}),deer=atAz(-21,{d:2.45}),back=[deer[0]+.45,0,deer[2]+.42];
   const {T:TT,pts,len,kf}=pathKF([SEAT,[SEAT[0],0,SEAT[2]],back,door]);
-  const dur=R?1:Math.max(3000,TT*1300),dz=ipw.style.zIndex,i=pts.findIndex(p=>p[2]>deer[2]-.25);
+  const dur=R?1:Math.max(3000,TT*1300),i=pts.findIndex(p=>p[2]>deer[2]-.25);
   ip.classList.add('walk');setTimeout(()=>ipw.style.zIndex=95,dur*len[Math.max(i,1)]/TT);
   await anim(ipw,kf,{duration:dur,easing:'linear'});
   await anim(ipw,[{opacity:1},{opacity:0}],{duration:400});
   ip.classList.remove('walk');}
- // fuori dall'igloo
- fade.hidden=false;fade.style.zIndex=460;
- await anim(fade,[{opacity:0},{opacity:1}],{duration:900,easing:'ease-in'});
- wr.remove();inside.hidden=true;$('#stage').hidden=false;scene.getAnimations().forEach(a=>a.cancel());talk('');
- hm.animate([{transform:pos,opacity:0}],{duration:0,fill:'forwards'});
- await anim(fade,[{opacity:1},{opacity:0}],{duration:900});
- fade.hidden=true;fade.style.zIndex='';
- await anim(hm,[{transform:pos,opacity:0},{transform:pos,opacity:1}],{duration:450});
- await moveTo('translate(0px,2%) scale(1.15)',2600);
- shake(hm,6,500);
- await line(say,'Hmpf! Quello schiaccianoci parla davvero troppo...');
- await line(say,'E va bene, niente sfera oggi: il segreto del 24 te lo mostro io!');
- talk('');
- await bigPenguin();
+ await wait(400);
+ shake(wr.firstChild,4,500);
+ await nl('Sbrigati a scartarmi!!!');
+ nsay.hidden=true;
+ await bigPenguin(wr);
 }
-async function bigPenguin(){
+async function bigPenguin(from){
  const o=document.createElement('div');o.id='p24';o.setAttribute('role','dialog');o.setAttribute('aria-label','Il simbolo del 24 dicembre: il pinguino');
  o.innerHTML=`<div class="pm"><div class="rays" aria-hidden="true"></div><div class="pc"><img src="${AN[4][2]}" alt="Il pinguino"></div><span class="day"><span class="n">24</span> dic</span></div><p class="ocap">Oggi, <span class="n">24</span> dicembre: il pinguino!<small>Buon Natale, Asia!</small></p>`;
  document.body.append(o);
- const m=o.querySelector('.pm'),cap=o.querySelector('.ocap'),d=door.getBoundingClientRect(),mb=m.getBoundingClientRect();
+ const m=o.querySelector('.pm'),cap=o.querySelector('.ocap'),d=(from||door).getBoundingClientRect(),mb=m.getBoundingClientRect();
  o.animate([{opacity:0},{opacity:1}],{duration:R?1:700,fill:'backwards'});
  await anim(m,[{transform:`translate(${(d.left+d.width/2-mb.left-mb.width/2).toFixed(1)}px,${(d.top+d.height/2-mb.top-mb.height/2).toFixed(1)}px) scale(.08) rotate(-30deg)`,filter:'blur(8px)'},{transform:'scale(1.08)',filter:'blur(0)',offset:.75},{transform:'none',filter:'blur(0)'}],{duration:1500,easing:'ease-out'});
  cap.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:R?1:600,fill:'backwards'});
