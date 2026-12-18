@@ -734,14 +734,13 @@ async function arrive(){
  if(t>24){for(const l of ['Ciao Asietta, buon Natale!','Ti ho tenuto da parte tutti i tuoi regali.','Seguimi nell\'igloo magico!'])await line(say,l);talk('');goIn();return}
  if(done){for(const l of ['Bentornata, Asietta!','Il regalo di oggi l\'hai già riscattato: è sul tavolo che ti aspetta.','Vieni, entriamo!'])await line(say,l);talk('');goIn();return}
  if(back){
-  await line(say,{21:'Bentornata, Asietta! Secondo giorno di magia!',22:'Eccoti di nuovo, Asietta! Siamo già al terzo giorno.',23:'Ciao Asietta! È il penultimo giorno di magia...',24:'Asietta! È finalmente la vigilia di Natale!'}[t]);
+  await line(say,{21:'Bentornata, Asietta! Oggi è il 21 dicembre.',22:'Eccoti di nuovo, Asietta! Oggi è il 22 dicembre.',23:'Ciao Asietta! Oggi è il 23 dicembre.',24:'Asietta! Oggi è il 24 dicembre, la vigilia di Natale!'}[t]);
   await line(say,'Sei qui per riscattare il tuo regalo giornaliero, vero?');
   await line(say,ST.opened.includes(t-1)?`Ieri la sfera ti ha mostrato ${nameOf(ORDER[t-21])}: chissà chi uscirà oggi!`:'Chissà chi uscirà oggi dalla sfera!');
   await line(say,'Seguimi, andiamo!');talk('');goIn();return}
- await line(say,'Ciao Asietta, ti stavo aspettando!');
- await line(say,'Io sono il pinguino stregone.');
- await line(say,"Nel mio igloo magico ho le risposte a tutto.");
- await line(say,{20:'E oggi la mia sfera si è appena risvegliata... vieni, seguimi dentro!',21:'La mia sfera ha già qualcosa da mostrarti... vieni, seguimi dentro!',22:'La mia sfera ha già qualcosa da mostrarti... vieni, seguimi dentro!',23:'La mia sfera ha già qualcosa da mostrarti... vieni, seguimi dentro!',24:"È la vigilia di Natale: la sfera custodisce l'ultimo segreto... vieni, seguimi dentro!"}[t]||'Vieni, seguimi dentro!');
+ await line(say,'Ciao Asia, sono il pinguino stregone!');
+ await line(say,'Sei stata inviata al Polo Nord dal tuo fidanzato per scoprire il futuro del tuo calendario.');
+ await line(say,'Seguimi!');
  talk('');
  ask();
 }
@@ -850,8 +849,8 @@ async function enterIgloo(){
  ipw.style.zIndex=dz;ip.classList.remove('walk');
  await anim(ipw,[{transform:'none'},{transform:'translateY(-22%)',offset:.45},{transform:'translateY(5%)'}],{duration:650,easing:'ease-out'});
  const {t}=ST,past=[20,21,22,23,24].filter(d=>d<t).length;
- const PROMPT={20:'È il primo giorno: vediamo cosa ha in serbo la sfera...',21:'Secondo giorno: vediamo chi esce oggi...',22:'Terzo giorno: la sfera si sta già agitando...',23:'Penultimo giorno: guarda bene dentro la sfera...',24:"È la vigilia: la sfera custodisce l'ultimo segreto..."};
- const BYE={20:'Torna domani: la sfera rivelerà il secondo segreto.',21:'Torna domani: la sfera rivelerà il terzo segreto.',22:'Torna domani: la sfera rivelerà il quarto segreto.',23:"Torna domani per l'ultimo segreto: la vigilia di Natale!",24:'Buon Natale, Asietta!'};
+ const PROMPT={20:'Oggi è il 20 dicembre: vediamo cosa ha in serbo la sfera...',21:'Oggi è il 21 dicembre: vediamo chi esce...',22:'Oggi è il 22 dicembre: la sfera si sta già agitando...',23:'Oggi è il 23 dicembre: guarda bene dentro la sfera...',24:"Oggi è il 24 dicembre, la vigilia: la sfera custodisce l'ultimo segreto..."};
+ const BYE={20:'Torna domani, il 21 dicembre: la sfera avrà un nuovo segreto per te.',21:'Torna domani, il 22 dicembre: la sfera avrà un nuovo segreto per te.',22:'Torna domani, il 23 dicembre: la sfera avrà un nuovo segreto per te.',23:"Torna domani, il 24 dicembre, per l'ultimo segreto!",24:'Buon Natale, Asietta!'};
  const REACT={3:'Muuu! Oggi tocca alla mucca!',0:'Una scimmietta! Che birbante...',1:'Un koala! Tenerissimo e un po\' dormiglione.',2:'Un orsetto! Pronto per un abbraccio.','-1':'Un punto di domanda... anche la mia sfera sa mantenere un segreto!'};
  if(t<20){
   await line(isay,'Eccoci!');
