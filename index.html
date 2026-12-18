@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Il pinguino di Natale</title>
-<meta name="claude:search" content="Una scena natalizia notturna al Polo con tanti pinguini. Un pinguino stregone con barba lunga e bastone magico esce dall'igloo, viene verso di te e saluta Asietta e la invita a seguirlo nell'igloo magico. Dentro l'igloo, vista in prima persona seduti al tavolo con due tisane in tazze di pan di zenzero, una sfera magica rivela in ordine casuale gli animaletti (scimmia, koala, orsetto, mucca) che indicano quale regalo aprire dal 20 al 23 dicembre, con il 24 ancora segreto.">
+<meta name="claude:search" content="Una scena natalizia notturna al Polo con tanti pinguini. Un pinguino stregone con barba lunga e bastone magico esce dall'igloo, viene verso di te e saluta Asietta e la invita a seguirlo nell'igloo magico. Dentro l'igloo, vista in prima persona seduti al tavolo con due tisane in tazze di pan di zenzero, una sfera magica rivela uno alla volta gli animaletti (scimmia, koala, orsetto, mucca) che indicano quale regalo aprire dal 20 al 23 dicembre, con il 24 ancora segreto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -785,7 +785,8 @@ async function enterIgloo(){
  vision();
 }
 
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// ordine fisso dei giorni 20, 21, 22, 23 (indici in AN: 0 scimmietta, 1 koala, 2 orsetto, 3 mucca)
+const ORDER=[3,0,1,2];
 const SLOT=[[22,37],[50,33],[78,37],[35,70],[65,70]];
 const medHTML=(i,day,cls='')=>`<div class="med ${cls}"><div class="mc">${i<0?'<span class="q">?</span>':`<img src="${AN[i][2]}" alt="">`}</div><span class="day">${day}</span></div>`;
 
@@ -806,7 +807,7 @@ async function vision(){
  ball.classList.remove('charge');
  cap.textContent='La sfera si sta risvegliando...';
  await wait(1400);
- const order=shuffle([0,1,2,3]);
+ const order=ORDER;
  for(let k=0;k<5;k++){
   const i=k<4?order[k]:-1,day=20+k;
   slots.insertAdjacentHTML('beforeend',medHTML(i,`${day} dic`,'big'));
