@@ -175,6 +175,8 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 .q24 form{display:grid;gap:12px}
 .q24 input{width:100%;box-sizing:border-box;border:0;border-radius:999px;padding:14px 20px;font:700 17px Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;box-shadow:inset 0 2px 6px rgba(0,0,0,.15);outline:none}
 .q24 input:focus-visible{box-shadow:0 0 0 3px #ffd978}
+.q24 .cbtns button.red{background:#d62839;color:#fff;box-shadow:0 6px 0 #8f1622,0 12px 26px rgba(0,0,0,.3)}
+.q24 .cbtns button.red:active{box-shadow:0 2px 0 #8f1622,0 6px 14px rgba(0,0,0,.3)}
 .q24 button:disabled{opacity:.5;cursor:default}
 .ec,.zz{display:none}.sleep .eo{display:none}.sleep .ec,.sleep .zz{display:inline}
 .zz text{animation:zz 3s ease-in-out infinite;transform-box:fill-box}.zz text:nth-child(2){animation-delay:.5s}.zz text:nth-child(3){animation-delay:1s}
@@ -1087,8 +1089,8 @@ async function answer(txt,mode,el=isay){
  await line(el,pick(/\?\s*$/.test(txt)||/^(perche|come|cosa|quando|dove|chi|quale|quanto)\b/.test(n)?ASKG:GEN));return 'ok';
 }
 // "Hai qualcosa da chiedermi?" con casella di testo (fuori dall'igloo, ogni giorno)
-async function askOpt(q){const w=q24(`<p>${q}</p><form><input type="text" maxlength="120" autocomplete="off" aria-label="${q}" placeholder="Scrivi qui..."><div class="cbtns"><button type="submit" disabled>Chiedi</button><button type="button" class="n">No, andiamo!</button></div></form>`);
- const inp=w.querySelector('input'),btn=w.querySelector('button');inp.oninput=()=>btn.disabled=!inp.value.trim();setTimeout(()=>inp.focus(),250);
+async function askOpt(q){const w=q24(`<p>${q}</p><form><input type="text" maxlength="120" autocomplete="off" aria-label="${q}" placeholder="Scrivi qui..."><div class="cbtns"><button type="button" class="n">No, andiamo!</button><button type="submit" class="red" disabled>Chiedi</button></div></form>`);
+ const inp=w.querySelector('input'),btn=w.querySelector('button[type=submit]');inp.oninput=()=>btn.disabled=!inp.value.trim();setTimeout(()=>inp.focus(),250);
  const txt=await new Promise(r=>{w.querySelector('form').onsubmit=e=>{e.preventDefault();if(inp.value.trim())r(inp.value.trim())};w.querySelector('.n').onclick=()=>r(null)});inp.blur();w.remove();return txt}
 async function chat(el){
  for(let k=0;;k++){
