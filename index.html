@@ -1204,24 +1204,39 @@ const MUS={ctx:null,m:null,cur:null,timer:0,on:(()=>{try{return localStorage.get
 const NF=n=>{const m=/^([A-G])(#?)(\d)$/.exec(n);return 440*2**(([0,2,4,5,7,9,11]['CDEFGAB'.indexOf(m[1])]+(m[2]?1:0)+12*(+m[3]+1)-69)/12)};
 function ac(){if(!MUS.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;MUS.ctx=new C();MUS.m=MUS.ctx.createGain();MUS.m.gain.value=MUS.on?1:0;MUS.m.connect(MUS.ctx.destination)}
  if(MUS.ctx.state==='suspended'&&!document.hidden)MUS.ctx.resume();return MUS.ctx}
-function bell(out,t,f,len,vol){const c=MUS.ctx;for(const [k,v,d] of [[1,1,1],[2,.28,.6],[4,.09,.25]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*k;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len*d);o.connect(g);g.connect(out);o.start(t);o.stop(t+len*d+.05)}}
-function pluck(out,t,f,len,vol){const c=MUS.ctx,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.05)}
+// strumenti
+function env(g,t,v,att,dec){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dec)}
+function partials(out,t,f,vol,P,type='sine'){const c=MUS.ctx;for(const [k,v,d] of P){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f*k;env(g,t,vol*v,.006,d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)}}
+const INST={
+ piano:(o,t,f,v)=>partials(o,t,f,v,[[1,1,1.5],[2,.45,1],[3,.22,.7],[4,.12,.5],[5,.06,.35]]),
+ celesta:(o,t,f,v)=>partials(o,t,f,v,[[1,1,1.9],[2,.18,.9],[4,.22,.35],[5.4,.05,.18]]),
+ pizz:(o,t,f,v)=>partials(o,t,f,v,[[1,1,.32],[2,.35,.2],[3,.15,.12]],'triangle'),
+ sleigh:(o,t,f,v)=>{const c=MUS.ctx;if(!MUS.nz){const n=c.sampleRate*.3,bf=c.createBuffer(1,n,c.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;MUS.nz=bf}
+  const s=c.createBufferSource(),hp=c.createBiquadFilter(),g=c.createGain();s.buffer=MUS.nz;hp.type='highpass';hp.frequency.value=6500;env(g,t,v,.004,.16);s.connect(hp);hp.connect(g);g.connect(o);s.start(t);s.stop(t+.2);
+  for(let k=0;k<3;k++)partials(o,t+k*.012,5200+Math.random()*3800,v*.25,[[1,1,.09]])}};
+// Jingle Bells (strofa + ritornello) con accompagnamento "oom-pah" e sonagli
+const CH={C:['C3','G2',['C4','E4','G4']],F:['F2','C3',['C4','F4','A4']],G:['G2','D3',['B3','D4','G4']],Dm:['D3','A2',['D4','F4','A4']],D:['D3','A2',['C4','D4','F#4']]};
+const q=(...n)=>n.map(x=>[x,1]);
+const JB_V=[...q('G4','E5','D5','C5'),['G4',3],['G4',.5],['G4',.5],...q('G4','E5','D5','C5'),['A4',4],...q('A4','F5','E5','D5'),['B4',4],...q('G5','G5','F5','D5'),['E5',4],
+ ...q('G4','E5','D5','C5'),['G4',4],...q('G4','E5','D5','C5'),['A4',3],['A4',1],...q('A4','F5','E5','D5'),...q('G5','G5','G5','G5'),...q('A5','G5','F5','D5'),['C5',2],['G5',2]];
 const JB_A=[['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4]];
+const JB_C=[...JB_A,['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],
+ ...JB_A,['F5',1],['F5',1],['F5',1],['F5',1],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['G5',1],['G5',1],['F5',1],['D5',1],['C5',3],[0,1]];
+const oom=bars=>bars.split(' ').flatMap(k=>{const [r,f,tri]=CH[k];return [[r,1],[tri,1],[f,1],[tri,1]]});
 const SONGS={
- jingle:{beat:.5,vol:.12,len:2.2,mel:[...JB_A,['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],
-  ...JB_A,['F5',1],['F5',1],['F5',1],['F5',1],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['G5',1],['G5',1],['F5',1],['D5',1],['C5',3],[0,5]],
-  bass:'C3 G2 C3 G2 C3 G2 C3 G2 F2 C3 C3 G2 D3 A2 G2 D3 C3 G2 C3 G2 C3 G2 C3 G2 F2 C3 C3 G2 G2 D3 C3 G2 0 0'.split(' ').map(n=>[n==='0'?0:n,2]),bvol:.055},
- nut:{beat:.3,vol:.14,len:1.6,mel:(()=>{const b1=['G5','E5','G5','F#5'],b2=[['D#5',1],['F#5',1],['E5',2]],b3=['D5','D5','D5','C#5'],b4=['C5','C5','C5','B4'];const one=a=>a.map(n=>[n,1]);
-  return [...one(b1),...b2,...one(b3),...one(b4),...one(b1),...b2,...one(b3),...one(['C5','B4','A#4','B4']),...one(['B4','E5','G5','B5']),['E6',4],[0,4]]})(),
-  bass:Array.from({length:12},()=>[['E3',1],[0,1],['B2',1],[0,1]]).flat(),bvol:.1,pl:true}};
+ jingle:{beat:.5,tracks:[
+  {i:'piano',v:.11,n:[...JB_V,...JB_C]},
+  {i:'piano',v:.04,n:oom('C C C F Dm G G C C C C F Dm G G C C C C C F C D G C C C C F C G C')},
+  {i:'sleigh',v:.05,n:Array.from({length:256},(_,k)=>['x',.5,k%2?.45:1])}]},
+ nut:{beat:.36,tracks:[
+  {i:'celesta',v:.15,n:(()=>{const b1=q('G5','E5','G5','F#5'),b2=[['D#5',1],['F#5',1],['E5',2]],b3=q('D5','D5','D5','C#5'),b4=q('C5','C5','C5','B4');
+    return [[0,16],...b1,...b2,...b3,...b4,...b1,...b2,...b3,...q('C5','B4','A#4','B4'),...q('B4','E5','G5','B5'),['E6',3],[0,1]]})()},
+  {i:'pizz',v:.11,n:Array.from({length:14},()=>[['E2',1],[['G3','B3','E4'],1,.55],['B1',1],[['G3','B3','E4'],1,.55]]).flat()}]}};
 function play(name){const c=ac();if(!c)return;if(MUS.cur&&MUS.cur.name===name)return;stopSong();
  const S=SONGS[name],g=c.createGain();g.connect(MUS.m);g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(1,c.currentTime+.8);
- const st={name,g,t:c.currentTime+.15,mi:0,bt:c.currentTime+.15,bi:0};MUS.cur=st;
+ const t0=c.currentTime+.15,st={name,g,tr:S.tracks.map(()=>({t:t0,i:0}))};MUS.cur=st;
  const tick=()=>{if(MUS.cur!==st)return;const hz=c.currentTime+1.2;
-  while(st.t<hz){const [n,d]=S.mel[st.mi];if(n)bell(g,st.t,NF(n),S.len,S.vol);st.t+=d*S.beat;st.mi=(st.mi+1)%S.mel.length}
-  while(st.bt<hz){const [n,d]=S.bass[st.bi];if(n)(S.pl?pluck:bell)(g,st.bt,NF(n),S.pl?.35:S.len,S.bvol);st.bt+=d*S.beat;st.bi=(st.bi+1)%S.bass.length}};
+  S.tracks.forEach((T,k)=>{const p=st.tr[k];while(p.t<hz){const [n,d,acc=1]=T.n[p.i];if(n)for(const x of [].concat(n))INST[T.i](g,p.t,x==='x'?0:NF(x),T.v*acc);p.t+=d*S.beat;p.i=(p.i+1)%T.n.length}})};
  tick();MUS.timer=setInterval(tick,250)}
 function stopSong(){const s=MUS.cur;if(!s)return;MUS.cur=null;clearInterval(MUS.timer);const t=MUS.ctx.currentTime;s.g.gain.cancelScheduledValues(t);s.g.gain.setValueAtTime(s.g.gain.value,t);s.g.gain.linearRampToValueAtTime(0,t+.7);setTimeout(()=>s.g.disconnect(),900)}
 // pulsante per togliere/rimettere l'audio
