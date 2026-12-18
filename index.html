@@ -797,7 +797,7 @@ async function arrive(){
  talk('');goIn();
 }
 hm.style.opacity='0';
-(document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}))).then(()=>{hm.style.opacity='';arrive()});
+(document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}))).then(()=>READY).then(()=>{hm.style.opacity='';arrive()});
 
 function ask(){
  choice.hidden=false;
@@ -848,23 +848,38 @@ async function goIn(){
 // ordine fisso: 20 mucca, 21 scimmietta, 22 koala, 23 orsetto, 24 segreto (indici in AN)
 const ORDER=[3,0,1,2,4];
 const SLOT=[[22,37],[50,33],[78,37],[35,70],[65,70]];
-const OFF=(()=>{const q=+new URLSearchParams(location.search).get('prova');if(!(q>=1&&q<=31))return 0;const n=new Date();return new Date(n.getFullYear(),11,q,n.getHours(),n.getMinutes(),n.getSeconds())-n})();
-const now=()=>new Date(Date.now()+OFF);
-const todayN=()=>{const n=now();return n.getMonth()===11?n.getDate():n.getMonth()===0?99:0};
+// Ora "vera": presa dal server del sito (intestazione Date), non dall'orologio del telefono,
+// cosi' cambiare data/ora sull'iPhone non fa avanzare i giorni. Il giorno si calcola sull'ora italiana.
+let SOFF=0,OFF=0;
+const ROME=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+const rome=d=>{const o={};for(const p of ROME.formatToParts(d))if(p.type!=='literal')o[p.type]=+p.value;return o};
+const now=()=>new Date(Date.now()+SOFF+OFF);
+const todayN=()=>{const r=rome(now());return r.month===12?r.day:r.month===1?99:0};
+async function syncTime(){if(location.protocol==='file:')return false;
+ for(let k=0;k<3;k++){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),4000),t0=Date.now();
+  const r=await fetch(location.pathname+'?ora='+t0,{method:'HEAD',cache:'no-store',signal:c.signal});clearTimeout(tm);
+  const h=Date.parse(r.headers.get('date')||'');if(h){SOFF=h+500-(t0+Date.now())/2;return true}}catch(e){}}
+ return false}
+// in prova (?prova=N) si simula il giorno N di dicembre alla stessa ora (italiana)
+function setProva(){const q=+new URLSearchParams(location.search).get('prova');if(!(q>=1&&q<=31))return;
+ const real=Date.now()+SOFF,r=rome(new Date(real));OFF=Date.UTC(r.year,11,q,r.hour,r.minute,r.second)-3600e3-real}
 // memoria per dispositivo dei giorni gia aperti.
 // Con ?prova=N non si salva niente: ogni apertura e' come la prima volta di quel giorno (i giorni prima risultano gia aperti)
 const PROVA=new URLSearchParams(location.search).has('prova'),SKEY='pinguino-aperti';
 const SALT=(new URLSearchParams(location.search).get('saltati')||'').split(',').map(Number);
 const loadOpened=()=>{if(PROVA){const t=todayN();return [20,21,22,23,24].filter(d=>d<t&&!SALT.includes(d))}try{return JSON.parse(localStorage.getItem(SKEY)||'[]').filter(d=>d>=20&&d<=24)}catch(e){return []}};
 const markOpened=d=>{const o=PROVA?[...ST.opened]:loadOpened();if(!o.includes(d)){o.push(d);if(!PROVA)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}ST.opened=o};
-const ST=(()=>{const t=todayN(),opened=loadOpened();const done=t>=20&&t<24&&opened.includes(t);return {t,opened,done,back:t>=21&&t<=24&&opened.some(d=>d<t),missed:t>=21&&t<=24&&!done?[20,21,22,23].filter(d=>d<t&&!opened.includes(d)):[]}})();
+const ST={};
+function initST(){const t=todayN(),opened=loadOpened();const done=t>=20&&t<24&&opened.includes(t);Object.assign(ST,{t,opened,done,back:t>=21&&t<=24&&opened.some(d=>d<t),missed:t>=21&&t<=24&&!done?[20,21,22,23].filter(d=>d<t&&!opened.includes(d)):[]})}
 const isMissed=d=>ST.missed.includes(+d);
+const READY=syncTime().then(()=>{setProva();initST();initNut();watchDay()});
+window.pinguinoOra=()=>({giorno:ST.t,vera:now().toLocaleString('it-IT',{timeZone:'Europe/Rome'}),telefono:new Date().toLocaleString('it-IT'),scarto_min:Math.round(SOFF/60000)});
 // se il sito resta aperto quando cambia il giorno, si ricarica da solo (a fine visita o quando si torna sulla pagina)
 let IDLE=false;
-if(!PROVA){const chk=force=>{if(todayN()!==ST.t&&(force||IDLE||document.hidden))location.reload()};
- setInterval(()=>chk(false),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk(true)})}
+function watchDay(){if(PROVA)return;const chk=force=>{if(todayN()!==ST.t&&(force||IDLE||document.hidden))location.reload()};
+ setInterval(()=>chk(false),15000);document.addEventListener('visibilitychange',async()=>{if(!document.hidden){await syncTime();chk(true)}})}
 // lo schiaccianoci cresce un pochino ogni giorno; il 24 diventa enorme (e dorme)
-{const t=ST.t,k=t<20?1:t>24?1.55:{20:1.08,21:1.17,22:1.28,23:1.42,24:4.4}[t],cx=t===24?30:78,nut=$('#nut'),sh=$('#nutsh');
+function initNut(){const t=ST.t,k=t<20?1:t>24?1.55:{20:1.08,21:1.17,22:1.28,23:1.42,24:4.4}[t],cx=t===24?30:78,nut=$('#nut'),sh=$('#nutsh');
  if(k>1){nut.setAttribute('transform',`translate(${cx} 247) scale(${k}) translate(-12 -55)`);sh.setAttribute('cx',cx);sh.setAttribute('rx',(14*Math.min(k,3.7)).toFixed(1));sh.setAttribute('ry',(2.5*Math.min(k,2)).toFixed(1))}
  if(t===24){$('#itree').style.overflow='visible';nut.classList.add('sleep')}}
 // regali accumulati sul tavolo: posizione (x,z) per ogni giorno
@@ -877,7 +892,7 @@ function floorPos(d){const k=d-20,{x,z,n,tg}=wallFrame(34,.4),off=[[-.42,.42],[-
 function placeGifts(){for(const d in GIFTS){const fl=+d<ST.t&&!isMissed(d),[x,z]=fl?floorPos(+d):GPOS[d],[X,Y,dd]=proj(x,fl?0:.45,z),w=fl?.3:d==ST.t?.25:.21,wu=V.f*w/dd,e=GIFTS[d].style;
  e.left=(X-wu/2)/10+'%';e.width=wu/10+'%';e.bottom=(V.H-Y)/V.H*100+'%';e.zIndex=fl?200-Math.round(dd*40):330-Math.round(dd*20)}}
 function tableGifts(){for(let d=20;d<=Math.min(24,ST.t);d++){if((d===ST.t&&!ST.done)||isMissed(d))continue;giftEl(d).style.visibility='visible'}}
-const dayStart=d=>{const n=now();return new Date(n.getFullYear(),11,d)};
+const dayStart=d=>new Date(Date.UTC(rome(now()).year,11,d)-3600e3); // mezzanotte italiana (UTC+1 a dicembre)
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#ffd978"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#ffd978" stroke-width="2.4" fill="none"/></svg>';
 const p2=n=>String(n).padStart(2,'0');
 function left(d){let ms=Math.max(0,dayStart(d)-now()),s=Math.floor(ms/1000);const g=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
