@@ -1,3 +1,3 @@
-# giorno-20
+# Pinguino stregone
 
 Una piccola scena natalizia interattiva.
