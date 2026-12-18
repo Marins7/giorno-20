@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Il pinguino di Natale</title>
-<meta name="claude:search" content="Una scena natalizia notturna al Polo con tanti pinguini. Un pinguino stregone con barba lunga e bastone magico esce dall'igloo, viene verso di te e saluta Asietta e la invita a seguirlo nell'igloo magico. Dentro l'igloo, vista in prima persona seduti al tavolo con due tisane in tazze di pan di zenzero, una sfera magica rivela ogni giorno, dal 20 dicembre a mezzanotte, l'animaletto del regalo da aprire, con un conto alla rovescia per il giorno dopo; poi il pinguino prende il regalo da sotto l'albero.">
+<meta name="claude:search" content="Una scena natalizia notturna al Polo con tanti pinguini. Un pinguino stregone con barba lunga e bastone magico esce dall'igloo, viene verso di te e saluta Asietta e la invita a seguirlo nell'igloo magico. Dentro l'igloo, vista in prima persona seduti al tavolo con due tisane in tazze di pan di zenzero, una sfera magica rivela ogni giorno, dal 20 dicembre, l'animaletto del regalo da aprire, con un conto alla rovescia per il giorno dopo; poi il pinguino prende il regalo da sotto l'albero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -790,17 +790,17 @@ const SLOT=[[22,37],[50,33],[78,37],[35,70],[65,70]];
 const OFF=(()=>{const q=+new URLSearchParams(location.search).get('prova');if(!(q>=1&&q<=31))return 0;const n=new Date();return new Date(n.getFullYear(),11,q,n.getHours(),n.getMinutes(),n.getSeconds())-n})();
 const now=()=>new Date(Date.now()+OFF);
 const todayN=()=>{const n=now();return n.getMonth()===11?n.getDate():n.getMonth()===0?99:0};
-// memoria per dispositivo dei giorni gia aperti (in prova si usa una memoria separata)
-const SKEY=OFF||new URLSearchParams(location.search).has('prova')?'pinguino-aperti-prova':'pinguino-aperti';
-if(new URLSearchParams(location.search).has('reset'))try{localStorage.removeItem(SKEY)}catch(e){}
-const loadOpened=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'[]').filter(d=>d>=20&&d<=24)}catch(e){return []}};
-const markOpened=d=>{const o=loadOpened();if(!o.includes(d)){o.push(d);try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}ST.opened=o};
+// memoria per dispositivo dei giorni gia aperti.
+// Con ?prova=N non si salva niente: ogni apertura e' come la prima volta di quel giorno (i giorni prima risultano gia aperti)
+const PROVA=new URLSearchParams(location.search).has('prova'),SKEY='pinguino-aperti';
+const loadOpened=()=>{if(PROVA){const t=todayN();return [20,21,22,23,24].filter(d=>d<t)}try{return JSON.parse(localStorage.getItem(SKEY)||'[]').filter(d=>d>=20&&d<=24)}catch(e){return []}};
+const markOpened=d=>{const o=PROVA?[...ST.opened]:loadOpened();if(!o.includes(d)){o.push(d);if(!PROVA)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}ST.opened=o};
 const ST=(()=>{const t=todayN(),opened=loadOpened();return {t,opened,done:t>=20&&t<=24&&opened.includes(t),back:t>=21&&t<=24&&opened.some(d=>d<t)}})();
 // regali accumulati sul tavolo: posizione (x,z) per ogni giorno
 const GPOS={20:[-.2,-.52],21:[.2,-.56],22:[-.05,-.78],23:[.21,-.87],24:[-.34,-.62]};
 var GIFTS={};
 function giftEl(d){if(GIFTS[d])return GIFTS[d];const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 100 110');el.setAttribute('class','tg');el.setAttribute('role','img');
- const i=ORDER[d-20];el.setAttribute('aria-label',`Il regalo del ${d} dicembre${i<0?'':', con '+AN[i][1]}`);el.innerHTML=giftSVG(i);el.style.visibility='hidden';$('#room').append(el);GIFTS[d]=el;placeGifts();return el}
+ const i=ORDER[d-20];el.setAttribute('aria-label',`Il regalo del ${d} dicembre${i<0?'':', con '+AN[i][1]}${d<ST.t?', già aperto':''}`);el.innerHTML=giftSVG(i,d<ST.t);el.style.visibility='hidden';$('#room').append(el);GIFTS[d]=el;placeGifts();return el}
 function placeGifts(){for(const d in GIFTS){const [x,z]=GPOS[d],[X,Y,dd]=proj(x,.45,z),w=d==ST.t?.25:.21,wu=V.f*w/dd,e=GIFTS[d].style;
  e.left=(X-wu/2)/10+'%';e.width=wu/10+'%';e.bottom=(V.H-Y)/V.H*100+'%';e.zIndex=330-Math.round(dd*20)}}
 function tableGifts(){for(let d=20;d<=Math.min(24,ST.t);d++){if(d===ST.t&&!ST.done)continue;giftEl(d).style.visibility='visible'}}
@@ -812,12 +812,19 @@ function left(d){let ms=Math.max(0,dayStart(d)-now()),s=Math.floor(ms/1000);cons
 const inner=i=>i<0?'<span class="q">?</span>':`<img src="${AN[i][2]}" alt="">`;
 const medHTML=(k,cls,body)=>`<div class="med ${cls}" style="--x:${SLOT[k][0]}%;--y:${SLOT[k][1]}%"><div class="mc">${body}</div><span class="day">${20+k} dic</span></div>`;
 const nameOf=i=>i<0?'un segreto':AN[i][1];
-const giftSVG=i=>`<path d="M14 46h72v56a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#d62839"/><path d="M14 46h72v8H14z" fill="#000" opacity=".12"/>
-<rect x="8" y="32" width="84" height="18" rx="4" fill="#e8434f"/><rect x="44" y="32" width="12" height="74" fill="#ffc94a"/><rect x="44" y="32" width="12" height="18" fill="#ffd978"/>
-<path d="M50 32C40 14 22 16 26 26C29 33 42 33 50 32ZM50 32C60 14 78 16 74 26C71 33 58 33 50 32Z" fill="#ffc94a" stroke="#d9a22e" stroke-width="1.5"/><circle cx="50" cy="31" r="5" fill="#ffd978" stroke="#d9a22e" stroke-width="1.5"/>
-<path d="M53 34Q66 46 70 58" stroke="#f4ede3" stroke-width="1.6" fill="none"/>
+const giftTag=i=>`<path d="M53 34Q66 46 70 58" stroke="#f4ede3" stroke-width="1.6" fill="none"/>
 <circle cx="72" cy="76" r="24" fill="#fff" stroke="#ffc94a" stroke-width="3.5"/>
 ${i<0?'<text x="72" y="86" text-anchor="middle" font-size="30" font-weight="800" fill="#5b3fd0" font-family="Georgia,serif">?</text>':`<image href="${AN[i][2]}" x="53" y="57" width="38" height="38" preserveAspectRatio="xMidYMid meet"/>`}`;
+const giftSVG=(i,open)=>open?`<g transform="rotate(38 90 46)"><rect x="8" y="32" width="84" height="18" rx="4" fill="#e8434f"/><rect x="44" y="32" width="12" height="18" fill="#ffd978"/>
+<path d="M50 32C40 14 22 16 26 26C29 33 42 33 50 32ZM50 32C60 14 78 16 74 26C71 33 58 33 50 32Z" fill="#ffc94a" stroke="#d9a22e" stroke-width="1.5"/><circle cx="50" cy="31" r="5" fill="#ffd978" stroke="#d9a22e" stroke-width="1.5"/></g>
+<path d="M14 50h72v52a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#d62839"/><path d="M14 44L86 44L86 54L14 54Z" fill="#6e0b16"/>
+<path d="M18 46l6-9 5 8 6-10 6 9 5-8 6 10 5-9 6 9 5-8 6 9 5-7" fill="#fff8ee" stroke="#e9dccb" stroke-width="1" stroke-linejoin="round"/>
+<rect x="44" y="50" width="12" height="56" fill="#ffc94a"/>
+<path d="M30 30l1.4 3 3.2.4-2.4 2.2.7 3.2-2.9-1.6-2.9 1.6.7-3.2-2.4-2.2 3.2-.4zM70 24l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="#ffd978"/>
+${giftTag(i)}`:`<path d="M14 46h72v56a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#d62839"/><path d="M14 46h72v8H14z" fill="#000" opacity=".12"/>
+<rect x="8" y="32" width="84" height="18" rx="4" fill="#e8434f"/><rect x="44" y="32" width="12" height="74" fill="#ffc94a"/><rect x="44" y="32" width="12" height="18" fill="#ffd978"/>
+<path d="M50 32C40 14 22 16 26 26C29 33 42 33 50 32ZM50 32C60 14 78 16 74 26C71 33 58 33 50 32Z" fill="#ffc94a" stroke="#d9a22e" stroke-width="1.5"/><circle cx="50" cy="31" r="5" fill="#ffd978" stroke="#d9a22e" stroke-width="1.5"/>
+${giftTag(i)}`;
 
 // cammino in coordinate del mondo, relativo alla sedia
 const SEAT=atAz(0,{d:1.55,y:.2});
@@ -844,12 +851,12 @@ async function enterIgloo(){
  await anim(ipw,[{transform:'none'},{transform:'translateY(-22%)',offset:.45},{transform:'translateY(5%)'}],{duration:650,easing:'ease-out'});
  const {t}=ST,past=[20,21,22,23,24].filter(d=>d<t).length;
  const PROMPT={20:'È il primo giorno: vediamo cosa ha in serbo la sfera...',21:'Secondo giorno: vediamo chi esce oggi...',22:'Terzo giorno: la sfera si sta già agitando...',23:'Penultimo giorno: guarda bene dentro la sfera...',24:"È la vigilia: la sfera custodisce l'ultimo segreto..."};
- const BYE={20:'Torna domani: a mezzanotte la sfera rivelerà il secondo segreto.',21:'Torna domani: a mezzanotte la sfera rivelerà il terzo segreto.',22:'Torna domani: a mezzanotte la sfera rivelerà il quarto segreto.',23:"Torna domani per l'ultimo segreto: la vigilia di Natale!",24:'Buon Natale, Asietta!'};
+ const BYE={20:'Torna domani: la sfera rivelerà il secondo segreto.',21:'Torna domani: la sfera rivelerà il terzo segreto.',22:'Torna domani: la sfera rivelerà il quarto segreto.',23:"Torna domani per l'ultimo segreto: la vigilia di Natale!",24:'Buon Natale, Asietta!'};
  const REACT={3:'Muuu! Oggi tocca alla mucca!',0:'Una scimmietta! Che birbante...',1:'Un koala! Tenerissimo e un po\' dormiglione.',2:'Un orsetto! Pronto per un abbraccio.','-1':'Un punto di domanda... anche la mia sfera sa mantenere un segreto!'};
  if(t<20){
   await line(isay,'Eccoci!');
   await line(isay,'Questa è la mia sfera magica: custodisce il futuro del tuo calendario.');
-  await line(isay,'Dal 20 dicembre, ogni giorno a mezzanotte, rivelerà un animaletto.');
+  await line(isay,'Dal 20 dicembre, ogni giorno, rivelerà un nuovo animaletto.');
   await line(isay,"L'animaletto ti dirà quale regalo aprire quel giorno.");
   await line(isay,'Però adesso dorme ancora... diamo solo una sbirciatina.');
   italk('');await magic();await openOrb(false);
@@ -866,7 +873,7 @@ async function enterIgloo(){
   await line(isay,'Bentornata al nostro tavolo!');
   await line(isay,i<0?'Oggi la sfera ha mostrato solo un punto di domanda...':`Oggi la sfera ha rivelato ${AN[i][1]}.`);
   await line(isay,n>1?`Ecco i tuoi regali: ne hai già ${n}!`:'Il tuo regalo è qui sul tavolo.');
-  italk(t<24?'Torna domani a mezzanotte! Intanto puoi toccare la sfera per rivedere il calendario.':'Buon Natale, Asietta! Puoi toccare la sfera per rivedere il calendario.');
+  italk(t<24?'Torna domani! Intanto puoi toccare la sfera per rivedere il calendario.':'Buon Natale, Asietta! Puoi toccare la sfera per rivedere il calendario.');
  }else{
   if(ST.back){
    await line(isay,'Eccoci di nuovo!');
@@ -874,7 +881,7 @@ async function enterIgloo(){
   }else{
    await line(isay,'Eccoci!');
    await line(isay,'Questa è la mia sfera magica: custodisce il futuro del tuo calendario.');
-   await line(isay,'Ogni giorno, allo scoccare della mezzanotte, rivela un animaletto.');
+   await line(isay,'Ogni giorno rivela un nuovo animaletto.');
    await line(isay,"L'animaletto ti dice quale regalo aprire quel giorno.");
    if(past)await line(isay,'Sul tavolo ci sono già i regali dei giorni passati: sono tutti tuoi!');
   }
@@ -912,7 +919,7 @@ async function openOrb(extract){
  [...slots.children].forEach(m=>{const d=+m.querySelector('.day').textContent.slice(0,2);m.setAttribute('aria-label',`${d} dicembre: ${m.classList.contains('lock')?'ancora sigillato':nameOf(ORDER[d-20])}`)});
  const upd=()=>{const tm=slots.querySelector('.next .tm');if(tm)tm.innerHTML=`<small>tra</small>${left(nextD)}`};
  clearInterval(tick);tick=setInterval(upd,1000);
- const calm=()=>{cap.innerHTML=t<20?'La sfera dorme ancora...<small>Si risveglierà il 20 dicembre a mezzanotte.</small>':t>24?'La sfera ha rivelato tutti i suoi segreti!<small>Buon Natale!</small>':`Oggi, <span class="n">${t}</span> dicembre: ${nameOf(ORDER[t-20])}${ORDER[t-20]<0?'':'!'}<small>${t<24?'I prossimi giorni sono ancora sigillati.':'Lo scoprirai molto presto...'}</small>`};
+ const calm=()=>{cap.innerHTML=t<20?'La sfera dorme ancora...<small>Si risveglierà il 20 dicembre.</small>':t>24?'La sfera ha rivelato tutti i suoi segreti!<small>Buon Natale!</small>':`Oggi, <span class="n">${t}</span> dicembre: ${nameOf(ORDER[t-20])}${ORDER[t-20]<0?'':'!'}<small>${t<24?'I prossimi giorni sono ancora sigillati.':'Lo scoprirai molto presto...'}</small>`};
  cap.innerHTML='';x.hidden=true;orb.hidden=false;
  // zoom dentro la sfera
  const br=ball.getBoundingClientRect(),cx=br.left+br.width/2,cy=br.top+br.height*60/142;
