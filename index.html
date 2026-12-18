@@ -133,7 +133,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 @keyframes bcharge{from{opacity:.7;transform:scale(1)}to{opacity:1;transform:scale(1.35)}}
 @keyframes bsw{to{transform:rotate(360deg)}}
 .zap{position:fixed;z-index:310;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;color:#ffe9a8;font-size:14px;line-height:14px;text-align:center;text-shadow:0 0 8px #fff,0 0 14px #b69cff}
-#orb{position:fixed;inset:0;z-index:400;display:grid;place-items:center;align-content:center;gap:clamp(10px,2.4vh,22px);padding:16px;text-align:center;background:radial-gradient(circle at 50% 42%,rgba(70,36,160,.82),rgba(8,5,28,.95) 72%);--D:min(84vw,56vh,520px);overflow:hidden}
+#orb{position:fixed;inset:0;z-index:400;display:grid;place-items:center;align-content:safe center;overflow-y:auto;gap:clamp(10px,2.4vh,22px);padding:16px;text-align:center;background:radial-gradient(circle at 50% 42%,rgba(70,36,160,.82),rgba(8,5,28,.95) 72%);--D:min(84vw,56vh,520px);overflow:hidden}
 .obox{position:relative;width:var(--D);display:grid;justify-items:center}
 .oglass{position:relative;z-index:1;width:var(--D);height:var(--D);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 62%,#8a6cff 0,#4223a8 42%,#1b0b52 78%,#0d0634);box-shadow:0 0 0 2px rgba(255,255,255,.28),0 0 70px 14px rgba(150,115,255,.55),inset 0 -24px 70px rgba(120,220,255,.35),inset 0 14px 40px rgba(0,0,0,.45)}
 .omist i{position:absolute;width:72%;height:72%;border-radius:50%;opacity:.5;filter:blur(calc(var(--D)*.07));mix-blend-mode:screen;animation:omist 10s linear infinite}
@@ -154,6 +154,21 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 .med.big{left:50%;top:48%;width:calc(var(--D)*.5);z-index:5}
 .med.big .day{font-size:calc(var(--D)*.065);bottom:calc(var(--D)*-.05)}
 .ocap{margin:0;min-height:2.3em;max-width:30em;font:700 clamp(24px,6.4vw,36px)/1.15 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 0 16px rgba(180,150,255,.8),0 2px 8px rgba(0,0,0,.5)}
+#orb.edit{--D:min(78vw,42vh,440px)}
+.ofut:empty{display:none}
+.ofut{width:min(460px,100%);display:grid;gap:14px;justify-items:center}
+.ofut .cbtns{flex-direction:row;justify-content:center;width:100%}
+.ofut .cbtns button{max-width:230px;min-height:48px;padding:10px 16px;font-size:16px}
+.ofut .cbtns button:disabled{opacity:.45;cursor:default;transform:none}
+.tray{display:flex;justify-content:center;gap:clamp(8px,3vw,16px);flex-wrap:wrap}
+.tb{width:clamp(62px,19vw,92px);border:0;padding:0;background:none;color:#fff;font:800 12px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;display:grid;justify-items:center;gap:5px;transition:opacity .3s,filter .3s,transform .15s;-webkit-tap-highlight-color:transparent}
+.tb .mc{width:clamp(62px,19vw,92px);height:clamp(62px,19vw,92px);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#efe7ff);display:grid;place-items:center;box-shadow:0 0 0 3px #ffd978,0 6px 16px rgba(0,0,0,.35)}
+.tb img{width:80%;height:80%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.tb:hover{transform:translateY(-3px)}
+.tb:focus-visible{outline:3px solid #ffd978;outline-offset:4px;border-radius:12px}
+.tb.used{opacity:.25;filter:grayscale(1);pointer-events:none}
+.med.empty .mc{background:rgba(255,255,255,.08);box-shadow:0 0 0 calc(var(--D)*.008) rgba(255,217,120,.7);border:2px dashed rgba(255,255,255,.55)}
+.oslots.pick .med:not(.empty):not(.fix){cursor:pointer}
 .ocap .n{font:800 .82em Nunito,system-ui,sans-serif;letter-spacing:.02em}
 .ocap small{display:block;margin-top:6px;font:700 15px/1.3 Nunito,system-ui,sans-serif;color:#d9ccff;text-shadow:none}
 @media(prefers-reduced-motion:reduce){#ball .bglow,#ball .bsw,.omist i,.ostars i{animation:none!important}}
@@ -476,6 +491,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
    <div class="obase" aria-hidden="true"></div>
   </div>
   <p class="ocap" aria-live="polite"></p>
+  <div class="ofut"></div>
  </div>
 </section>
 
@@ -508,7 +524,6 @@ const peng=(scarf,hero,cardId,plain)=>{
   <g class="ey"><circle cx="59" cy="40" r="4" fill="#1b2230"/><circle cx="60.3" cy="38.6" r="1.3" fill="#fff"/></g>
   <path d="M44 47H56L50 55Z" fill="#f4a024"/>
   <circle cx="33" cy="49" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="67" cy="49" r="3.5" fill="#ff8fa3" opacity=".7"/>
-  ${hero?'':`<path d="M22 60Q50 72 78 60V67Q50 79 22 67Z" fill="${scarf}"/>`}
   ${hero?`
   <path d="M31 47Q29 60 36 72Q41 86 50 102Q59 86 64 72Q71 60 69 47Q60 55 50 55Q40 55 31 47Z" fill="url(#gBeard)" stroke="#aeb6c6" stroke-width="1.1" stroke-linejoin="round"/>
   <path d="M41 60Q42 72 47 86M59 60Q58 72 53 86M50 58V96" stroke="#c6ccd8" stroke-width="1" fill="none" stroke-linecap="round"/>
@@ -717,8 +732,8 @@ async function arrive(){
  await moveTo('translate(0px,2%) scale(1.15)',3200);
  await line(say,'Ciao Asietta, ti stavo aspettando!');
  await line(say,'Io sono il pinguino stregone.');
- await line(say,"Nell'igloo magico ho le risposte a tutto.");
- await line(say,"Seguimi all'interno dell'igloo magico!");
+ await line(say,"Nel mio igloo magico ho le risposte a tutto.");
+ await line(say,'Vieni, seguimi dentro!');
  talk('');
  ask();
 }
@@ -824,7 +839,46 @@ async function vision(){
   await anim(m,[{transform:`translate(-50%,-50%) translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(1)}px,${(a.top+a.height/2-b.top-b.height/2).toFixed(1)}px) scale(${(a.width/b.width).toFixed(3)})`},{transform:'translate(-50%,-50%)'}],{duration:800,easing:'cubic-bezier(.5,0,.3,1)'});
   await wait(250);
  }
- cap.innerHTML='Ecco il tuo calendario magico!<small>Ogni giorno apri il regalo dell\'animaletto di quel giorno.</small>';
+ slotEls=[...slots.children];slotEls[4].classList.add('fix');
+ askFuture();
+}
+
+let slotEls=[],cur=[...ORDER];
+const $o=q=>orb.querySelector(q);
+function setSlot(k,i){const m=slotEls[k],mc=m.querySelector('.mc');m.classList.toggle('empty',i==null);mc.innerHTML=i==null?'':`<img src="${AN[i][2]}" alt="">`;m.setAttribute('aria-label',`${20+k} dicembre: ${i==null?'vuoto':AN[i][0]}`)}
+function showFut(html){const f=$o('.ofut');f.innerHTML=html;f.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:R?1:450,easing:'ease-out'});return f}
+function askFuture(){
+ orb.classList.remove('edit');$o('.oslots').classList.remove('pick');
+ $o('.ocap').innerHTML="Sei contenta di quest'ordine o vuoi cambiare il futuro?";
+ const f=showFut('<div class="cbtns"><button type="button" class="ok">Sì, sono contenta</button><button type="button" class="chg">Cambia il futuro</button></div>');
+ f.querySelector('.ok').onclick=()=>{f.innerHTML='';$o('.ocap').innerHTML='Ecco il tuo calendario magico!<small>Ogni giorno apri il regalo dell\'animaletto di quel giorno.</small>'};
+ f.querySelector('.chg').onclick=editFuture;
+ setTimeout(()=>f.querySelector('.ok')?.focus({preventScroll:true}),300);
+}
+function editFuture(){
+ let pick=[];
+ orb.classList.add('edit');$o('.oslots').classList.add('pick');
+ for(let k=0;k<4;k++)setSlot(k,null);
+ $o('.ocap').innerHTML='Scegli tu il futuro!<small>Tocca gli animaletti nell\'ordine dei giorni, dal <b>20</b> al <b>23</b>.</small>';
+ const f=showFut(`<div class="tray">${AN.map((a,i)=>`<button type="button" class="tb" data-i="${i}" aria-label="${a[0]}"><span class="mc"><img src="${a[2]}" alt=""></span>${a[0]}</button>`).join('')}</div>
+<div class="cbtns"><button type="button" class="rst">Ricomincia</button><button type="button" class="go" disabled>Conferma</button></div>`);
+ const tbs=[...f.querySelectorAll('.tb')],go=f.querySelector('.go');
+ const sync=()=>{for(let k=0;k<4;k++)setSlot(k,pick[k]??null);tbs.forEach((b,i)=>b.classList.toggle('used',pick.includes(i)));go.disabled=pick.length<4};
+ tbs.forEach((b,i)=>b.onclick=()=>{
+  if(pick.includes(i)||pick.length>=4)return;
+  const k=pick.length,a=b.querySelector('.mc').getBoundingClientRect();pick.push(i);sync();
+  const m=slotEls[k],r=m.getBoundingClientRect();
+  m.animate([{transform:`translate(-50%,-50%) translate(${(a.left+a.width/2-r.left-r.width/2).toFixed(1)}px,${(a.top+a.height/2-r.top-r.height/2).toFixed(1)}px) scale(${(a.width/r.width).toFixed(3)})`},{transform:'translate(-50%,-50%)'}],{duration:R?1:550,easing:'cubic-bezier(.4,0,.2,1)'});
+  if(pick.length===4)setTimeout(()=>go.focus({preventScroll:true}),300);
+ });
+ $o('.oslots').onclick=e=>{if(!orb.classList.contains('edit'))return;const m=e.target.closest('.med');const k=slotEls.indexOf(m);if(k<0||k>3||pick[k]==null)return;pick.splice(k,1);sync()};
+ f.querySelector('.rst').onclick=()=>{pick=[];sync()};
+ go.onclick=async()=>{
+  cur=pick;f.innerHTML='';orb.classList.remove('edit');$o('.oslots').classList.remove('pick');
+  $o('.ocap').textContent='Il futuro è cambiato!';
+  $o('.oglass').animate([{filter:'brightness(1)'},{filter:'brightness(1.8) saturate(1.4)'},{filter:'brightness(1)'}],{duration:R?1:1100});
+  await wait(1500);askFuture();
+ };
 }
 }
 </script>
