@@ -758,11 +758,12 @@ async function arrive(){
  if(t>24){for(const l of ['Ciao Asia, buon Natale!','Ti ho tenuto da parte tutti i tuoi regali.','Seguimi nell\'igloo magico!'])await line(say,l);talk('');goIn();return}
  if(done){for(const l of ['Bentornata, Asia!','Il regalo di oggi l\'hai già riscattato: è sul tavolo che ti aspetta.','Vieni, entriamo!'])await line(say,l);talk('');goIn();return}
  if(back){
-  await line(say,{21:'Bentornata, Asia!',22:'Eccoti di nuovo, Asia!',23:'Ciao Asia, che bello rivederti!',24:'Asia! È la vigilia di Natale!'}[t]);
+  await line(say,{21:'Bentornata, Asia!',22:'Eccoti di nuovo, Asia!',23:'Ciao Asia, che bello rivederti!',24:'Asia! Oggi è il grande giorno!'}[t]);
   await line(say,'Sei qui per riscattare il tuo regalo giornaliero, vero?');
   await line(say,ST.opened.includes(t-1)?`Ieri la sfera ti ha mostrato ${nameOf(ORDER[t-21])}: chissà chi uscirà oggi!`:'Chissà chi uscirà oggi dalla sfera!');
   await line(say,'Seguimi, andiamo!');talk('');goIn();return}
  await line(say,'Ciao Asia, sono il pinguino stregone!');
+ if(t===24)await line(say,'Oggi è il grande giorno!');
  await line(say,'Sei stata inviata al Polo Nord dal tuo fidanzato per scoprire il futuro del tuo calendario.');
  await line(say,'Seguimi!');
  talk('');
@@ -818,7 +819,7 @@ const todayN=()=>{const n=now();return n.getMonth()===11?n.getDate():n.getMonth(
 const PROVA=new URLSearchParams(location.search).has('prova'),SKEY='pinguino-aperti';
 const loadOpened=()=>{if(PROVA){const t=todayN();return [20,21,22,23,24].filter(d=>d<t)}try{return JSON.parse(localStorage.getItem(SKEY)||'[]').filter(d=>d>=20&&d<=24)}catch(e){return []}};
 const markOpened=d=>{const o=PROVA?[...ST.opened]:loadOpened();if(!o.includes(d)){o.push(d);if(!PROVA)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}ST.opened=o};
-const ST=(()=>{const t=todayN(),opened=loadOpened();return {t,opened,done:t>=20&&t<=24&&opened.includes(t),back:t>=21&&t<=24&&opened.some(d=>d<t)}})();
+const ST=(()=>{const t=todayN(),opened=loadOpened();return {t,opened,done:t>=20&&t<24&&opened.includes(t),back:t>=21&&t<=24&&opened.some(d=>d<t)}})();
 if(ST.t===24){$('#itree').style.overflow='visible';$('#nut').setAttribute('transform','translate(30 247) scale(4.4) translate(-12 -55)');const sh=$('#nutsh');sh.setAttribute('cx','30');sh.setAttribute('rx','52');sh.setAttribute('ry','5')}
 // regali accumulati sul tavolo: posizione (x,z) per ogni giorno
 const GPOS={20:[-.2,-.52],21:[.2,-.56],22:[-.05,-.78],23:[.21,-.87],24:[-.34,-.62]};
