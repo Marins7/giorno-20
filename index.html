@@ -1044,7 +1044,12 @@ const DAN=[['Daniele? Che ragazzo meraviglioso: dolce, premuroso e innamoratissi
  ['Daniele è il fidanzato più bravo del mondo, parola di pinguino stregone!','Ogni tanto la sfera me lo mostra: pensa sempre a te, sai?'],
  ['Se c\'è qualcuno che merita tutto il bene del mondo, quello è Daniele!','Gentile, simpatico e con un cuore enorme: una vera magia di ragazzo.'],
  ['Ah, Daniele! Quando parla di te gli brillano gli occhi più della mia sfera.','Siete proprio una coppia magica, voi due!']];
-let dani=0;const used=new Set();
+const ASIA=[['Asia? La ragazza più bella di tutto il Polo Nord, lo sanno tutti!','Tutti i pinguini qui ti adorano... anche se sotto sotto sei una scimmietta dispettosa!'],
+ ['Quando passi tu, tutti i pinguini si girano a guardarti: sei la più bella del Polo Nord!','Però mi hanno detto che sei anche una scimmietta un po\' dispettosa...'],
+ ['Asia, qui al Polo Nord sei una star: i pinguini fanno la fila per salutarti!','E la mia sfera dice che sei bellissima... e pure una scimmietta dispettosa!'],
+ ['Sai cosa dicono di te i pinguini? Che sei la più bella di tutto il Polo Nord!','E anche che sei una scimmietta dispettosa, ma ti adorano lo stesso!']];
+const aboutAsia=t=>norm(t).split(' ').some(x=>/^(asia|asi|asietta|asiuccia|asina|aisa)$/.test(x));
+let dani=0,asia=0;const used=new Set();
 const pick=v=>{const f=v.filter(x=>!used.has(x)),c=f.length?f:v,x=c[Math.floor(Math.random()*c.length)];used.add(x);return x};
 function q24(html){const w=document.createElement('div');w.className='q24';w.innerHTML=`<div class="cbox" role="dialog" aria-modal="true">${html}</div>`;document.body.append(w);w.firstChild.animate([{opacity:0,transform:'translateY(-14px) scale(.95)'},{opacity:1,transform:'none'}],{duration:R?1:400,easing:'ease-out'});return w}
 async function choose(q,a,b,col){const w=q24(`<p>${q}</p><div class="cbtns${col?' col':''}"><button type="button" class="y">${a}</button><button type="button" class="n">${b}</button></div>`);
@@ -1069,7 +1074,8 @@ const isSpoil=n=>/spoiler|indizi|anticip|svel|sorpres|regal|simbol|animal|animal
 async function answer(txt,mode,el=isay){
  const n=norm(txt),first=mode==='notice';
  if(mode!=='out'&&isNut(txt))return 'nut';
- if(aboutDaniele(txt)){for(const l of DAN[dani++%DAN.length])await line(el,l);return 'ok'}
+ const da=aboutDaniele(txt),as=aboutAsia(txt);
+ if(da||as){if(da)for(const l of DAN[dani++%DAN.length])await line(el,l);if(as)for(const l of ASIA[asia++%ASIA.length])await line(el,l);return 'ok'}
  if(/^(niente|nulla|no|boh|non so|nessuna cosa|niente di niente|nessuna|no grazie)$/.test(n)){await line(el,mode==='out'?'Nessuna domanda? Perfetto!':first?'Ah, ok. Proseguiamo!':'Va bene, allora proseguiamo!');return 'stop'}
  if(!first){const h=HOW.find(([re])=>re.test(n));const how=h&&/come funzion|cosa devo|che devo|regol|istruzion|spiega|come faccio|grande capo/.test(n);
   if(how){await line(el,h[1]);return 'ok'}
