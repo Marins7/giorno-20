@@ -176,6 +176,24 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 .q24 input{width:100%;box-sizing:border-box;border:0;border-radius:999px;padding:14px 20px;font:700 17px Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;box-shadow:inset 0 2px 6px rgba(0,0,0,.15);outline:none}
 .q24 input:focus-visible{box-shadow:0 0 0 3px #ffd978}
 .q24 button:disabled{opacity:.5;cursor:default}
+.ec,.zz{display:none}.sleep .eo{display:none}.sleep .ec,.sleep .zz{display:inline}
+.zz text{animation:zz 3s ease-in-out infinite;transform-box:fill-box}.zz text:nth-child(2){animation-delay:.5s}.zz text:nth-child(3){animation-delay:1s}
+@keyframes zz{0%,100%{opacity:.15;transform:translateY(1px)}50%{opacity:.9;transform:translateY(-1.5px)}}
+.nutw{position:fixed;z-index:160;transform-origin:0 0;pointer-events:none}
+.nutw svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%}
+.nutw.go svg{animation:nwd .32s ease-in-out infinite alternate}
+@keyframes nwd{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-2%)}}
+.nsay{position:fixed;z-index:170;width:max-content;max-width:min(260px,64vw);background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.3;padding:10px 14px;border-radius:16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:npop .3s cubic-bezier(.2,1.4,.4,1);cursor:pointer}
+.nsay::after{content:'';position:absolute;top:100%;right:26px;border:9px solid transparent;border-top-color:#fff}
+@keyframes npop{from{transform:scale(.6);opacity:0}}
+.q24 .cbtns.col{flex-direction:column}
+#p24{position:fixed;inset:0;z-index:450;display:grid;place-items:center;align-content:center;gap:clamp(14px,3vh,26px);padding:16px;text-align:center;background:radial-gradient(circle at 50% 44%,rgba(70,36,160,.78),rgba(8,5,28,.9) 72%)}
+#p24 .pm{position:relative;width:min(72vw,52vh,440px);aspect-ratio:1}
+#p24 .rays{position:absolute;inset:-28%;border-radius:50%;background:repeating-conic-gradient(rgba(255,228,150,.38) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:orays 24s linear infinite}
+@keyframes orays{to{transform:rotate(360deg)}}
+#p24 .pc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#efe7ff);box-shadow:0 0 0 8px #ffd978,0 0 60px 16px rgba(255,230,160,.65);display:grid;place-items:center;overflow:hidden}
+#p24 .pc img{width:80%;height:80%;object-fit:contain}
+#p24 .day{position:absolute;left:50%;bottom:-5%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(#ffe48f,#f2c14e);color:#3a1a6e;font:800 clamp(16px,4.4vw,22px)/1 Nunito,system-ui,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.35)}
 .huh{position:absolute;left:2%;top:8%;z-index:3;font:700 clamp(40px,11vw,64px)/1 'Mountains of Christmas',Georgia,serif;color:#5b3fd0;-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
 .ocap .n{font:800 .82em Nunito,system-ui,sans-serif;letter-spacing:.02em}
 .ocap small{display:block;margin-top:6px;font:700 15px/1.3 Nunito,system-ui,sans-serif;color:#d9ccff;text-shadow:none}
@@ -414,7 +432,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
    <path d="M12 -6q4 2 3 7h-6q-1-5 3-7z" fill="#d62839"/>
    <rect x="4" y="0" width="16" height="13" rx="2" fill="#16161d"/><rect x="4" y="9" width="16" height="2.5" fill="#ffc94a"/><circle cx="12" cy="5" r="1.8" fill="#ffc94a"/>
    <rect x="5" y="12" width="14" height="11" rx="3" fill="#f3c9a0"/>
-   <circle cx="9.5" cy="16" r="1" fill="#16161d"/><circle cx="14.5" cy="16" r="1" fill="#16161d"/>
+   <g class="eo"><circle cx="9.5" cy="16" r="1" fill="#16161d"/><circle cx="14.5" cy="16" r="1" fill="#16161d"/></g><path class="ec" d="M8.3 16q1.2 1 2.4 0M13.3 16q1.2 1 2.4 0" fill="none" stroke="#16161d" stroke-width=".7" stroke-linecap="round"/>
    <circle cx="7.5" cy="18.5" r="1.3" fill="#ff8fa3" opacity=".7"/><circle cx="16.5" cy="18.5" r="1.3" fill="#ff8fa3" opacity=".7"/>
    <path d="M7 19q5 -3 10 0q-2 2-5 1q-3 1-5-1z" fill="#fff"/><path d="M8 21q4 5 8 0v2q-4 3-8 0z" fill="#fff"/>
    <rect x="0" y="23" width="4.5" height="12" rx="2" fill="#d62839"/><rect x="19.5" y="23" width="4.5" height="12" rx="2" fill="#d62839"/>
@@ -425,6 +443,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
    <rect x="5" y="36" width="6" height="13" fill="#1d3a8a"/><rect x="13" y="36" width="6" height="13" fill="#1d3a8a"/>
    <path d="M6 37v11M18 37v11" stroke="#ffc94a" stroke-width="1"/>
    <rect x="4" y="48" width="7.5" height="7" rx="1.5" fill="#16161d"/><rect x="12.5" y="48" width="7.5" height="7" rx="1.5" fill="#16161d"/>
+   <g class="zz" fill="#5b6b8c" font-family="Nunito,system-ui,sans-serif" font-weight="800"><text x="21" y="4" font-size="4">z</text><text x="24" y="-1" font-size="5">z</text><text x="27" y="-7" font-size="6">Z</text></g>
   </g>
  </svg>
  <svg id="deer1" class="deer" viewBox="0 0 170 150" role="img" aria-label="Una piccola renna"></svg>
@@ -820,7 +839,10 @@ const PROVA=new URLSearchParams(location.search).has('prova'),SKEY='pinguino-ape
 const loadOpened=()=>{if(PROVA){const t=todayN();return [20,21,22,23,24].filter(d=>d<t)}try{return JSON.parse(localStorage.getItem(SKEY)||'[]').filter(d=>d>=20&&d<=24)}catch(e){return []}};
 const markOpened=d=>{const o=PROVA?[...ST.opened]:loadOpened();if(!o.includes(d)){o.push(d);if(!PROVA)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}ST.opened=o};
 const ST=(()=>{const t=todayN(),opened=loadOpened();return {t,opened,done:t>=20&&t<24&&opened.includes(t),back:t>=21&&t<=24&&opened.some(d=>d<t)}})();
-if(ST.t===24){$('#itree').style.overflow='visible';$('#nut').setAttribute('transform','translate(30 247) scale(4.4) translate(-12 -55)');const sh=$('#nutsh');sh.setAttribute('cx','30');sh.setAttribute('rx','52');sh.setAttribute('ry','5')}
+// lo schiaccianoci cresce un pochino ogni giorno; il 24 diventa enorme (e dorme)
+{const t=ST.t,k=t<20?1:t>24?1.55:{20:1.08,21:1.17,22:1.28,23:1.42,24:4.4}[t],cx=t===24?30:78,nut=$('#nut'),sh=$('#nutsh');
+ if(k>1){nut.setAttribute('transform',`translate(${cx} 247) scale(${k}) translate(-12 -55)`);sh.setAttribute('cx',cx);sh.setAttribute('rx',(14*Math.min(k,3.7)).toFixed(1));sh.setAttribute('ry',(2.5*Math.min(k,2)).toFixed(1))}
+ if(t===24){$('#itree').style.overflow='visible';nut.classList.add('sleep')}}
 // regali accumulati sul tavolo: posizione (x,z) per ogni giorno
 const GPOS={20:[-.2,-.52],21:[.2,-.56],22:[-.05,-.78],23:[.21,-.87],24:[-.34,-.62]};
 var GIFTS={};
@@ -903,7 +925,8 @@ async function enterIgloo(){
   italk(t<24?'Torna domani! Intanto puoi toccare la sfera per rivedere il calendario.':'Buon Natale, Asia! Puoi toccare la sfera per rivedere il calendario.');
  }else{
   const r=t===24?await notice():'';
-  if(r!=='nut'){
+  if(r==='nut'){await nutScene();return}
+  {
   if(ST.back){
    await line(isay,'Eccoci di nuovo!');
    if(past)await line(isay,past>1?'I regali dei giorni scorsi sono ancora qui, al sicuro.':'Il regalo di ieri è ancora qui, al sicuro.');
@@ -990,41 +1013,142 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 function lev(a,b){const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const STOP=new Set(['il','lo','la','i','gli','le','l','un','uno','una','del','dello','della','di','c','e','ce','che','quel','quello','quella','questo','questa','mi','sembra','vedo','noto','forse','piu','grande','alto','enorme','gigante','grosso']);
 function isNut(txt){const w=norm(txt).split(' ').filter(x=>x&&!STOP.has(x));const c=[...w];for(let i=0;i<w.length-1;i++)c.push(w[i]+w[i+1]);c.push(w.join(''));
- return c.some(x=>/s?c?h?iacc|skiacc|nutcrack|soldat/.test(x)||(x.length>=7&&lev(x,'schiaccianoci')<=4))}
+ return c.some(x=>/sc?h?iacc|skiacc|nutcrack|soldat/.test(x)||(x.length>=7&&lev(x,'schiaccianoci')<=4))}
 function aboutDaniele(txt){return norm(txt).split(' ').some(x=>x.startsWith('dani')||lev(x,'daniele')<=2||x.startsWith('fidanzat'))}
-const REPLY=[[/albero|alberell|pino/,"L'albero? È addobbato come sempre, con tanto amore!"],[/renn/,'Le renne? Stanno solo facendo un pisolino, come ogni giorno.'],[/regal|pacc|scatol/,'I regali? Sono tutti al loro posto, felici di essere stati aperti!'],[/sfera|palla|cristall/,'La sfera? Brilla come ogni giorno... forse un pochino di più per la vigilia!'],[/divan|cuscin|poltron/,'Il divano? Comodo come sempre!'],[/camin|fuoc|calz/,'Il camino? Scoppietta allegro come ogni giorno.'],[/tazz|tisan|biscott|zenzer|te\b/,'Le tisane? Le ho preparate fresche fresche!'],[/pinguin|stregon|cappell|barba|bastone|\btu\b|\bte\b/,'Io? Sono sempre il solito, bellissimo pinguino stregone!'],[/luc|festo|bandier|vischi|decoraz|addobb/,'Le decorazioni? Le ho sistemate stamattina, ma sono sempre quelle!'],[/port|finestr/,'La porta e la finestra? Sono sempre lì, al loro posto.'],[/neve|fredd|ghiacc/,'Fa sempre freddo al Polo Nord, ma qui dentro si sta benissimo!'],[/tavol/,'Il tavolo? Sempre lo stesso, apparecchiato per noi due.'],[/lanter|lampad/,'La lanterna? Fa la sua solita luce calda.']];
+const REPLY=[[/albero|alberell|pino/,"L'albero? È addobbato come sempre, con tanto amore!"],[/renn/,'Le renne? Stanno solo facendo un pisolino, come ogni giorno.'],[/regal|pacc|scatol|sorpres/,'I regali? Sono una cosa seria: non posso dirti niente!'],[/sfera|palla|cristall/,'La sfera? Brilla come ogni giorno... forse un pochino di più per la vigilia!'],[/divan|cuscin|poltron/,'Il divano? Comodo come sempre!'],[/camin|fuoc|calz/,'Il camino? Scoppietta allegro come ogni giorno.'],[/tazz|tisan|biscott|zenzer/,'Le tisane? Le ho preparate fresche fresche!'],[/pinguin|stregon|cappell|barba|bastone/,'Io? Sono sempre il solito, bellissimo pinguino stregone!'],[/luc|festo|bandier|vischi|decoraz|addobb/,'Le decorazioni? Le ho sistemate stamattina, ma sono sempre quelle!'],[/port|finestr/,'La porta e la finestra? Sono sempre lì, al loro posto.'],[/neve|fredd|ghiacc/,'Fa sempre freddo al Polo Nord, ma qui dentro si sta benissimo!'],[/tavol/,'Il tavolo? Sempre lo stesso, apparecchiato per noi due.'],[/lanter|lampad/,'La lanterna? Fa la sua solita luce calda.']];
+// risposte per la chiacchierata (prima le frasi tipiche, poi gli oggetti della stanza)
+const CHAT=[
+ [/\b(ciao|salve|buongiorno|buonasera|hey|ehi|hola)\b/,['Ciao a te, Asia! Che bello chiacchierare un po\'.','Ehilà! Sono tutto orecchie... cioè, tutto piume!']],
+ [/come stai|come va|tutto bene|come ti senti/,['Benissimo, grazie! La vigilia di Natale è il mio giorno preferito. E tu?','Alla grande! Con una tisana calda e te qui, cosa potrei volere di più?']],
+ [/ti amo|voglio bene|vuoi bene|amore|bacio|bacin|innamorat|cuore/,['Che dolcezza! L\'amore è la magia più potente che esista.','Aww, mi fai sciogliere come un ghiacciolo al sole!']],
+ [/\b(sto bene|bene|benissimo|felice|contenta|content)\b/,['Che bello sentirlo! Un sorriso così illumina tutto l\'igloo.','Evviva! Allora siamo in due.']],
+ [/triste|stanc|male\b|annoiat|giu di morale/,['Oh no! Una tisana calda e un abbraccio di pinguino sistemano tutto, vedrai.','Tranquilla: a Natale la magia arriva sempre quando serve.']],
+ [/chi sei|come ti chiami|tuo nome/,['Sono il pinguino stregone, custode della sfera magica del Polo Nord!']],
+ [/quanti anni|eta|vecchio/,['Ho 347 anni... ma ne dimostro al massimo 200!']],
+ [/babbo natale|santa|\belf/,['Babbo Natale? È un mio caro amico: ogni anno ci beviamo una tisana insieme.']],
+ [/segret|indizi|spoiler|dimmi|cosa c e nel|che regalo/,['Non insistere: il mio becco è cucito!','Eh no, i segreti della sfera non si svelano così facilmente!']],
+ [/grazie/,['Prego, è un piacere!','Figurati, per te questo e altro!']],
+ [/scusa|scusami/,['Ma figurati, non c\'è niente da scusare!']],
+ [/stupid|scem|brutt|antipatic|cattiv|odio/,['Ehi! Sono un pinguino sensibile, sai?','Mmh, faccio finta di non aver sentito...']],
+ [/(ah|ha){2,}|lol|rido|divertent/,['Ahah! Mi fai ridere anche tu!','Che risata! Al Polo Nord ci voleva proprio.']],
+ [/fame|mangi|pesc|cibo|cena|pranzo|dolc|panetton|pandoro/,['Io mangerei pesce a tutte le ore! Ma stasera c\'è il cenone.']],
+ [/mucca|scimm|koala|orsett|animal/,['Ah, i miei amici dei giorni scorsi! Li ricordo tutti con affetto.']],
+ [/magi|incantesim|bacchett|potere/,['La magia non si spiega: si vive!']],
+ [/natale|vigilia|feste/,['Natale è il momento più magico dell\'anno, e quest\'anno lo è ancora di più!']],
+ [/polo nord|igloo|casa/,['Benvenuta nel mio igloo: piccolo, ma pieno di magia!']]];
+const GEN=['Mmh, interessante! Raccontami ancora.','Davvero? Non ci avevo mai pensato!','Ah sì? Al Polo Nord queste cose non succedono spesso!','Ohh, che storia! Le mie piume si sono drizzate.','Capisco, capisco... anche la mia sfera annuisce.'];
+const ASKG=['Bella domanda! Ma certe risposte le conosce solo la sfera.','Mmh... su questo la mia sfera è un po\' misteriosa.','Uhm, lascia che ci pensi... chiedimelo di nuovo l\'anno prossimo!'];
+const DAN=[['Daniele? Che ragazzo meraviglioso: dolce, premuroso e innamoratissimo di te!','Ha preparato tutto questo solo per vederti sorridere. Sei davvero fortunata... e lui lo è ancora di più ad avere te!'],
+ ['Daniele è il fidanzato più bravo del mondo, parola di pinguino stregone!','Ogni tanto la sfera me lo mostra: pensa sempre a te, sai?'],
+ ['Se c\'è qualcuno che merita tutto il bene del mondo, quello è Daniele!','Gentile, simpatico e con un cuore enorme: una vera magia di ragazzo.'],
+ ['Ah, Daniele! Quando parla di te gli brillano gli occhi più della mia sfera.','Siete proprio una coppia magica, voi due!']];
+let dani=0;const used=new Set();
+const pick=v=>{const f=v.filter(x=>!used.has(x)),c=f.length?f:v,x=c[Math.floor(Math.random()*c.length)];used.add(x);return x};
 function q24(html){const w=document.createElement('div');w.className='q24';w.innerHTML=`<div class="cbox" role="dialog" aria-modal="true">${html}</div>`;document.body.append(w);w.firstChild.animate([{opacity:0,transform:'translateY(-14px) scale(.95)'},{opacity:1,transform:'none'}],{duration:R?1:400,easing:'ease-out'});return w}
+async function choose(q,a,b,col){const w=q24(`<p>${q}</p><div class="cbtns${col?' col':''}"><button type="button" class="y">${a}</button><button type="button" class="n">${b}</button></div>`);
+ const r=await new Promise(r=>{w.querySelector('.y').onclick=()=>r(true);w.querySelector('.n').onclick=()=>r(false);setTimeout(()=>w.querySelector('.y').focus({preventScroll:true}),200)});w.remove();return r}
+async function ask24(q,ph){const w=q24(`<p>${q}</p><form><input type="text" maxlength="120" autocomplete="off" aria-label="${q}" placeholder="${ph}"><div class="cbtns"><button type="submit" disabled>Invia</button></div></form>`);
+ const inp=w.querySelector('input'),btn=w.querySelector('button');inp.oninput=()=>btn.disabled=!inp.value.trim();setTimeout(()=>inp.focus(),250);
+ const txt=await new Promise(r=>{w.querySelector('form').onsubmit=e=>{e.preventDefault();if(inp.value.trim())r(inp.value.trim())}});inp.blur();w.remove();return txt}
+// risponde a cio' che ha scritto: 'nut', 'stop' (niente da dire) oppure 'ok'
+async function answer(txt,first){
+ if(isNut(txt))return 'nut';
+ if(aboutDaniele(txt)){for(const l of DAN[dani++%DAN.length])await line(isay,l);return 'ok'}
+ const n=norm(txt);
+ if(/^(niente|nulla|no|boh|non so|nessuna cosa|niente di niente)$/.test(n)){await line(isay,first?'Ah, ok. Proseguiamo!':'Va bene, allora proseguiamo!');return 'stop'}
+ const c=CHAT.find(([re])=>re.test(n));if(c&&!(first&&REPLY.some(([re])=>re.test(n)))){await line(isay,pick(c[1]));return 'ok'}
+ const hit=REPLY.find(([re])=>re.test(n));if(hit){await line(isay,hit[1]);return 'ok'}
+ if(first){await line(isay,`«${txt.length>32?txt.slice(0,30)+'…':txt}»? Mmh... non mi sembra, qui è tutto come sempre!`);return 'ok'}
+ await line(isay,pick(/\?\s*$/.test(txt)||/^(perche|come|cosa|quando|dove|chi|quale|quanto)\b/.test(n)?ASKG:GEN));return 'ok';
+}
 async function notice(){
  italk('Noti qualcosa di diverso?');
- let w=q24('<p>Noti qualcosa di diverso?</p><div class="cbtns"><button type="button" class="y">Sì</button><button type="button" class="n">No</button></div>');
- const yes=await new Promise(r=>{w.querySelector('.y').onclick=()=>r(true);w.querySelector('.n').onclick=()=>r(false);setTimeout(()=>w.querySelector('.y').focus({preventScroll:true}),200)});
- w.remove();
- if(!yes){await line(isay,'Ah, ok. Proseguiamo!');return 'no'}
+ if(!await choose('Noti qualcosa di diverso?','Sì','No')){await line(isay,'Ah, ok. Proseguiamo!');return 'no'}
  italk('Cosa?');
- w=q24('<p>Cosa noti?</p><form><input type="text" maxlength="80" autocomplete="off" aria-label="Scrivi cosa noti" placeholder="Scrivi qui..."><div class="cbtns"><button type="submit" disabled>Invia</button></div></form>');
- const inp=w.querySelector('input'),btn=w.querySelector('button');inp.oninput=()=>btn.disabled=!inp.value.trim();
- setTimeout(()=>inp.focus(),250);
- const txt=await new Promise(r=>{w.querySelector('form').onsubmit=e=>{e.preventDefault();if(inp.value.trim())r(inp.value.trim())}});
- inp.blur();w.remove();
- if(isNut(txt)){
-  const q=document.createElement('span');q.className='huh';q.textContent='?';ipw.append(q);
-  q.animate([{opacity:0,transform:'translateY(10px) scale(.5)'},{opacity:1,transform:'none'}],{duration:R?1:400,fill:'forwards'});
-  ip.animate([{transform:'none'},{transform:'rotate(-9deg)'}],{duration:R?1:500,easing:'ease-out',fill:'forwards'});
-  await line(isay,'...');
-  await line(isay,"Lo schiaccianoci? Mmh... non so proprio di cosa parli. Passiamo subito all'estrazione!");
-  ip.getAnimations().forEach(a=>a.cancel());q.remove();
-  return 'nut';
+ let r=await answer(await ask24('Cosa noti?','Scrivi qui...'),true);
+ while(r==='ok'){
+  italk('');
+  if(!await choose('Vuoi dire qualcos\'altro al pinguino?','Continua la conversazione','Prosegui',true)){await line(isay,'Va bene, proseguiamo!');return 'no'}
+  italk('Dimmi pure!');
+  r=await answer(await ask24('Scrivi al pinguino','Scrivi qui...'),false);
  }
- if(aboutDaniele(txt)){
-  await line(isay,'Daniele? Che ragazzo meraviglioso: dolce, premuroso e innamoratissimo di te!');
-  await line(isay,'Ha preparato tutto questo solo per vederti sorridere. Sei davvero fortunata... e lui lo è ancora di più ad avere te!');
-  await line(isay,'Ma ora proseguiamo!');return 'dan';
- }
- const n=norm(txt);
- if(/^(niente|nulla|no|boh|non so|nessuna cosa)$/.test(n)){await line(isay,'Ah, ok. Proseguiamo!');return 'no'}
- const hit=REPLY.find(([re])=>re.test(n));
- await line(isay,hit?hit[1]:`«${txt.length>32?txt.slice(0,30)+'…':txt}»? Mmh... non mi sembra, qui è tutto come sempre!`);
- await line(isay,'Comunque, proseguiamo!');return 'other';
+ return r;
+}
+
+// ---- 24: lo schiaccianoci si sveglia ----
+const nsay=document.createElement('div');nsay.className='nsay';nsay.hidden=true;nsay.setAttribute('role','status');document.body.append(nsay);
+const shake=(el,px=6,ms=500)=>el.animate([0,1,2,3,4,5,6].map(i=>({translate:i===6?'0 0':`${i%2?-px:px}px 0`})),{duration:R?1:ms});
+async function zapAt(el){const b=el.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height*.4;
+ for(let n=0;n<18;n++){const z=document.createElement('span');z.className='zap';z.textContent='✦';z.style.zIndex=480;z.style.left=cx+'px';z.style.top=cy+'px';document.body.append(z);
+  const a=rnd(0,Math.PI*2),r=rnd(30,Math.max(60,b.width*.7));z.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1.3)`,opacity:0}],{duration:R?1:1000,delay:n*45,easing:'ease-out',fill:'forwards'}).finished.then(()=>z.remove())}
+ await wait(1100)}
+async function nutScene(){
+ markOpened(24);
+ const g=$('#nut'),bb=g.getBBox(),r0=g.getBoundingClientRect();
+ // il pinguino fa finta di niente
+ const q=document.createElement('span');q.className='huh';q.textContent='?';ipw.append(q);
+ q.animate([{opacity:0,transform:'translateY(10px) scale(.5)'},{opacity:1,transform:'none'}],{duration:R?1:400,fill:'forwards'});
+ ip.animate([{transform:'none'},{transform:'rotate(-9deg)'}],{duration:R?1:500,easing:'ease-out',fill:'forwards'});
+ await line(isay,'Lo schiaccianoci?! Ehm... no no, è sempre stato così...');
+ italk('');ip.getAnimations().forEach(a=>a.cancel());q.remove();
+ // copia dello schiaccianoci che puo' muoversi
+ const W=innerWidth,H=innerHeight,h=Math.min(H*.6,W*1.25),w=h*bb.width/bb.height;
+ const L=Math.min(W*.78,W-w*.5-10)-w/2,T=H*.97-h;
+ const wr=document.createElement('div');wr.className='nutw';Object.assign(wr.style,{left:L+'px',top:T+'px',width:w+'px',height:h+'px'});
+ wr.innerHTML=`<svg viewBox="${bb.x} ${bb.y} ${bb.width} ${bb.height}" aria-label="Lo schiaccianoci si è svegliato" role="img"><g class="sleep">${g.innerHTML}</g></svg>`;
+ const from=`translate(${(r0.left-L).toFixed(1)}px,${(r0.top-T).toFixed(1)}px) scale(${(r0.width/w).toFixed(4)})`;
+ wr.style.transform=from;document.body.append(wr);g.style.visibility='hidden';$('#nutsh').style.visibility='hidden';
+ await wait(500);
+ shake(wr.firstChild,3,700);await wait(800);
+ wr.querySelector('.sleep').classList.remove('sleep');
+ await anim(wr.firstChild,[{transform:'none'},{transform:'translateY(-6%)',offset:.4},{transform:'none'}],{duration:450,easing:'ease-out'});
+ await wait(400);
+ // cammina verso di te
+ wr.classList.add('go');
+ const N=14,kf=[];for(let i=0;i<=N;i++){const p=i/N,e=p*p*(3-2*p),sc=r0.width/w+(1-r0.width/w)*e;
+  kf.push({transform:`translate(${((r0.left-L)*(1-e)).toFixed(1)}px,${((r0.top-T)*(1-e)-(i%2&&i<N?h*.025*sc:0)).toFixed(1)}px) scale(${sc.toFixed(4)})`})}
+ await anim(wr,kf,{duration:R?1:3200,easing:'linear'});
+ wr.classList.remove('go');
+ const b=wr.getBoundingClientRect();
+ const placeSay=()=>{const sw=nsay.offsetWidth,sh=nsay.offsetHeight;nsay.style.left=Math.max(8,Math.min(b.left+b.width*.75-sw+26,W-sw-8))+'px';nsay.style.top=Math.max(8,b.top-sh-14)+'px'};
+ const nl=async t=>{nsay.hidden=false;const p=line(nsay,t);placeSay();await p};
+ await nl('Chi mi ha chiamato?');
+ await nl('Oh! Sei tu, Asia! Finalmente qualcuno si è accorto di me!');
+ await nl('Ascoltami bene: sono tenuto in ostaggio dentro un pacco...');
+ await nl('...insieme a un pinguino! Ti prego, liberaci!');
+ nsay.hidden=true;
+ // il pinguino stregone si arrabbia
+ shake(ipw,8,500);
+ await line(isay,'EHM! Basta così, chiacchierone!');
+ italk('');ip.classList.add('ex');await zapAt(wr);ip.classList.remove('ex');
+ wr.querySelector('svg>g').classList.add('sleep');shake(wr.firstChild,2,400);
+ await line(isay,'Ecco, torna a dormire...');
+ shake(ipw,8,500);
+ await line(isay,'Asia, per oggi la visita è finita. Fuori dal mio igloo!');
+ italk('');
+ // fuori dall'igloo
+ fade.hidden=false;fade.style.zIndex=460;
+ await anim(fade,[{opacity:0},{opacity:1}],{duration:900,easing:'ease-in'});
+ wr.remove();inside.hidden=true;$('#stage').hidden=false;scene.getAnimations().forEach(a=>a.cancel());talk('');
+ hm.animate([{transform:pos,opacity:0}],{duration:0,fill:'forwards'});
+ await anim(fade,[{opacity:1},{opacity:0}],{duration:900});
+ fade.hidden=true;fade.style.zIndex='';
+ await anim(hm,[{transform:pos,opacity:0},{transform:pos,opacity:1}],{duration:450});
+ await moveTo('translate(0px,2%) scale(1.15)',2600);
+ shake(hm,6,500);
+ await line(say,'Hmpf! Quello schiaccianoci parla davvero troppo...');
+ await line(say,'E va bene, niente sfera oggi: il segreto del 24 te lo mostro io!');
+ talk('');
+ await bigPenguin();
+}
+async function bigPenguin(){
+ const o=document.createElement('div');o.id='p24';o.setAttribute('role','dialog');o.setAttribute('aria-label','Il simbolo del 24 dicembre: il pinguino');
+ o.innerHTML=`<div class="pm"><div class="rays" aria-hidden="true"></div><div class="pc"><img src="${AN[4][2]}" alt="Il pinguino"></div><span class="day"><span class="n">24</span> dic</span></div><p class="ocap">Oggi, <span class="n">24</span> dicembre: il pinguino!<small>Buon Natale, Asia!</small></p>`;
+ document.body.append(o);
+ const m=o.querySelector('.pm'),cap=o.querySelector('.ocap'),d=door.getBoundingClientRect(),mb=m.getBoundingClientRect();
+ o.animate([{opacity:0},{opacity:1}],{duration:R?1:700,fill:'backwards'});
+ await anim(m,[{transform:`translate(${(d.left+d.width/2-mb.left-mb.width/2).toFixed(1)}px,${(d.top+d.height/2-mb.top-mb.height/2).toFixed(1)}px) scale(.08) rotate(-30deg)`,filter:'blur(8px)'},{transform:'scale(1.08)',filter:'blur(0)',offset:.75},{transform:'none',filter:'blur(0)'}],{duration:1500,easing:'ease-out'});
+ cap.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:R?1:600,fill:'backwards'});
 }
 
 async function giveGift(d){
