@@ -168,6 +168,15 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 #cgift{position:absolute;left:24%;bottom:8%;width:42%;height:auto;visibility:hidden;z-index:2;overflow:visible}
 #room .tg{height:auto;overflow:visible}
 #ball.open{cursor:pointer}
+.q24{position:fixed;left:0;right:0;top:clamp(16px,6vh,60px);z-index:420;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.q24 .cbox{pointer-events:auto}
+.q24 p{margin:0 0 14px;font:700 clamp(26px,7vw,36px)/1.1 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 0 16px rgba(170,150,255,.75),0 2px 8px rgba(0,0,0,.4)}
+.q24 .cbtns{flex-direction:row}
+.q24 form{display:grid;gap:12px}
+.q24 input{width:100%;box-sizing:border-box;border:0;border-radius:999px;padding:14px 20px;font:700 17px Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;box-shadow:inset 0 2px 6px rgba(0,0,0,.15);outline:none}
+.q24 input:focus-visible{box-shadow:0 0 0 3px #ffd978}
+.q24 button:disabled{opacity:.5;cursor:default}
+.huh{position:absolute;left:2%;top:8%;z-index:3;font:700 clamp(40px,11vw,64px)/1 'Mountains of Christmas',Georgia,serif;color:#5b3fd0;-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
 .ocap .n{font:800 .82em Nunito,system-ui,sans-serif;letter-spacing:.02em}
 .ocap small{display:block;margin-top:6px;font:700 15px/1.3 Nunito,system-ui,sans-serif;color:#d9ccff;text-shadow:none}
 @media(prefers-reduced-motion:reduce){#ball .bglow,#ball .bsw,.omist i,.ostars i{animation:none!important}}
@@ -400,8 +409,8 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <path d="M40 214q-10-10-14-2q6 4 14 2q10-10 14-2q-6 4-14 2" fill="none" stroke="#ffc94a" stroke-width="3"/>
   <rect x="142" y="206" width="36" height="40" rx="2" fill="#1f7a4d"/><path d="M160 206v40M142 224h36" stroke="#fff" stroke-width="4"/>
   <rect x="112" y="226" width="28" height="20" rx="2" fill="#4cc9f0"/><path d="M126 226v20" stroke="#d62839" stroke-width="4"/>
-  <ellipse cx="78" cy="248" rx="14" ry="2.5" fill="#000" opacity=".2"/>
-  <g transform="translate(66 192)">
+  <ellipse id="nutsh" cx="78" cy="248" rx="14" ry="2.5" fill="#000" opacity=".2"/>
+  <g id="nut" transform="translate(66 192)">
    <path d="M12 -6q4 2 3 7h-6q-1-5 3-7z" fill="#d62839"/>
    <rect x="4" y="0" width="16" height="13" rx="2" fill="#16161d"/><rect x="4" y="9" width="16" height="2.5" fill="#ffc94a"/><circle cx="12" cy="5" r="1.8" fill="#ffc94a"/>
    <rect x="5" y="12" width="14" height="11" rx="3" fill="#f3c9a0"/>
@@ -552,7 +561,7 @@ const F=[[7,34,.5],[19,35,.45],[30,33,.5],[61,35,.45],[66,34,.35],[4,21,.75],[15
 $('#flock').innerHTML=F.map(([l,b,s],i)=>`<svg class="peng pg" viewBox="0 0 100 120" style="left:${l}%;bottom:${b}%;--s:${s};z-index:${100-b};${vars()}">${peng(SC[i%5])}</svg>`).join('');
 const hs0=document.getElementById('hs');hs0.innerHTML=peng('#1f7a4d',1);hs0.style.cssText=vars();
 $('#ip').innerHTML=peng('#1f7a4d',1,'',1);$('#ip').style.cssText=vars();
-const AN=[['Scimmietta','la scimmietta','carte/scimmia.webp'],['Koala','il koala','carte/koala.webp'],['Orsetto',"l'orsetto",'carte/orsetto.webp'],['Mucca','la mucca','carte/mucca.webp']];
+const AN=[['Scimmietta','la scimmietta','carte/scimmia.webp'],['Koala','il koala','carte/koala.webp'],['Orsetto',"l'orsetto",'carte/orsetto.webp'],['Mucca','la mucca','carte/mucca.webp'],['Pinguino','il pinguino','carte/pinguino.webp']];
 AN.forEach(a=>{const i=new Image();i.src=a[2]});
 const ipw=$('#ipw'),ip=$('#ip'),isay=$('#isay'),ball=$('#ball'),orb=$('#orb');
 const italk=t=>{isay.textContent=t;isay.hidden=!t};
@@ -799,7 +808,7 @@ async function goIn(){
 // percorso dalla porta alla sedia che gira dietro la renna sdraiata (coordinate del mondo)
 // ---- calendario: un giorno alla volta ----
 // ordine fisso: 20 mucca, 21 scimmietta, 22 koala, 23 orsetto, 24 segreto (indici in AN)
-const ORDER=[3,0,1,2,-1];
+const ORDER=[3,0,1,2,4];
 const SLOT=[[22,37],[50,33],[78,37],[35,70],[65,70]];
 const OFF=(()=>{const q=+new URLSearchParams(location.search).get('prova');if(!(q>=1&&q<=31))return 0;const n=new Date();return new Date(n.getFullYear(),11,q,n.getHours(),n.getMinutes(),n.getSeconds())-n})();
 const now=()=>new Date(Date.now()+OFF);
@@ -810,6 +819,7 @@ const PROVA=new URLSearchParams(location.search).has('prova'),SKEY='pinguino-ape
 const loadOpened=()=>{if(PROVA){const t=todayN();return [20,21,22,23,24].filter(d=>d<t)}try{return JSON.parse(localStorage.getItem(SKEY)||'[]').filter(d=>d>=20&&d<=24)}catch(e){return []}};
 const markOpened=d=>{const o=PROVA?[...ST.opened]:loadOpened();if(!o.includes(d)){o.push(d);if(!PROVA)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}ST.opened=o};
 const ST=(()=>{const t=todayN(),opened=loadOpened();return {t,opened,done:t>=20&&t<=24&&opened.includes(t),back:t>=21&&t<=24&&opened.some(d=>d<t)}})();
+if(ST.t===24){$('#itree').style.overflow='visible';$('#nut').setAttribute('transform','translate(30 247) scale(4.4) translate(-12 -55)');const sh=$('#nutsh');sh.setAttribute('cx','30');sh.setAttribute('rx','52');sh.setAttribute('ry','5')}
 // regali accumulati sul tavolo: posizione (x,z) per ogni giorno
 const GPOS={20:[-.2,-.52],21:[.2,-.56],22:[-.05,-.78],23:[.21,-.87],24:[-.34,-.62]};
 var GIFTS={};
@@ -868,7 +878,7 @@ async function enterIgloo(){
  const {t}=ST,past=[20,21,22,23,24].filter(d=>d<t).length;
  const PROMPT={20:'Vediamo cosa ha in serbo la sfera...',21:'Vediamo chi esce oggi...',22:'La sfera si sta già agitando...',23:'Guarda bene dentro la sfera...',24:"La sfera custodisce l'ultimo segreto..."};
  const BYE={20:'Ecco a te! Torna domani per il prossimo segreto.',21:'Ecco a te! Torna domani per il prossimo segreto.',22:'Ecco a te! Torna domani per il prossimo segreto.',23:"Ecco a te! Domani c'è l'ultimo segreto.",24:'Ecco a te! Buon Natale, Asia!'};
- const REACT={3:'Muuu! Oggi tocca alla mucca!',0:'Ah, la scimmietta! Penso proprio che questo regalo piacerà più a Daniele...',1:'Un koala! Tenerissimo e un po\' dormiglione.',2:'Un orsetto! Pronto per un abbraccio.','-1':'Un punto di domanda... anche la mia sfera sa mantenere un segreto!'};
+ const REACT={4:'Un pinguino... ehi, ma quello sono io da piccolo!',3:'Muuu! Oggi tocca alla mucca!',0:'Ah, la scimmietta! Penso proprio che questo regalo piacerà più a Daniele...',1:'Un koala! Tenerissimo e un po\' dormiglione.',2:'Un orsetto! Pronto per un abbraccio.','-1':'Un punto di domanda... anche la mia sfera sa mantenere un segreto!'};
  if(t<20){
   await line(isay,'Eccoci!');
   await line(isay,'Questa è la mia sfera magica: custodisce il futuro del tuo calendario.');
@@ -891,6 +901,8 @@ async function enterIgloo(){
   await line(isay,n>1?`Ecco i tuoi regali: ne hai già ${n}!`:'Il tuo regalo è qui sul tavolo.');
   italk(t<24?'Torna domani! Intanto puoi toccare la sfera per rivedere il calendario.':'Buon Natale, Asia! Puoi toccare la sfera per rivedere il calendario.');
  }else{
+  const r=t===24?await notice():'';
+  if(r!=='nut'){
   if(ST.back){
    await line(isay,'Eccoci di nuovo!');
    if(past)await line(isay,past>1?'I regali dei giorni scorsi sono ancora qui, al sicuro.':'Il regalo di ieri è ancora qui, al sicuro.');
@@ -902,6 +914,7 @@ async function enterIgloo(){
    if(past)await line(isay,'Sul tavolo ci sono già i regali dei giorni passati: sono tutti tuoi!');
   }
   await line(isay,PROMPT[t]);
+  }
   italk('');await magic();await openOrb(true);
   const i=ORDER[t-20];
   await line(isay,REACT[i]);
@@ -934,7 +947,7 @@ async function openOrb(extract){
  [...slots.children].forEach(m=>{const d=+m.querySelector('.day').textContent.slice(0,2);m.setAttribute('aria-label',`${d} dicembre: ${m.classList.contains('lock')?'ancora sigillato':nameOf(ORDER[d-20])}`)});
  const upd=()=>{const tm=slots.querySelector('.next .tm');if(tm)tm.innerHTML=`<small>tra</small>${left(nextD)}`};
  clearInterval(tick);tick=setInterval(upd,1000);
- const calm=()=>{cap.innerHTML=t<20?'La sfera dorme ancora...<small>Si risveglierà il 20 dicembre.</small>':t>24?'La sfera ha rivelato tutti i suoi segreti!<small>Buon Natale!</small>':`Oggi, <span class="n">${t}</span> dicembre: ${nameOf(ORDER[t-20])}${ORDER[t-20]<0?'':'!'}<small>${t<24?'I prossimi giorni sono ancora sigillati.':'Lo scoprirai molto presto...'}</small>`};
+ const calm=()=>{cap.innerHTML=t<20?'La sfera dorme ancora...<small>Si risveglierà il 20 dicembre.</small>':t>24?'La sfera ha rivelato tutti i suoi segreti!<small>Buon Natale!</small>':`Oggi, <span class="n">${t}</span> dicembre: ${nameOf(ORDER[t-20])}${ORDER[t-20]<0?'':'!'}<small>${t<24?'I prossimi giorni sono ancora sigillati.':'Buon Natale, Asia!'}</small>`};
  cap.innerHTML='';x.hidden=true;orb.hidden=false;
  // zoom dentro la sfera
  const br=ball.getBoundingClientRect(),cx=br.left+br.width/2,cy=br.top+br.height*60/142;
@@ -969,6 +982,48 @@ async function openOrb(extract){
  await Promise.all([anim(box,[{transform:'none'},{transform:`translate(${(b2.left+b2.width/2-(g2.left+g2.width/2)).toFixed(1)}px,${(b2.top+b2.height*60/142-(g2.top+g2.height/2)).toFixed(1)}px) scale(${s2.toFixed(3)})`}],{duration:800,easing:'cubic-bezier(.5,0,.75,0)'}),
   anim(orb,[{opacity:1},{opacity:0}],{duration:800,easing:'ease-in'})]);
  orb.hidden=true;box.getAnimations().forEach(z=>z.cancel());orb.getAnimations().forEach(z=>z.cancel());
+}
+
+// ---- 24 dicembre: "noti qualcosa di diverso?" ----
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const STOP=new Set(['il','lo','la','i','gli','le','l','un','uno','una','del','dello','della','di','c','e','ce','che','quel','quello','quella','questo','questa','mi','sembra','vedo','noto','forse','piu','grande','alto','enorme','gigante','grosso']);
+function isNut(txt){const w=norm(txt).split(' ').filter(x=>x&&!STOP.has(x));const c=[...w];for(let i=0;i<w.length-1;i++)c.push(w[i]+w[i+1]);c.push(w.join(''));
+ return c.some(x=>/s?c?h?iacc|skiacc|nutcrack|soldat/.test(x)||(x.length>=7&&lev(x,'schiaccianoci')<=4))}
+function aboutDaniele(txt){return norm(txt).split(' ').some(x=>x.startsWith('dani')||lev(x,'daniele')<=2||x.startsWith('fidanzat'))}
+const REPLY=[[/albero|alberell|pino/,"L'albero? È addobbato come sempre, con tanto amore!"],[/renn/,'Le renne? Stanno solo facendo un pisolino, come ogni giorno.'],[/regal|pacc|scatol/,'I regali? Sono tutti al loro posto, felici di essere stati aperti!'],[/sfera|palla|cristall/,'La sfera? Brilla come ogni giorno... forse un pochino di più per la vigilia!'],[/divan|cuscin|poltron/,'Il divano? Comodo come sempre!'],[/camin|fuoc|calz/,'Il camino? Scoppietta allegro come ogni giorno.'],[/tazz|tisan|biscott|zenzer|te\b/,'Le tisane? Le ho preparate fresche fresche!'],[/pinguin|stregon|cappell|barba|bastone|\btu\b|\bte\b/,'Io? Sono sempre il solito, bellissimo pinguino stregone!'],[/luc|festo|bandier|vischi|decoraz|addobb/,'Le decorazioni? Le ho sistemate stamattina, ma sono sempre quelle!'],[/port|finestr/,'La porta e la finestra? Sono sempre lì, al loro posto.'],[/neve|fredd|ghiacc/,'Fa sempre freddo al Polo Nord, ma qui dentro si sta benissimo!'],[/tavol/,'Il tavolo? Sempre lo stesso, apparecchiato per noi due.'],[/lanter|lampad/,'La lanterna? Fa la sua solita luce calda.']];
+function q24(html){const w=document.createElement('div');w.className='q24';w.innerHTML=`<div class="cbox" role="dialog" aria-modal="true">${html}</div>`;document.body.append(w);w.firstChild.animate([{opacity:0,transform:'translateY(-14px) scale(.95)'},{opacity:1,transform:'none'}],{duration:R?1:400,easing:'ease-out'});return w}
+async function notice(){
+ italk('Noti qualcosa di diverso?');
+ let w=q24('<p>Noti qualcosa di diverso?</p><div class="cbtns"><button type="button" class="y">Sì</button><button type="button" class="n">No</button></div>');
+ const yes=await new Promise(r=>{w.querySelector('.y').onclick=()=>r(true);w.querySelector('.n').onclick=()=>r(false);setTimeout(()=>w.querySelector('.y').focus({preventScroll:true}),200)});
+ w.remove();
+ if(!yes){await line(isay,'Ah, ok. Proseguiamo!');return 'no'}
+ italk('Cosa?');
+ w=q24('<p>Cosa noti?</p><form><input type="text" maxlength="80" autocomplete="off" aria-label="Scrivi cosa noti" placeholder="Scrivi qui..."><div class="cbtns"><button type="submit" disabled>Invia</button></div></form>');
+ const inp=w.querySelector('input'),btn=w.querySelector('button');inp.oninput=()=>btn.disabled=!inp.value.trim();
+ setTimeout(()=>inp.focus(),250);
+ const txt=await new Promise(r=>{w.querySelector('form').onsubmit=e=>{e.preventDefault();if(inp.value.trim())r(inp.value.trim())}});
+ inp.blur();w.remove();
+ if(isNut(txt)){
+  const q=document.createElement('span');q.className='huh';q.textContent='?';ipw.append(q);
+  q.animate([{opacity:0,transform:'translateY(10px) scale(.5)'},{opacity:1,transform:'none'}],{duration:R?1:400,fill:'forwards'});
+  ip.animate([{transform:'none'},{transform:'rotate(-9deg)'}],{duration:R?1:500,easing:'ease-out',fill:'forwards'});
+  await line(isay,'...');
+  await line(isay,"Lo schiaccianoci? Mmh... non so proprio di cosa parli. Passiamo subito all'estrazione!");
+  ip.getAnimations().forEach(a=>a.cancel());q.remove();
+  return 'nut';
+ }
+ if(aboutDaniele(txt)){
+  await line(isay,'Daniele? Che ragazzo meraviglioso: dolce, premuroso e innamoratissimo di te!');
+  await line(isay,'Ha preparato tutto questo solo per vederti sorridere. Sei davvero fortunata... e lui lo è ancora di più ad avere te!');
+  await line(isay,'Ma ora proseguiamo!');return 'dan';
+ }
+ const n=norm(txt);
+ if(/^(niente|nulla|no|boh|non so|nessuna cosa)$/.test(n)){await line(isay,'Ah, ok. Proseguiamo!');return 'no'}
+ const hit=REPLY.find(([re])=>re.test(n));
+ await line(isay,hit?hit[1]:`«${txt.length>32?txt.slice(0,30)+'…':txt}»? Mmh... non mi sembra, qui è tutto come sempre!`);
+ await line(isay,'Comunque, proseguiamo!');return 'other';
 }
 
 async function giveGift(d){
