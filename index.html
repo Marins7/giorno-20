@@ -1246,11 +1246,26 @@ const mIcon=()=>{mb.setAttribute('aria-label',MUS.on?'Disattiva la musica':'Atti
 mIcon();
 mb.addEventListener('pointerup',e=>e.stopPropagation());
 mb.addEventListener('click',e=>{e.stopPropagation();MUS.on=!MUS.on;try{localStorage.setItem('pinguino-musica',MUS.on?'1':'0')}catch(_){}
- const c=ac();if(c)MUS.m.gain.setTargetAtTime(MUS.on?1:0,c.currentTime,.05);if(MUS.on&&!MUS.cur)play('jingle');mIcon()});
-// la musica parte al primo tocco (i browser non permettono l'audio prima)
-const first=()=>{removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!MUS.cur)play('jingle')};
-addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
-document.addEventListener('visibilitychange',()=>{if(!MUS.ctx)return;document.hidden?MUS.ctx.suspend():MUS.ctx.resume()});
+ const c=ac();if(c)MUS.m.gain.setTargetAtTime(MUS.on?1:0,c.currentTime,.05);if(MUS.on){unlock()}else if(mute0)mute0.pause();mIcon()});
+// la musica parte al primo tocco (i browser non permettono l'audio prima).
+// Su iPhone l'audio si sblocca solo al rilascio del dito: ritenta a ogni gesto finche' non suona.
+// Un <audio> muto in loop fa suonare la musica anche con l'interruttore del silenzioso.
+let mute0=null;
+function silentAudio(){if(mute0)return mute0;const sr=8000,n=800,bf=new ArrayBuffer(44+n*2),v=new DataView(bf),w=(o,t)=>[...t].forEach((ch,i)=>v.setUint8(o+i,ch.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ mute0=new Audio(URL.createObjectURL(new Blob([bf],{type:'audio/wav'})));mute0.loop=true;mute0.setAttribute('playsinline','');mute0.setAttribute('x-webkit-airplay','deny');return mute0}
+function unlock(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
+ const c=ac();if(!c)return;
+ if(MUS.on){const a=silentAudio();if(a.paused)a.play().catch(()=>{})}
+ if(c.state!=='running')c.resume().catch(()=>{});
+ try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0)}catch(_){}
+ if(MUS.on&&!MUS.cur)play('jingle');
+ if(c.state==='running'&&(!MUS.on||(mute0&&!mute0.paused)))GEST.forEach(t=>removeEventListener(t,unlock,true));
+}
+const GEST=['touchend','pointerup','click','keydown'];
+GEST.forEach(t=>addEventListener(t,unlock,true));
+document.addEventListener('visibilitychange',()=>{if(!MUS.ctx)return;if(document.hidden){MUS.ctx.suspend();mute0&&mute0.pause()}else{MUS.ctx.resume();if(MUS.on&&mute0)mute0.play().catch(()=>{});GEST.forEach(t=>addEventListener(t,unlock,true))}});
 </script>
 </body>
 </html>
