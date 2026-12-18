@@ -859,6 +859,10 @@ const loadOpened=()=>{if(PROVA){const t=todayN();return [20,21,22,23,24].filter(
 const markOpened=d=>{const o=PROVA?[...ST.opened]:loadOpened();if(!o.includes(d)){o.push(d);if(!PROVA)try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}ST.opened=o};
 const ST=(()=>{const t=todayN(),opened=loadOpened();const done=t>=20&&t<24&&opened.includes(t);return {t,opened,done,back:t>=21&&t<=24&&opened.some(d=>d<t),missed:t>=21&&t<=24&&!done?[20,21,22,23].filter(d=>d<t&&!opened.includes(d)):[]}})();
 const isMissed=d=>ST.missed.includes(+d);
+// se il sito resta aperto quando cambia il giorno, si ricarica da solo (a fine visita o quando si torna sulla pagina)
+let IDLE=false;
+if(!PROVA){const chk=force=>{if(todayN()!==ST.t&&(force||IDLE||document.hidden))location.reload()};
+ setInterval(()=>chk(false),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk(true)})}
 // lo schiaccianoci cresce un pochino ogni giorno; il 24 diventa enorme (e dorme)
 {const t=ST.t,k=t<20?1:t>24?1.55:{20:1.08,21:1.17,22:1.28,23:1.42,24:4.4}[t],cx=t===24?30:78,nut=$('#nut'),sh=$('#nutsh');
  if(k>1){nut.setAttribute('transform',`translate(${cx} 247) scale(${k}) translate(-12 -55)`);sh.setAttribute('cx',cx);sh.setAttribute('rx',(14*Math.min(k,3.7)).toFixed(1));sh.setAttribute('ry',(2.5*Math.min(k,2)).toFixed(1))}
@@ -968,6 +972,7 @@ async function enterIgloo(){
   await giveGift(t);
   italk(BYE[t]);
  }
+ IDLE=true;
  ball.classList.add('open');ball.setAttribute('role','button');ball.setAttribute('tabindex','0');ball.setAttribute('aria-label','Guarda di nuovo dentro la sfera magica');
  const re=async()=>{if(!orb.hidden)return;await openOrb(false)};
  ball.addEventListener('click',re);ball.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();re()}});
@@ -1190,7 +1195,7 @@ async function nutScene(){
  shake(wr.firstChild,4,500);
  await nl('Sbrigati a scartarmi!!!');
  nsay.hidden=true;
- await bigPenguin(wr);
+ await bigPenguin(wr);IDLE=true;
 }
 async function bigPenguin(from){
  const o=document.createElement('div');o.id='p24';o.setAttribute('role','dialog');o.setAttribute('aria-label','Il simbolo del 24 dicembre: il pinguino');
