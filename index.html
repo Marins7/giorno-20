@@ -119,6 +119,9 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 #room{inset:0;z-index:1;overflow:hidden}
 #room>*{position:absolute}
 #istars,#isnow,#inside .aurora{display:none}
+#room .mug{z-index:302}
+.steam path{animation:steam 3.2s ease-in-out infinite;opacity:0}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-14px)}}
 #tblv{inset:0;width:100%;height:100%;pointer-events:none;z-index:300}
 #deer1,#deer2{transform:scaleX(-1)}
 #arch{inset:0;width:100%;height:100%;overflow:visible}
@@ -158,7 +161,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 .cardb.flip .cin{transform:rotateY(180deg)}
 .back,.front{position:absolute;inset:0;border-radius:9%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 8px rgba(60,20,0,.4);display:grid;place-items:center}
 .back{background:radial-gradient(circle,#d62839 0 30%,transparent 31%),repeating-linear-gradient(45deg,#b3202c 0 5px,#8f1822 5px 10px);border:2px solid #fff;color:#ffc94a;font-size:42cqw;line-height:1}
-.cardb.gone{visibility:hidden}
+.cardb.gone,.cardb.hid{visibility:hidden}
 .front{transform:rotateY(180deg);background:#fff8ee;border:3px solid #d62839;color:#8a1520;font-weight:800;font-size:13cqw;line-height:1.1;text-align:center;align-content:center;gap:2cqw}
 .front svg{width:80cqw;height:80cqw}
 #pick{inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:14px;padding:16px;background:rgba(6,14,34,.6);text-align:center;overflow:auto}
@@ -175,7 +178,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 #hearts i{position:absolute;bottom:30%;width:26px;height:26px;animation:up 2.4s ease-out forwards}
 @keyframes up{from{transform:translateY(0) scale(.4);opacity:1}to{transform:translate(var(--x),-55vh) scale(1.2);opacity:0}}
 
-@media(prefers-reduced-motion:reduce){#snow{display:none}.pg *,.bulbs i,.flames path,.flick,.deer *,#mist,.aurora,#stars i,#spark i,#door,#aurora{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.pg *,.bulbs i,.flames path,.flick,.deer *,.steam path,#mist,.aurora,#stars i,#spark i,#door,#aurora{animation:none!important}}
 @media(max-width:600px){#moon{top:31%;right:7%;width:44px}}
 @media(max-height:620px){#head{top:56px}}
 @media(max-height:540px){#scene{min-height:0}#head{top:44px}#hero{width:clamp(120px,34vmin,300px)}#layer{padding:8px}.in{padding:10px 16px}.in svg{width:30px;height:30px;margin-top:4px}h2{font-size:34px;margin:4px 0 0}#ticket .rnote{margin-top:6px;font-size:17px}}
@@ -206,6 +209,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <linearGradient id="gStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6968a"/><stop offset="1" stop-color="#655750"/></linearGradient>
   <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5a32"/><stop offset="1" stop-color="#5c3219"/></linearGradient>
   <radialGradient id="gWoodT" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#b87745"/><stop offset="1" stop-color="#7a4423"/></radialGradient>
+  <linearGradient id="gGinger" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a5527"/><stop offset=".45" stop-color="#c98244"/><stop offset="1" stop-color="#8f4c22"/></linearGradient>
   <linearGradient id="gSofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d93b46"/><stop offset="1" stop-color="#8b1320"/></linearGradient>
   <radialGradient id="gIceIn" cx=".45" cy=".85" r=".95"><stop offset="0" stop-color="#f7ece0"/><stop offset=".5" stop-color="#d5e0ea"/><stop offset="1" stop-color="#8ea7c2"/></radialGradient>
   <linearGradient id="gShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9dbee"/></linearGradient>
@@ -406,6 +410,40 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <rect x="14" y="112" width="252" height="24" rx="10" fill="#8f1520"/>
   <rect x="30" y="134" width="10" height="12" rx="2" fill="#3d2414"/><rect x="240" y="134" width="10" height="12" rx="2" fill="#3d2414"/>
  </svg>
+ <svg id="mug1" class="mug" viewBox="0 0 120 150" role="img" aria-label="Tisana in una tazza a forma di omino di pan di zenzero">
+  <g class="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M46 42q-8-10 0-20t0-20"/><path d="M62 44q-8-10 0-20t0-20" style="animation-delay:-1s"/><path d="M78 42q-8-10 0-20t0-20" style="animation-delay:-2s"/></g>
+  <ellipse cx="62" cy="144" rx="42" ry="6" fill="#000" opacity=".22"/>
+  <path d="M95 74q24 0 24 22t-24 22" fill="none" stroke="#8a4a20" stroke-width="13" stroke-linecap="round"/>
+  <path d="M95 74q24 0 24 22t-24 22" fill="none" stroke="#c07a3e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M104 80l6 4M108 92h7M104 108l6-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="22" cy="96" rx="9" ry="15" fill="#b8692f" transform="rotate(25 22 96)"/><path d="M17 90l8 4M16 100l8 3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M28 58h68v72q0 12-12 12H40q-12 0-12-12z" fill="url(#gGinger)"/>
+  <ellipse cx="62" cy="58" rx="34" ry="9" fill="#8a4a20"/><ellipse cx="62" cy="59" rx="29" ry="6.5" fill="#d4a82c"/><ellipse cx="55" cy="58" rx="12" ry="2.5" fill="#f2d670" opacity=".7"/>
+  <path d="M30 63q4 6 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="51" cy="84" r="4.2" fill="#fff"/><circle cx="73" cy="84" r="4.2" fill="#fff"/><circle cx="51.6" cy="84.6" r="1.9" fill="#3b2314"/><circle cx="73.6" cy="84.6" r="1.9" fill="#3b2314"/>
+  <circle cx="45" cy="95" r="4" fill="#ff8fa3" opacity=".75"/><circle cx="79" cy="95" r="4" fill="#ff8fa3" opacity=".75"/>
+  <path d="M53 95q9 8 18 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="62" cy="110" r="3.4" fill="#d62839"/><circle cx="62" cy="121" r="3.4" fill="#1f7a4d"/>
+  <path d="M32 133q4-5 8 0t8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M44 57q-8 10-14 26" stroke="#e9e1d2" stroke-width="1.4" fill="none"/><rect x="22" y="82" width="15" height="13" rx="2" fill="#f4ede3" stroke="#c9b9a3"/><path d="M29.5 85q-4 4 0 7q4-3 0-7z" fill="#3fa264"/>
+ </svg>
+ <svg id="mug2" class="mug" viewBox="0 0 120 150" role="img" aria-label="Tisana in una tazza a forma di omino di pan di zenzero">
+  <g class="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M46 42q-8-10 0-20t0-20"/><path d="M62 44q-8-10 0-20t0-20" style="animation-delay:-1s"/><path d="M78 42q-8-10 0-20t0-20" style="animation-delay:-2s"/></g>
+  <ellipse cx="62" cy="144" rx="42" ry="6" fill="#000" opacity=".22"/>
+  <path d="M95 74q24 0 24 22t-24 22" fill="none" stroke="#8a4a20" stroke-width="13" stroke-linecap="round"/>
+  <path d="M95 74q24 0 24 22t-24 22" fill="none" stroke="#c07a3e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M104 80l6 4M108 92h7M104 108l6-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="22" cy="96" rx="9" ry="15" fill="#b8692f" transform="rotate(25 22 96)"/><path d="M17 90l8 4M16 100l8 3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M28 58h68v72q0 12-12 12H40q-12 0-12-12z" fill="url(#gGinger)"/>
+  <ellipse cx="62" cy="58" rx="34" ry="9" fill="#8a4a20"/><ellipse cx="62" cy="59" rx="29" ry="6.5" fill="#d4a82c"/><ellipse cx="55" cy="58" rx="12" ry="2.5" fill="#f2d670" opacity=".7"/>
+  <path d="M30 63q4 6 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="51" cy="84" r="4.2" fill="#fff"/><circle cx="73" cy="84" r="4.2" fill="#fff"/><circle cx="51.6" cy="84.6" r="1.9" fill="#3b2314"/><circle cx="73.6" cy="84.6" r="1.9" fill="#3b2314"/>
+  <circle cx="45" cy="95" r="4" fill="#ff8fa3" opacity=".75"/><circle cx="79" cy="95" r="4" fill="#ff8fa3" opacity=".75"/>
+  <path d="M53 95q9 8 18 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="62" cy="110" r="3.4" fill="#d62839"/><circle cx="62" cy="121" r="3.4" fill="#1f7a4d"/>
+  <path d="M32 133q4-5 8 0t8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M44 57q-8 10-14 26" stroke="#e9e1d2" stroke-width="1.4" fill="none"/><rect x="22" y="82" width="15" height="13" rx="2" fill="#f4ede3" stroke="#c9b9a3"/><path d="M29.5 85q-4 4 0 7q4-3 0-7z" fill="#3fa264"/>
+ </svg>
  <div id="ipw"><div id="isay" role="status" aria-live="polite" hidden></div><svg id="ip" class="pg" viewBox="-8 -22 136 142" role="img" aria-label="Il pinguino seduto al tavolino"></svg></div>
  <svg id="tblv" aria-hidden="true"></svg>
  <div class="cards" id="cards"></div>
@@ -431,13 +469,13 @@ $('#mtnSvg').innerHTML=`<path d="M0 420V250L110 190L220 245L340 150L460 235L570 
  `<rect y="330" width="1600" height="90" fill="url(#gHaze)"/>`;
 
 const SC=['#d62839','#ffc94a','#4cc9f0','#1f7a4d','#ff8fa3'];
-const peng=(scarf,hero,cardId)=>{
+const peng=(scarf,hero,cardId,plain)=>{
  const wr=`<g class="wr"><ellipse cx="86" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(-18 86 72)"/></g>`;
  return `<ellipse cx="50" cy="116" rx="32" ry="5" fill="#0d2240" opacity=".16"/>
  <ellipse class="fl" cx="36" cy="114" rx="11" ry="5" fill="#f4a024"/><ellipse class="fr" cx="64" cy="114" rx="11" ry="5" fill="#f4a024"/>
  <g class="bd">
   <g class="wl"><ellipse cx="14" cy="72" rx="9" ry="24" fill="#1b2230" transform="rotate(18 14 72)"/></g>
-  ${hero?'':wr}
+  ${hero&&!plain?'':wr}
   <ellipse cx="50" cy="66" rx="36" ry="46" fill="#1b2230"/>
   <ellipse cx="44" cy="40" rx="16" ry="12" fill="#fff" opacity=".06"/>
   <ellipse cx="50" cy="78" rx="25" ry="33" fill="#fff"/>
@@ -449,8 +487,8 @@ const peng=(scarf,hero,cardId)=>{
   <path d="M22 60Q50 72 78 60V67Q50 79 22 67Z" fill="${scarf}"/>
   ${hero?`<path d="M64 64h8v18h-8z" fill="${scarf}"/>
   <path d="M26 23Q38 -8 80 -13Q72 4 75 23Z" fill="url(#gHat)"/><circle cx="81" cy="-13" r="7" fill="url(#gFur)"/>
-  <rect x="21" y="19" width="58" height="12" rx="6" fill="url(#gFur)"/>
-  <g ${cardId?`id="${cardId}"`:''} transform="translate(92 18) rotate(-14)">
+  <rect x="21" y="19" width="58" height="12" rx="6" fill="url(#gFur)"/>`:''}
+  ${hero&&!plain?`<g ${cardId?`id="${cardId}"`:''} transform="translate(92 18) rotate(-14)">
    <rect width="30" height="21" rx="2.5" fill="url(#gCard)" stroke="#fff" stroke-width="1.3"/>
    <rect x="2.2" y="2.2" width="25.6" height="16.6" rx="1.5" fill="none" stroke="#ffd6db" stroke-width=".5" stroke-dasharray="1.5 1"/>
    <text x="15" y="9.3" font-size="4.6" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,Arial,sans-serif">HAI VINTO</text>
@@ -462,7 +500,7 @@ const vars=()=>`--b:-${rnd(0,6).toFixed(2)}s;--w:${rnd(6,11).toFixed(1)}s`;
 const F=[[7,34,.5],[19,35,.45],[30,33,.5],[61,35,.45],[66,34,.35],[4,21,.75],[15,23,.7],[22,20,.5],[30,19,.72],[68,20,.7],[9,4,1],[20,6,.6],[28,8,.92],[73,5,.95],[83,12,.55],[91,3,1.05]];
 $('#flock').innerHTML=F.map(([l,b,s],i)=>`<svg class="peng pg" viewBox="0 0 100 120" style="left:${l}%;bottom:${b}%;--s:${s};z-index:${100-b};${vars()}">${peng(SC[i%5])}</svg>`).join('');
 const hs0=document.getElementById('hs');hs0.innerHTML=peng('#1f7a4d',1,'card');hs0.style.cssText=vars();
-$('#ip').innerHTML=peng('#1f7a4d',1,'');$('#ip').style.cssText=vars();
+$('#ip').innerHTML=peng('#1f7a4d',1,'',1);$('#ip').style.cssText=vars();
 const AN=[
  ['Scimmia','la scimmia',`<circle cx="18" cy="50" r="14" fill="#7a4a2a"/><circle cx="18" cy="50" r="8" fill="#f2c9a0"/><circle cx="82" cy="50" r="14" fill="#7a4a2a"/><circle cx="82" cy="50" r="8" fill="#f2c9a0"/>
   <circle cx="50" cy="50" r="34" fill="#8b5a33"/><path d="M45 18Q50 6 55 18M55 18Q60 10 63 20" stroke="#8b5a33" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -491,7 +529,7 @@ const AN=[
   <circle cx="40" cy="42" r="4" fill="#2a1a10"/><circle cx="41.3" cy="40.7" r="1.3" fill="#fff"/><circle cx="60" cy="42" r="4" fill="#2a1a10"/><circle cx="61.3" cy="40.7" r="1.3" fill="#fff"/>
   <path d="M35 37l-3-3M38 36l-1-4M65 37l3-3M62 36l1-4" stroke="#2a1a10" stroke-width="1.4" stroke-linecap="round"/>
   <circle cx="44" cy="59" r="2" fill="#8a5a1e"/><circle cx="56" cy="59" r="2" fill="#8a5a1e"/><path d="M43 66Q50 71 57 66" stroke="#8a5a1e" stroke-width="2" fill="none" stroke-linecap="round"/>`]];
-$('#cards').innerHTML=AN.map(()=>`<span class="cardb"><span class="cin"><span class="back">★</span></span></span>`).join('');
+$('#cards').innerHTML=AN.map(()=>`<span class="cardb hid"><span class="cin"><span class="back">★</span></span></span>`).join('');
 $('#big').innerHTML=AN.map(([n],i)=>`<button class="bc" type="button" disabled aria-label="Carta coperta ${i+1}"><span class="cin"><span class="back">★</span><span class="front"><svg viewBox="0 0 100 100" aria-hidden="true">${AN[i][2]}</svg>${n}</span></span></button>`).join('');
 const cardsEl=$('#cards'),tcs=[...cardsEl.children],bigEl=$('#big'),bcs=[...bigEl.children],ipw=$('#ipw'),ip=$('#ip'),isay=$('#isay'),pk=$('#pick');
 const italk=t=>{isay.textContent=t;isay.hidden=!t};
@@ -607,6 +645,7 @@ function buildRoom(){
  const T=`<defs><linearGradient id="gTopV" x1="0" y1="${f1(yh+.4*f)}" x2="0" y2="${f1(yh+1.5*f)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a0632f"/><stop offset="1" stop-color="#7a4520"/></linearGradient></defs>
 <path d="${circ(TR,TY-.06)}" fill="#4a2510"/><path d="${circ(TR,TY)}" fill="url(#gTopV)"/><path d="${circ(TR-.03,TY)}" fill="none" stroke="#c48a52" stroke-opacity=".5" stroke-width="2"/>
 <path d="${circ(.37,TY)}" fill="#b3202c"/><path d="${circ(.345,TY)}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="7 6"/>`;
+ for(const [id,pos] of [['mug1',[.27,TY,-.4]],['mug2',[-.29,TY,-.86]]]){place(id,pos,.125);$('#'+id).style.zIndex=302}
  const tv=$('#tblv');tv.setAttribute('viewBox',`0 0 1000 ${f1(H)}`);tv.innerHTML=T;
  // carte appoggiate sul tavolo in prospettiva
  const cw=.16,cd=.22,gx=.03,gz=.03,sc=V.sc;
@@ -718,12 +757,25 @@ async function enterIgloo(){
  await anim(ipw,[{transform:'none'},{transform:'translateY(-22%)',offset:.45},{transform:'translateY(5%)'}],{duration:650,easing:'ease-out'});
  await line(isay,'Eccoci!');
  await line(isay,'In realtà ho di meglio da offrirti.');
+ await dealCards();
  await line(isay,'Ognuna di queste carte contiene un animaletto.');
  await line(isay,'Ogni animaletto corrisponde a uno dei regali rimanenti.');
  await line(isay,'Scegline uno da aprire oggi!');
  await line(isay,'Mi dispiace, ma non puoi scegliere me!');
  italk('');
  revealCards();
+}
+
+async function dealCards(){
+ italk('');ip.classList.add('ex');
+ const r=ipw.getBoundingClientRect(),sx=r.left+r.width*.75,sy=r.top+r.height*.55;
+ for(const c of tcs){
+  c.classList.remove('hid');
+  const b=c.getBoundingClientRect(),M=c.style.transform,dx=sx-(b.left+b.width/2),dy=sy-(b.top+b.height/2);
+  await c.animate([{transform:`translate(${dx}px,${dy}px) ${M}`,opacity:0},{transform:`translate(${dx*.4}px,${dy*.4-30}px) ${M}`,opacity:1,offset:.5},{transform:`translate(0px,0px) ${M}`,opacity:1}],{duration:R?1:560,easing:'ease-out'}).finished;
+  await wait(R?0:140);
+ }
+ ip.classList.remove('ex');await wait(300);
 }
 
 async function revealCards(){
