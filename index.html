@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Il pinguino di Natale</title>
-<meta name="claude:search" content="Una scena natalizia notturna al Polo con tanti pinguini. Un pinguino stregone con barba lunga e bastone magico esce dall'igloo, viene verso di te e saluta Asietta e la invita a seguirlo nell'igloo magico. Dentro l'igloo, vista in prima persona seduti al tavolo con due tisane in tazze di pan di zenzero, una sfera magica rivela uno alla volta gli animaletti (scimmia, koala, orsetto, mucca) che indicano quale regalo aprire dal 20 al 23 dicembre, con il 24 ancora segreto.">
+<meta name="claude:search" content="Una scena natalizia notturna al Polo con tanti pinguini. Un pinguino stregone con barba lunga e bastone magico esce dall'igloo, viene verso di te e saluta Asietta e la invita a seguirlo nell'igloo magico. Dentro l'igloo, vista in prima persona seduti al tavolo con due tisane in tazze di pan di zenzero, una sfera magica rivela ogni giorno, dal 20 dicembre a mezzanotte, l'animaletto del regalo da aprire, con un conto alla rovescia per il giorno dopo; poi il pinguino prende il regalo da sotto l'albero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -154,21 +154,20 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 .med.big{left:50%;top:48%;width:calc(var(--D)*.5);z-index:5}
 .med.big .day{font-size:calc(var(--D)*.065);bottom:calc(var(--D)*-.05)}
 .ocap{margin:0;min-height:2.3em;max-width:30em;font:700 clamp(24px,6.4vw,36px)/1.15 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 0 16px rgba(180,150,255,.8),0 2px 8px rgba(0,0,0,.5)}
-#orb.edit{--D:min(78vw,42vh,440px)}
-.ofut:empty{display:none}
-.ofut{width:min(460px,100%);display:grid;gap:14px;justify-items:center}
-.ofut .cbtns{flex-direction:row;justify-content:center;width:100%}
-.ofut .cbtns button{max-width:230px;min-height:48px;padding:10px 16px;font-size:16px}
-.ofut .cbtns button:disabled{opacity:.45;cursor:default;transform:none}
-.tray{display:flex;justify-content:center;gap:clamp(8px,3vw,16px);flex-wrap:wrap}
-.tb{width:clamp(62px,19vw,92px);border:0;padding:0;background:none;color:#fff;font:800 12px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;display:grid;justify-items:center;gap:5px;transition:opacity .3s,filter .3s,transform .15s;-webkit-tap-highlight-color:transparent}
-.tb .mc{width:clamp(62px,19vw,92px);height:clamp(62px,19vw,92px);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#efe7ff);display:grid;place-items:center;box-shadow:0 0 0 3px #ffd978,0 6px 16px rgba(0,0,0,.35)}
-.tb img{width:80%;height:80%;object-fit:contain;-webkit-user-drag:none;user-select:none}
-.tb:hover{transform:translateY(-3px)}
-.tb:focus-visible{outline:3px solid #ffd978;outline-offset:4px;border-radius:12px}
-.tb.used{opacity:.25;filter:grayscale(1);pointer-events:none}
 .med.empty .mc{background:rgba(255,255,255,.08);box-shadow:0 0 0 calc(var(--D)*.008) rgba(255,217,120,.7);border:2px dashed rgba(255,255,255,.55)}
-.oslots.pick .med:not(.empty):not(.fix){cursor:pointer}
+.oclose{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 0 rgba(170,180,210,.9),0 10px 24px rgba(0,0,0,.35);transition:transform .15s}
+.oclose svg{width:22px;height:22px}
+.oclose:hover{transform:scale(1.06)}
+.oclose:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(170,180,210,.9)}
+.oclose:focus-visible{outline:3px solid #ffd978;outline-offset:3px}
+.med.lock .mc{background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.2),rgba(255,255,255,.05));box-shadow:0 0 0 calc(var(--D)*.006) rgba(255,217,120,.55);border:2px dashed rgba(255,255,255,.45);color:#fff;align-content:center;gap:calc(var(--D)*.008)}
+.med.lock .mc svg{width:calc(var(--D)*.06);height:calc(var(--D)*.06);margin:0 auto;opacity:.9}
+.med .tm{display:block;font:800 calc(var(--D)*.034)/1.1 Nunito,system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.med .tm small{display:block;font-size:.72em;font-weight:700;opacity:.85}
+.med.next .mc{border-color:#ffd978;box-shadow:0 0 0 calc(var(--D)*.006) #ffd978,0 0 calc(var(--D)*.05) rgba(255,217,120,.6)}
+#cgift{position:absolute;left:24%;bottom:8%;width:42%;height:auto;visibility:hidden;z-index:2;overflow:visible}
+#tgift{z-index:304;height:auto;visibility:hidden;overflow:visible}
+#ball.open{cursor:pointer}
 .ocap .n{font:800 .82em Nunito,system-ui,sans-serif;letter-spacing:.02em}
 .ocap small{display:block;margin-top:6px;font:700 15px/1.3 Nunito,system-ui,sans-serif;color:#d9ccff;text-shadow:none}
 @media(prefers-reduced-motion:reduce){#ball .bglow,#ball .bsw,.omist i,.ostars i{animation:none!important}}
@@ -467,7 +466,8 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <path d="M32 133q4-5 8 0t8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
   <path d="M44 57q-8 10-14 26" stroke="#e9e1d2" stroke-width="1.4" fill="none"/><rect x="22" y="82" width="15" height="13" rx="2" fill="#f4ede3" stroke="#c9b9a3"/><path d="M29.5 85q-4 4 0 7q4-3 0-7z" fill="#3fa264"/>
  </svg>
- <div id="ipw"><div id="isay" role="status" aria-live="polite" hidden></div><svg id="ip" class="pg" viewBox="-8 -22 136 142" role="img" aria-label="Il pinguino seduto al tavolino"></svg></div>
+ <div id="ipw"><div id="isay" role="status" aria-live="polite" hidden></div><svg id="ip" class="pg" viewBox="-8 -22 136 142" role="img" aria-label="Il pinguino seduto al tavolino"></svg><svg id="cgift" viewBox="0 0 100 110" aria-hidden="true"></svg></div>
+ <svg id="tgift" viewBox="0 0 100 110" role="img" aria-label="Il regalo di oggi"></svg>
  <svg id="tblv" aria-hidden="true"></svg>
  <svg id="ball" viewBox="0 0 120 142" role="img" aria-label="Una sfera di cristallo magica su un piedistallo dorato">
   <defs><radialGradient id="gBall" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#d9c9ff"/><stop offset=".35" stop-color="#8a6cff"/><stop offset=".8" stop-color="#3a1f9a"/><stop offset="1" stop-color="#1a0b52"/></radialGradient>
@@ -491,7 +491,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
    <div class="obase" aria-hidden="true"></div>
   </div>
   <p class="ocap" aria-live="polite"></p>
-  <div class="ofut"></div>
+  <button type="button" class="oclose" aria-label="Chiudi la sfera" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
  </div>
 </section>
 
@@ -672,6 +672,7 @@ function buildRoom(){
  for(const [id,pos] of [['mug1',[.27,TY,-.4]],['mug2',[-.29,TY,-.86]]]){place(id,pos,.125);$('#'+id).style.zIndex=302}
  const tv=$('#tblv');tv.setAttribute('viewBox',`0 0 1000 ${f1(H)}`);tv.innerHTML=T;
  place('ball',[0,TY,-.42],.23);ball.style.zIndex=303;
+ place('tgift',[-.22,TY,-.62],.27);$('#tgift').style.zIndex=304;
 }
 {let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(buildRoom,150)})}
 $('#istars').innerHTML=Array.from({length:60},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(2,60)}%;animation-delay:-${rnd(0,3)}s"></i>`).join('');
@@ -775,110 +776,152 @@ async function goIn(){
 }
 
 // percorso dalla porta alla sedia che gira dietro la renna sdraiata (coordinate del mondo)
-async function enterIgloo(){
- const seat=atAz(0,{d:1.55,y:.2}),door=atAz(-29,{inset:.25}),dz=ipw.style.zIndex;
- const deer=atAz(-21,{d:2.45}),back=[deer[0]+.45,0,deer[2]+.42];
- const P=[door,back,[seat[0],0,seat[2]]],[X0,Y0]=proj(...seat),k=V.sc;
- const pts=[];for(let s=0;s<P.length-1;s++){const a=P[s],b=P[s+1],n=s?6:4;for(let j=s?1:0;j<=n;j++){const t=j/n;pts.push([a[0]+(b[0]-a[0])*t,0,a[2]+(b[2]-a[2])*t])}}
- pts[pts.length-1]=seat;
+// ---- calendario: un giorno alla volta ----
+// ordine fisso: 20 mucca, 21 scimmietta, 22 koala, 23 orsetto, 24 segreto (indici in AN)
+const ORDER=[3,0,1,2,-1];
+const SLOT=[[22,37],[50,33],[78,37],[35,70],[65,70]];
+const OFF=(()=>{const q=+new URLSearchParams(location.search).get('prova');if(!(q>=1&&q<=31))return 0;const n=new Date();return new Date(n.getFullYear(),11,q,n.getHours(),n.getMinutes(),n.getSeconds())-n})();
+const now=()=>new Date(Date.now()+OFF);
+const todayN=()=>{const n=now();return n.getMonth()===11?n.getDate():n.getMonth()===0?99:0};
+const dayStart=d=>{const n=now();return new Date(n.getFullYear(),11,d)};
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#ffd978"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#ffd978" stroke-width="2.4" fill="none"/></svg>';
+const p2=n=>String(n).padStart(2,'0');
+function left(d){let ms=Math.max(0,dayStart(d)-now()),s=Math.floor(ms/1000);const g=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ return ms<=0?'è ora!':g?`${g}g ${p2(h)}:${p2(m)}:${p2(x)}`:`${p2(h)}:${p2(m)}:${p2(x)}`}
+const inner=i=>i<0?'<span class="q">?</span>':`<img src="${AN[i][2]}" alt="">`;
+const medHTML=(k,cls,body)=>`<div class="med ${cls}" style="--x:${SLOT[k][0]}%;--y:${SLOT[k][1]}%"><div class="mc">${body}</div><span class="day">${20+k} dic</span></div>`;
+const nameOf=i=>i<0?'un segreto':AN[i][1];
+const giftSVG=i=>`<path d="M14 46h72v56a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#d62839"/><path d="M14 46h72v8H14z" fill="#000" opacity=".12"/>
+<rect x="8" y="32" width="84" height="18" rx="4" fill="#e8434f"/><rect x="44" y="32" width="12" height="74" fill="#ffc94a"/><rect x="44" y="32" width="12" height="18" fill="#ffd978"/>
+<path d="M50 32C40 14 22 16 26 26C29 33 42 33 50 32ZM50 32C60 14 78 16 74 26C71 33 58 33 50 32Z" fill="#ffc94a" stroke="#d9a22e" stroke-width="1.5"/><circle cx="50" cy="31" r="5" fill="#ffd978" stroke="#d9a22e" stroke-width="1.5"/>
+<path d="M53 34Q66 46 70 58" stroke="#f4ede3" stroke-width="1.6" fill="none"/>
+<circle cx="72" cy="76" r="24" fill="#fff" stroke="#ffc94a" stroke-width="3.5"/>
+${i<0?'<text x="72" y="86" text-anchor="middle" font-size="30" font-weight="800" fill="#5b3fd0" font-family="Georgia,serif">?</text>':`<image href="${AN[i][2]}" x="53" y="57" width="38" height="38" preserveAspectRatio="xMidYMid meet"/>`}`;
+
+// cammino in coordinate del mondo, relativo alla sedia
+const SEAT=atAz(0,{d:1.55,y:.2});
+function pathKF(P,first){
+ const [X0,Y0]=proj(...SEAT),k=V.sc,pts=[];
+ for(let s=0;s<P.length-1;s++){const a=P[s],b=P[s+1],n=Math.max(2,Math.ceil(Math.hypot(b[0]-a[0],b[2]-a[2])/.25));for(let j=s?1:0;j<=n;j++){const t=j/n;pts.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}
  const len=[0];for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][2]-pts[i-1][2]));
- const T=len[len.length-1],kf=pts.map((p,i)=>{const [X,Y,d]=proj(...p);return {transform:`translate(${((X-X0)*k).toFixed(1)}px,${((Y-Y0)*k).toFixed(1)}px) scale(${(1.55/d).toFixed(3)})`,offset:len[i]/T,opacity:i?1:0}});
- kf[1].opacity=1;
+ const T=len[len.length-1];
+ return {T,pts,len,kf:pts.map((p,i)=>{const [X,Y,d]=proj(...p);const o={transform:`translate(${((X-X0)*k).toFixed(1)}px,${((Y-Y0)*k).toFixed(1)}px) scale(${(1.55/d).toFixed(3)})`,offset:len[i]/T};if(first)o.opacity=i?1:0;return o})};
+}
+
+async function enterIgloo(){
+ const door=atAz(-29,{inset:.25}),dz=ipw.style.zIndex;
+ const deer=atAz(-21,{d:2.45}),back=[deer[0]+.45,0,deer[2]+.42];
+ const {T,pts,len,kf}=pathKF([door,back,[SEAT[0],0,SEAT[2]],SEAT],true);
  const dur=R?1:Math.max(3400,T*1500);
  ip.classList.add('walk');ipw.style.visibility='';ipw.style.zIndex=95;
  const front=pts.findIndex(p=>p[2]<deer[2]-.25);
  setTimeout(()=>ipw.style.zIndex=dz,dur*len[Math.max(front,1)]/T);
  await anim(ipw,kf,{duration:dur,easing:'linear'});
+ ipw.getAnimations().forEach(a=>a.cancel());
  ipw.style.zIndex=dz;ip.classList.remove('walk');
  await anim(ipw,[{transform:'none'},{transform:'translateY(-22%)',offset:.45},{transform:'translateY(5%)'}],{duration:650,easing:'ease-out'});
+ const t=todayN();
  await line(isay,'Eccoci!');
  await line(isay,'Questa è la mia sfera magica: custodisce il futuro del tuo calendario.');
- await line(isay,'Tra poco, al suo interno, gli animaletti appariranno uno alla volta.');
- await line(isay,"L'ordine in cui usciranno ti dirà quale regalo aprire, giorno dopo giorno.");
- await line(isay,'Guarda bene dentro la sfera...');
- italk('');
- vision();
+ if(t<20){
+  await line(isay,'Dal 20 dicembre, ogni giorno a mezzanotte, rivelerà un animaletto.');
+  await line(isay,"L'animaletto ti dirà quale regalo aprire quel giorno.");
+  await line(isay,'Però adesso dorme ancora... diamo solo una sbirciatina.');
+  italk('');await magic();await openOrb(false);
+  italk('Torna il 20 dicembre: ti aspetto qui!');
+ }else if(t>24){
+  await line(isay,'Ha già rivelato tutti i suoi segreti.');
+  await line(isay,"Diamo un'occhiata al tuo calendario!");
+  italk('');await magic();await openOrb(false);
+  italk('Buon Natale, Asietta!');
+ }else{
+  await line(isay,'Ogni giorno, allo scoccare della mezzanotte, rivela un animaletto.');
+  await line(isay,"L'animaletto ti dice quale regalo aprire quel giorno.");
+  await line(isay,'Vediamo cosa ha in serbo per oggi...');
+  italk('');await magic();await openOrb(true);
+  await giveGift(ORDER[t-20]);
+  await line(isay,`Ecco a te: il regalo di oggi${ORDER[t-20]<0?'':`, quello con ${AN[ORDER[t-20]][1]}`}!`);
+  italk(t<24?'Torna domani: la sfera avrà un nuovo segreto per te.':'Buon Natale, Asietta!');
+ }
+ ball.classList.add('open');ball.setAttribute('role','button');ball.setAttribute('tabindex','0');ball.setAttribute('aria-label','Guarda di nuovo dentro la sfera magica');
+ const re=async()=>{if(!orb.hidden)return;await openOrb(false)};
+ ball.addEventListener('click',re);ball.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();re()}});
 }
 
-// ordine fisso dei giorni 20, 21, 22, 23 (indici in AN: 0 scimmietta, 1 koala, 2 orsetto, 3 mucca)
-const ORDER=[3,0,1,2];
-const SLOT=[[22,37],[50,33],[78,37],[35,70],[65,70]];
-const medHTML=(i,day,cls='')=>`<div class="med ${cls}"><div class="mc">${i<0?'<span class="q">?</span>':`<img src="${AN[i][2]}" alt="">`}</div><span class="day">${day}</span></div>`;
-
-async function vision(){
- // la magia sul tavolo
+async function magic(){
  ip.classList.add('ex');ball.classList.add('charge');
  const br=ball.getBoundingClientRect(),cx=br.left+br.width/2,cy=br.top+br.height*60/142;
  for(let n=0;n<16;n++){const z=document.createElement('span');z.className='zap';z.textContent='✦';z.style.left=cx+'px';z.style.top=cy+'px';document.body.append(z);
   const a=rnd(0,Math.PI*2),r=rnd(30,90);z.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-20}px) scale(1.2)`,opacity:0}],{duration:R?1:1100,delay:n*55,easing:'ease-out',fill:'forwards'}).finished.then(()=>z.remove())}
- await wait(1600);ip.classList.remove('ex');
- // zoom dentro la sfera
- orb.hidden=false;const box=orb.querySelector('.obox'),gl=orb.querySelector('.oglass'),cap=orb.querySelector('.ocap'),slots=orb.querySelector('.oslots');
- slots.innerHTML='';cap.innerHTML='';
- const g=gl.getBoundingClientRect(),sd=br.width*98/120,s=sd/g.width;
- const bx=g.left+g.width/2,by=g.top+g.height/2;
- orb.animate([{opacity:0},{opacity:1}],{duration:R?1:900,easing:'ease-in'});
- await anim(box,[{transform:`translate(${(cx-bx).toFixed(1)}px,${(cy-by).toFixed(1)}px) scale(${s.toFixed(3)})`},{transform:'none'}],{duration:1300,easing:'cubic-bezier(.6,0,.25,1)'});
- ball.classList.remove('charge');
- cap.textContent='La sfera si sta risvegliando...';
- await wait(1400);
- const order=ORDER;
- for(let k=0;k<5;k++){
-  const i=k<4?order[k]:-1,day=20+k;
-  slots.insertAdjacentHTML('beforeend',medHTML(i,`${day} dic`,'big'));
-  const m=slots.lastElementChild;
-  cap.innerHTML=i<0?`<span class="n">24</span> dicembre: ?<small>Questo è ancora un segreto...</small>`:`<span class="n">${day}</span> dicembre: ${AN[i][1]}`;
-  await anim(m,[{transform:'translate(-50%,-50%) scale(.15) rotate(-25deg)',opacity:0,filter:'blur(10px)'},{transform:'translate(-50%,-50%) scale(1.06)',opacity:1,filter:'blur(0)',offset:.7},{transform:'translate(-50%,-50%) scale(1)',opacity:1,filter:'blur(0)'}],{duration:1100,easing:'ease-out'});
-  await wait(1500);
-  // vola al suo posto
-  const a=m.getBoundingClientRect();
-  m.getAnimations().forEach(x=>x.cancel());
-  m.classList.remove('big');m.style.setProperty('--x',SLOT[k][0]+'%');m.style.setProperty('--y',SLOT[k][1]+'%');
-  m.setAttribute('aria-label',i<0?'24 dicembre: segreto':`${day} dicembre: ${AN[i][0]}`);
-  const b=m.getBoundingClientRect();
-  await anim(m,[{transform:`translate(-50%,-50%) translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(1)}px,${(a.top+a.height/2-b.top-b.height/2).toFixed(1)}px) scale(${(a.width/b.width).toFixed(3)})`},{transform:'translate(-50%,-50%)'}],{duration:800,easing:'cubic-bezier(.5,0,.3,1)'});
-  await wait(250);
- }
- slotEls=[...slots.children];slotEls[4].classList.add('fix');
- askFuture();
+ await wait(1600);ip.classList.remove('ex');ball.classList.remove('charge');
 }
 
-let slotEls=[],cur=[...ORDER];
-const $o=q=>orb.querySelector(q);
-function setSlot(k,i){const m=slotEls[k],mc=m.querySelector('.mc');m.classList.toggle('empty',i==null);mc.innerHTML=i==null?'':`<img src="${AN[i][2]}" alt="">`;m.setAttribute('aria-label',`${20+k} dicembre: ${i==null?'vuoto':AN[i][0]}`)}
-function showFut(html){const f=$o('.ofut');f.innerHTML=html;f.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:R?1:450,easing:'ease-out'});return f}
-function askFuture(){
- orb.classList.remove('edit');$o('.oslots').classList.remove('pick');
- $o('.ocap').innerHTML="Sei contenta di quest'ordine o vuoi cambiare il futuro?";
- const f=showFut('<div class="cbtns"><button type="button" class="ok">Sì, sono contenta</button><button type="button" class="chg">Cambia il futuro</button></div>');
- f.querySelector('.ok').onclick=()=>{f.innerHTML='';$o('.ocap').innerHTML='Ecco il tuo calendario magico!<small>Ogni giorno apri il regalo dell\'animaletto di quel giorno.</small>'};
- f.querySelector('.chg').onclick=editFuture;
- setTimeout(()=>f.querySelector('.ok')?.focus({preventScroll:true}),300);
+let tick=0;
+async function openOrb(extract){
+ const t=todayN(),box=orb.querySelector('.obox'),gl=orb.querySelector('.oglass'),cap=orb.querySelector('.ocap'),slots=orb.querySelector('.oslots'),x=orb.querySelector('.oclose');
+ const nextD=[20,21,22,23,24].find(d=>d>t);
+ const lockBody=d=>`${LOCK}${d===nextD?`<span class="tm"><small>tra</small>${left(d)}</span>`:''}`;
+ slots.innerHTML=[0,1,2,3,4].map(k=>{const d=20+k;
+  if(d<t||(d===t&&!extract))return medHTML(k,'',inner(ORDER[k]));
+  if(d===t)return '';
+  return medHTML(k,'lock'+(d===nextD?' next':''),lockBody(d))}).join('');
+ [...slots.children].forEach(m=>{const d=+m.querySelector('.day').textContent.slice(0,2);m.setAttribute('aria-label',`${d} dicembre: ${m.classList.contains('lock')?'ancora sigillato':nameOf(ORDER[d-20])}`)});
+ const upd=()=>{const tm=slots.querySelector('.next .tm');if(tm)tm.innerHTML=`<small>tra</small>${left(nextD)}`};
+ clearInterval(tick);tick=setInterval(upd,1000);
+ const calm=()=>{cap.innerHTML=t<20?'La sfera dorme ancora...<small>Si risveglierà il 20 dicembre a mezzanotte.</small>':t>24?'La sfera ha rivelato tutti i suoi segreti!<small>Buon Natale!</small>':`Oggi, <span class="n">${t}</span> dicembre: ${nameOf(ORDER[t-20])}${ORDER[t-20]<0?'':'!'}<small>${t<24?'I prossimi giorni sono ancora sigillati.':'Il resto è un segreto...'}</small>`};
+ cap.innerHTML='';x.hidden=true;orb.hidden=false;
+ // zoom dentro la sfera
+ const br=ball.getBoundingClientRect(),cx=br.left+br.width/2,cy=br.top+br.height*60/142;
+ const g=gl.getBoundingClientRect(),s=br.width*98/120/g.width,bx=g.left+g.width/2,by=g.top+g.height/2;
+ const zoomFrom=`translate(${(cx-bx).toFixed(1)}px,${(cy-by).toFixed(1)}px) scale(${s.toFixed(3)})`;
+ orb.animate([{opacity:0},{opacity:1}],{duration:R?1:900,easing:'ease-in'});
+ await anim(box,[{transform:zoomFrom},{transform:'none'}],{duration:extract?1300:900,easing:'cubic-bezier(.6,0,.25,1)'});
+ if(extract){
+  cap.textContent='La sfera si sta risvegliando...';
+  await wait(1400);
+  const k=t-20,i=ORDER[k];
+  slots.insertAdjacentHTML('beforeend',`<div class="med big"><div class="mc">${inner(i)}</div><span class="day">${t} dic</span></div>`);
+  const m=slots.lastElementChild;
+  cap.innerHTML=`Oggi, <span class="n">${t}</span> dicembre: ${nameOf(i)}${i<0?'':'!'}`;
+  await anim(m,[{transform:'translate(-50%,-50%) scale(.15) rotate(-25deg)',opacity:0,filter:'blur(10px)'},{transform:'translate(-50%,-50%) scale(1.06)',opacity:1,filter:'blur(0)',offset:.7},{transform:'translate(-50%,-50%) scale(1)',opacity:1,filter:'blur(0)'}],{duration:1100,easing:'ease-out'});
+  await wait(1800);
+  const a=m.getBoundingClientRect();m.getAnimations().forEach(z=>z.cancel());
+  m.classList.remove('big');m.style.setProperty('--x',SLOT[k][0]+'%');m.style.setProperty('--y',SLOT[k][1]+'%');m.setAttribute('aria-label',`${t} dicembre: ${nameOf(i)}`);
+  const b=m.getBoundingClientRect();
+  await anim(m,[{transform:`translate(-50%,-50%) translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(1)}px,${(a.top+a.height/2-b.top-b.height/2).toFixed(1)}px) scale(${(a.width/b.width).toFixed(3)})`},{transform:'translate(-50%,-50%)'}],{duration:800,easing:'cubic-bezier(.5,0,.3,1)'});
+ }
+ calm();
+ x.hidden=false;x.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:R?1:350,easing:'ease-out'});
+ setTimeout(()=>x.focus({preventScroll:true}),100);
+ await new Promise(r=>{x.onclick=r;orb.onkeydown=e=>{if(e.key==='Escape')r()}});
+ x.onclick=null;orb.onkeydown=null;x.hidden=true;clearInterval(tick);
+ // torna al tavolo
+ const g2=gl.getBoundingClientRect(),b2=ball.getBoundingClientRect(),s2=b2.width*98/120/g2.width;
+ await Promise.all([anim(box,[{transform:'none'},{transform:`translate(${(b2.left+b2.width/2-(g2.left+g2.width/2)).toFixed(1)}px,${(b2.top+b2.height*60/142-(g2.top+g2.height/2)).toFixed(1)}px) scale(${s2.toFixed(3)})`}],{duration:800,easing:'cubic-bezier(.5,0,.75,0)'}),
+  anim(orb,[{opacity:1},{opacity:0}],{duration:800,easing:'ease-in'})]);
+ orb.hidden=true;box.getAnimations().forEach(z=>z.cancel());orb.getAnimations().forEach(z=>z.cancel());
 }
-function editFuture(){
- let pick=[];
- orb.classList.add('edit');$o('.oslots').classList.add('pick');
- for(let k=0;k<4;k++)setSlot(k,null);
- $o('.ocap').innerHTML='Scegli tu il futuro!<small>Tocca gli animaletti nell\'ordine dei giorni, dal <b>20</b> al <b>23</b>.</small>';
- const f=showFut(`<div class="tray">${AN.map((a,i)=>`<button type="button" class="tb" data-i="${i}" aria-label="${a[0]}"><span class="mc"><img src="${a[2]}" alt=""></span>${a[0]}</button>`).join('')}</div>
-<div class="cbtns"><button type="button" class="rst">Ricomincia</button><button type="button" class="go" disabled>Conferma</button></div>`);
- const tbs=[...f.querySelectorAll('.tb')],go=f.querySelector('.go');
- const sync=()=>{for(let k=0;k<4;k++)setSlot(k,pick[k]??null);tbs.forEach((b,i)=>b.classList.toggle('used',pick.includes(i)));go.disabled=pick.length<4};
- tbs.forEach((b,i)=>b.onclick=()=>{
-  if(pick.includes(i)||pick.length>=4)return;
-  const k=pick.length,a=b.querySelector('.mc').getBoundingClientRect();pick.push(i);sync();
-  const m=slotEls[k],r=m.getBoundingClientRect();
-  m.animate([{transform:`translate(-50%,-50%) translate(${(a.left+a.width/2-r.left-r.width/2).toFixed(1)}px,${(a.top+a.height/2-r.top-r.height/2).toFixed(1)}px) scale(${(a.width/r.width).toFixed(3)})`},{transform:'translate(-50%,-50%)'}],{duration:R?1:550,easing:'cubic-bezier(.4,0,.2,1)'});
-  if(pick.length===4)setTimeout(()=>go.focus({preventScroll:true}),300);
- });
- $o('.oslots').onclick=e=>{if(!orb.classList.contains('edit'))return;const m=e.target.closest('.med');const k=slotEls.indexOf(m);if(k<0||k>3||pick[k]==null)return;pick.splice(k,1);sync()};
- f.querySelector('.rst').onclick=()=>{pick=[];sync()};
- go.onclick=async()=>{
-  cur=pick;f.innerHTML='';orb.classList.remove('edit');$o('.oslots').classList.remove('pick');
-  $o('.ocap').textContent='Il futuro è cambiato!';
-  $o('.oglass').animate([{filter:'brightness(1)'},{filter:'brightness(1.8) saturate(1.4)'},{filter:'brightness(1)'}],{duration:R?1:1100});
-  await wait(1500);askFuture();
- };
+
+async function giveGift(i){
+ const cg=$('#cgift'),tg=$('#tgift');cg.innerHTML=tg.innerHTML=giftSVG(i);
+ await line(isay,'Aspettami qui un attimo...');italk('');
+ const dz=ipw.style.zIndex,tree=atAz(17,{d:2.6});
+ const go=pathKF([SEAT,[SEAT[0],0,SEAT[2]+.25],tree]);
+ ipw.style.zIndex=100;ip.classList.add('walk');
+ await anim(ipw,go.kf,{duration:R?1:Math.max(2200,go.T*1500),easing:'ease-in-out'});
+ ip.classList.remove('walk');ip.classList.add('ex');
+ await wait(700);
+ cg.style.visibility='visible';
+ await anim(cg,[{transform:'translateY(40%) scale(.2)',opacity:0},{transform:'translateY(-30%) scale(1.15)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:700,easing:'ease-out'});
+ ip.classList.remove('ex');await wait(300);
+ const bk=pathKF([tree,[SEAT[0],0,SEAT[2]+.25],SEAT]);
+ ip.classList.add('walk');
+ await anim(ipw,bk.kf,{duration:R?1:Math.max(2200,bk.T*1500),easing:'ease-in-out'});
+ ipw.getAnimations().forEach(a=>a.cancel());ip.classList.remove('walk');ipw.style.zIndex=dz;
+ // appoggia il regalo sul tavolo
+ const a=cg.getBoundingClientRect(),b=tg.getBoundingClientRect();
+ cg.style.visibility='hidden';tg.style.visibility='visible';
+ await anim(tg,[{transform:`translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(1)}px,${(a.bottom-b.bottom).toFixed(1)}px) scale(${(a.width/b.width).toFixed(3)})`},{transform:'translateY(-14%)',offset:.7},{transform:'none'}],{duration:R?1:800,easing:'ease-out'});
 }
 }
 </script>
