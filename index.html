@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Il pinguino di Natale</title>
-<meta name="claude:search" content="Una scena natalizia notturna e realistica al Polo, con aurora boreale, montagne di ghiaccio, abeti innevati e tanti pinguini imperatore con i loro pulcini. In primo piano un pinguino con il cappello di Babbo Natale stringe nella pinna un biglietto rosso. Premendo Chiama pinguino consegna un biglietto vincente, ma il bottone per riscattarlo scappa dal cursore e alla fine il pinguino ti porta nel suo igloo rotondo arredato, con caminetto, divano, due renne e un tavolino con quattro carte: si sceglie un animaletto (scimmia, koala, mucca o giraffa) da aprire oggi nel calendario dell'avvento. Ricorda una cartolina di Natale animata.">
+<meta name="claude:search" content="Una scena natalizia notturna al Polo con tanti pinguini. Premendo Chiama pinguino, un pinguino col cappello di Babbo Natale saluta Asietta e le consegna un biglietto: HAI VINTO UN BACINO, da riscattare nell'igloo. Dentro l'igloo, vista in prima persona seduti al tavolo con due tisane in tazze di pan di zenzero, il pinguino distribuisce quattro carte e si sceglie un animaletto (scimmia, koala, orsetto o giraffa) da aprire oggi nel calendario dell'avvento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -164,6 +164,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 .cardb.gone,.cardb.hid{visibility:hidden}
 .front{transform:rotateY(180deg);background:#fff8ee;border:3px solid #d62839;color:#8a1520;font-weight:800;font-size:13cqw;line-height:1.1;text-align:center;align-content:center;gap:2cqw}
 .front svg{width:80cqw;height:80cqw}
+.front img{display:block;width:88cqw;height:100cqw;object-fit:contain;-webkit-user-drag:none;user-select:none}
 #pick{inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:14px;padding:16px;background:rgba(6,14,34,.6);text-align:center;overflow:auto}
 #pick h3{margin:0;font:700 clamp(30px,5.5vw,46px)/1.05 'Mountains of Christmas',Georgia,serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .big{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2.2vw,24px);max-width:920px}
@@ -513,13 +514,7 @@ const AN=[
   <circle cx="37" cy="52" r="3.8" fill="#1d2228"/><circle cx="38.2" cy="50.8" r="1.2" fill="#fff"/><circle cx="63" cy="52" r="3.8" fill="#1d2228"/><circle cx="64.2" cy="50.8" r="1.2" fill="#fff"/>
   <ellipse cx="50" cy="63" rx="9" ry="12" fill="#2b2f36"/><ellipse cx="47" cy="58" rx="2" ry="3" fill="#fff" opacity=".35"/>
   <path d="M44 78Q50 82 56 78" stroke="#2b2f36" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="3.5" fill="#ff8fa3" opacity=".5"/><circle cx="70" cy="64" r="3.5" fill="#ff8fa3" opacity=".5"/>`],
- ['Mucca','la mucca',`<path d="M32 24Q24 12 30 6Q33 15 39 21Z" fill="#eadcbf"/><path d="M68 24Q76 12 70 6Q67 15 61 21Z" fill="#eadcbf"/>
-  <ellipse cx="16" cy="40" rx="13" ry="7" fill="#fff" stroke="#2a2a2a" stroke-width="1.5" transform="rotate(-20 16 40)"/><ellipse cx="17" cy="40" rx="7" ry="3.5" fill="#f4a6b4" transform="rotate(-20 17 40)"/>
-  <ellipse cx="84" cy="40" rx="13" ry="7" fill="#fff" stroke="#2a2a2a" stroke-width="1.5" transform="rotate(20 84 40)"/><ellipse cx="83" cy="40" rx="7" ry="3.5" fill="#f4a6b4" transform="rotate(20 83 40)"/>
-  <ellipse cx="50" cy="48" rx="30" ry="31" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/>
-  <path d="M27 34Q35 22 45 31Q41 42 29 41Z" fill="#2a2a2a"/><ellipse cx="68" cy="52" rx="7" ry="5" fill="#2a2a2a"/><path d="M44 20Q50 13 56 20" stroke="#2a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <circle cx="40" cy="46" r="4" fill="#1b1b1b"/><circle cx="41.3" cy="44.7" r="1.3" fill="#fff"/><circle cx="60" cy="46" r="4" fill="#1b1b1b"/><circle cx="61.3" cy="44.7" r="1.3" fill="#fff"/>
-  <ellipse cx="50" cy="72" rx="24" ry="16" fill="#f4a6b4"/><ellipse cx="42" cy="71" rx="3" ry="4" fill="#b85a6e"/><ellipse cx="58" cy="71" rx="3" ry="4" fill="#b85a6e"/><path d="M44 81Q50 84 56 81" stroke="#b85a6e" stroke-width="2" fill="none" stroke-linecap="round"/>`],
+ ['Orsetto',"l'orsetto",''],
  ['Giraffa','la giraffa',`<path d="M39 22V9M61 22V9" stroke="#d29a3a" stroke-width="5" stroke-linecap="round"/><circle cx="39" cy="8" r="5" fill="#8a5a1e"/><circle cx="61" cy="8" r="5" fill="#8a5a1e"/>
   <ellipse cx="22" cy="36" rx="12" ry="6" fill="#f2c14e" transform="rotate(-25 22 36)"/><ellipse cx="78" cy="36" rx="12" ry="6" fill="#f2c14e" transform="rotate(25 78 36)"/>
   <path d="M38 70L35 100H65L62 70Z" fill="#f2c14e"/><path d="M40 82l7-3 4 6-5 5-6-2zM55 92l6-2 3 6h-9z" fill="#c8802e"/>
@@ -530,7 +525,8 @@ const AN=[
   <path d="M35 37l-3-3M38 36l-1-4M65 37l3-3M62 36l1-4" stroke="#2a1a10" stroke-width="1.4" stroke-linecap="round"/>
   <circle cx="44" cy="59" r="2" fill="#8a5a1e"/><circle cx="56" cy="59" r="2" fill="#8a5a1e"/><path d="M43 66Q50 71 57 66" stroke="#8a5a1e" stroke-width="2" fill="none" stroke-linecap="round"/>`]];
 $('#cards').innerHTML=AN.map(()=>`<span class="cardb hid"><span class="cin"><span class="back">★</span></span></span>`).join('');
-$('#big').innerHTML=AN.map(([n],i)=>`<button class="bc" type="button" disabled aria-label="Carta coperta ${i+1}"><span class="cin"><span class="back">★</span><span class="front"><svg viewBox="0 0 100 100" aria-hidden="true">${AN[i][2]}</svg>${n}</span></span></button>`).join('');
+const CIMG=['carte/scimmia.webp','carte/koala.webp','carte/orsetto.webp',''];
+$('#big').innerHTML=AN.map(([n],i)=>`<button class="bc" type="button" disabled aria-label="Carta coperta ${i+1}"><span class="cin"><span class="back">★</span><span class="front">${CIMG[i]?`<img src="${CIMG[i]}" alt="" draggable="false">`:`<svg viewBox="0 0 100 100" aria-hidden="true">${AN[i][2]}</svg>`}${n}</span></span></button>`).join('');
 const cardsEl=$('#cards'),tcs=[...cardsEl.children],bigEl=$('#big'),bcs=[...bigEl.children],ipw=$('#ipw'),ip=$('#ip'),isay=$('#isay'),pk=$('#pick');
 const italk=t=>{isay.textContent=t;isay.hidden=!t};
 bcs.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
