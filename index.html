@@ -112,15 +112,15 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 #say,#isay{cursor:pointer}
 
 #fade{position:fixed;inset:0;z-index:140;background:#5a2a12;opacity:0}
-#inside{--W:clamp(480px,96vw,120vh);--rb:max(8px,calc((100dvh - var(--W) * .7) / 2 - 30px));position:fixed;inset:0;z-index:150;overflow:hidden;background:linear-gradient(#040a1c,#0d2748 55%,#24507e)}
+#inside{--W:clamp(480px,96vw,120vh);--rb:max(8px,calc((100dvh - var(--W) * .7) / 2 - 30px));position:fixed;inset:0;z-index:150;overflow:hidden;background:#d6e1ec}
 #inside>*{position:absolute}
 #istars{inset:0}#istars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
 #isnow{left:0;right:0;bottom:0;height:calc(var(--rb) + var(--W) * .14);background:linear-gradient(#eef5fd,#cfdeef)}
-#room{left:50%;bottom:var(--rb);width:var(--W);aspect-ratio:10/7;transform:translateX(-50%)}
+#room{inset:0;z-index:1;overflow:hidden}
 #room>*{position:absolute}
-.port #isnow{display:none}
-.port #room{bottom:0;aspect-ratio:auto}
-.port .cards{width:27%;top:11%}
+#istars,#isnow,#inside .aurora{display:none}
+#tblv{inset:0;width:100%;height:100%;pointer-events:none;z-index:300}
+#deer1,#deer2{transform:scaleX(-1)}
 #arch{inset:0;width:100%;height:100%;overflow:visible}
 .flick{animation:flick 2.2s ease-in-out infinite alternate}
 @keyframes flick{to{opacity:.7}}
@@ -134,8 +134,6 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 
 
 
-#tableArea{}
-#rug{position:absolute;left:-8%;right:-8%;bottom:-4%;height:42%;border-radius:50%;background:radial-gradient(ellipse,#fffdf8 0,#f1e8dc 55%,rgba(241,232,220,0) 72%)}
 .deer *{transform-box:view-box}
 .deer .ey2,.deer .ear,.deer .tail{transform-box:fill-box}
 .deer .ey2{transform-origin:center;animation:blink2 4.6s infinite var(--b)}
@@ -149,12 +147,12 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 .deer .ng{transform-box:fill-box;transform-origin:center;animation:ng 1.6s ease-in-out infinite alternate}
 @keyframes ng{from{opacity:.15;transform:scale(.7)}to{opacity:.55;transform:scale(1.15)}}
 .deer .br{transform-origin:80px 100px;animation:breath 3.6s ease-in-out infinite}
-#tbl{position:relative;display:block;width:100%;height:auto}
-#ipw{position:absolute;left:32%;width:36%;bottom:76%;transform-origin:50% 100%}
+#ipw{position:absolute;transform-origin:50% 100%}
 #ip{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%}
 #isay{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(260px,72vw);background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.3;padding:10px 14px;border-radius:16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .3s cubic-bezier(.2,1.4,.4,1);z-index:2}
 #isay::after{content:'';position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
-.cards{position:absolute;left:50%;top:9%;width:30%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6% 16%;transform:translateX(-50%) perspective(900px) rotateX(46deg)}
+.cards{position:absolute;inset:0;z-index:301;pointer-events:none}
+.cards .cardb{position:absolute;left:0;top:0;width:100px;height:140px;aspect-ratio:auto;transform-origin:0 0;perspective:none}
 .cardb{display:block;aspect-ratio:5/7;border:0;padding:0;background:none;cursor:default;perspective:700px;container-type:inline-size;border-radius:8%}
 .cin{position:relative;display:block;width:100%;height:100%;transition:transform .75s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
 .cardb.flip .cin{transform:rotateY(180deg)}
@@ -408,20 +406,9 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <rect x="14" y="112" width="252" height="24" rx="10" fill="#8f1520"/>
   <rect x="30" y="134" width="10" height="12" rx="2" fill="#3d2414"/><rect x="240" y="134" width="10" height="12" rx="2" fill="#3d2414"/>
  </svg>
- <div id="tableArea">
-  <div id="rug" aria-hidden="true"></div>
-  <div id="ipw"><div id="isay" role="status" aria-live="polite" hidden></div><svg id="ip" class="pg" viewBox="-8 -22 136 142" role="img" aria-label="Il pinguino seduto al tavolino"></svg></div>
-  <svg id="tbl" viewBox="0 0 520 240" aria-hidden="true">
-   <ellipse cx="260" cy="230" rx="100" ry="9" fill="#000" opacity=".2"/>
-   <path d="M236 120h48l10 104h-68z" fill="url(#gWood)"/>
-   <ellipse cx="260" cy="224" rx="70" ry="10" fill="#5c3219"/>
-   <ellipse cx="260" cy="110" rx="252" ry="88" fill="#4f2914"/>
-   <ellipse cx="260" cy="96" rx="250" ry="86" fill="url(#gWoodT)"/>
-   <ellipse cx="260" cy="96" rx="206" ry="67" fill="#b3202c"/>
-   <ellipse cx="260" cy="96" rx="196" ry="60" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/>
-  </svg>
-  <div class="cards" id="cards"></div>
- </div>
+ <div id="ipw"><div id="isay" role="status" aria-live="polite" hidden></div><svg id="ip" class="pg" viewBox="-8 -22 136 142" role="img" aria-label="Il pinguino seduto al tavolino"></svg></div>
+ <svg id="tblv" aria-hidden="true"></svg>
+ <div class="cards" id="cards"></div>
  </div>
  <div id="pick" hidden>
   <h3 id="pickH">Scegli il tuo animaletto</h3>
@@ -534,71 +521,105 @@ const gar=`<svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="${d}" 
 $('#garland').innerHTML=gar;
 
 const f1=v=>v.toFixed(1);
-function buildArch(P){
-const {H,yb,ry,fry,door:[dx,db],win:[wx,wy],glow,rug1,rug2,u}=P,rs=ry/520;
-const ex=y=>470*Math.sqrt(Math.max(0,1-((yb-y)/ry)**2));
-const eye=yb-.35*ry;
-const q=y=>{const x=ex(y);return [500-x,y,500,y+(eye-y)*.22,500+x,y]};
-const pt=(c,t)=>[(1-t)**2*c[0]+2*(1-t)*t*c[2]+t*t*c[4],(1-t)**2*c[1]+2*(1-t)*t*c[3]+t*t*c[5]];
-const RY=[.077,.177,.285,.4,.515,.627,.735,.835,.919].map(f=>Math.round(yb-f*ry));
-const dome=(rx,r,cl)=>`M${500-rx} ${yb}A${rx} ${r} 0 0 1 ${500+rx} ${yb}${cl?'Z':''}`;
-let A='';
-if(P.ground)A+=`<defs><linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5fd"/><stop offset="1" stop-color="#cfdeef"/></linearGradient></defs><rect x="-400" y="${yb-20}" width="1800" height="${H-yb+40}" fill="url(#gGround)"/>`;
-A+=`<ellipse cx="500" cy="${f1(yb+fry*.71)}" rx="540" ry="${f1(52*fry/112)}" fill="#0b1f3a" opacity=".18"/>
-<path d="${dome(500,ry+28,1)}" fill="url(#gShell)"/>`;
-for(let a=0;a<=180;a+=9){const r=a*Math.PI/180,c=Math.cos(r),sn=Math.sin(r);A+=`<path d="M${f1(500+470*c)} ${f1(yb-ry*sn)}L${f1(500+500*c)} ${f1(yb-(ry+28)*sn)}" stroke="#9cb4cf" stroke-width="2"/>`}
-A+=`<path d="${dome(470,ry,1)}" fill="url(#gIceIn)"/><g clip-path="url(#wallClip)">`;
-RY.forEach((y,i)=>{const c=q(y);
- A+=`<path d="M${f1(c[0])} ${y}Q500 ${f1(c[3])} ${f1(c[4])} ${y}" fill="none" stroke="#6d88a6" stroke-opacity=".45" stroke-width="2.5"/><path d="M${f1(c[0])} ${y+3}Q500 ${f1(c[3]+3)} ${f1(c[4])} ${y+3}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>`;
- const yn=RY[i+1];if(!yn)return;const c2=q(yn),n=Math.max(3,Math.round(ex(y)/62));
- for(let k=0;k<n;k++){const t=(k+(i%2?.5:1))/n;if(t>=1)continue;const [x1,y1]=pt(c,t),[x2,y2]=pt(c2,t);A+=`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" stroke="#6d88a6" stroke-opacity=".38" stroke-width="2"/>`}
-});
-const R=36*u,s=v=>f1(v*u);
-A+=`<ellipse class="flick" cx="${glow[0]}" cy="${f1(glow[1])}" rx="${s(300)}" ry="${s(260)}" fill="url(#gGlowF)"/></g>
-<path d="${dome(470,ry)}" fill="none" stroke="#7d97b5" stroke-width="3" opacity=".6"/>
-<g transform="translate(${wx} ${f1(wy)}) scale(${f1(u*100)/100})"><circle r="36" fill="url(#gNight)"/><circle cx="-12" cy="-12" r="1.8" fill="#fff"/><circle cx="12" cy="-18" r="1.4" fill="#fff"/><circle cx="6" cy="14" r="1.2" fill="#cfe8ff"/><circle cx="-10" cy="8" r="1" fill="#fff"/>
-<circle r="36" fill="none" stroke="#eef6ff" stroke-width="9"/><circle r="41" fill="none" stroke="#9cb4cf" stroke-width="1.5"/></g>
-<ellipse cx="500" cy="${yb+16}" rx="494" ry="${fry+12}" fill="url(#gRimF)"/>`;
-let J='';for(const a of [196,214,236,256,284,304,326,344]){const r=a*Math.PI/180,c=Math.cos(r),sn=-Math.sin(r);J+=`M${f1(500+472*c)} ${f1(yb+fry*sn)}L${f1(500+492*c)} ${f1(yb+16+(fry+12)*sn)}`}
-A+=`<path d="${J}" stroke="#9cb4cf" stroke-width="2"/>
-<ellipse cx="500" cy="${yb}" rx="470" ry="${fry}" fill="url(#gFloor)"/>
-<ellipse cx="${f1(rug1[0])}" cy="${f1(rug1[1])}" rx="${s(125)}" ry="${s(32)}" fill="#b3202c"/><ellipse cx="${f1(rug1[0])}" cy="${f1(rug1[1])}" rx="${s(112)}" ry="${s(26)}" fill="none" stroke="#ffc94a" stroke-width="2" stroke-dasharray="7 6"/>
-<ellipse cx="500" cy="${f1(rug2[0])}" rx="${f1(rug2[1])}" ry="${f1(rug2[2])}" fill="url(#gFurR)"/>
-<g transform="translate(${dx} ${f1(db)}) scale(${f1(u*100)/100})"><path d="M-58 0V-90A58 58 0 0 1 58 -90V0Z" fill="#eef6ff"/><path d="M-58 -54H58M-30 -90V-54M30 -90V-54M0 -124V-90" stroke="#9cb4cf" stroke-width="2"/>
+/* Vista in prima persona: igloo a cupola (raggio RD, altezza DH), chi guarda è seduto al tavolo */
+const RD=2.2,DH=2.1,CZ=-1.45,EYE=1.0,DEG=Math.PI/180;
+let V={f:500,yh:300,H:700,tm:1,sc:1};
+const domeR=y=>RD*Math.sqrt(Math.max(0,1-(y/DH)**2));
+function proj(x,y,z){const dz=z-CZ;return [500+V.f*x/dz,V.yh-V.f*(y-EYE)/dz,dz]}
+const vis=(x,z)=>{const dz=z-CZ;return dz>.15&&Math.abs(x/dz)<V.tt+.6};
+function wallT(az,r){const c=Math.cos(az);return -CZ*c+Math.sqrt(CZ*CZ*c*c-(CZ*CZ-r*r))}
+function atAz(azDeg,{inset=0,d=null,y=0}={}){const a=azDeg*DEG,t=d??wallT(a,domeR(y))-inset;return [t*Math.sin(a),y,CZ+t*Math.cos(a)]}
+function ring(y,stepDeg=1.5,sag=null){const r=domeR(y);let s='',on=false;
+ for(let a=-180;a<=180;a+=stepDeg){const x=r*Math.sin(a*DEG),z=r*Math.cos(a*DEG);
+  if(!vis(x,z)){on=false;continue}
+  const [X,Y]=proj(x,sag?y-sag(a):y,z);s+=(on?'L':'M')+f1(X)+' '+f1(Y);on=true}
+ return s}
+function buildRoom(){
+ const iw=innerWidth,ih=innerHeight,key=iw+'x'+ih;
+ if(key===buildRoom.k)return;buildRoom.k=key;
+ const H=1000*ih/iw,f=Math.min(806,H/1.55),yh=Math.min(.45*H,H-.98*f-20);
+ V={f,yh,H,tt:500/f,sc:iw/1000};
+ let A=`<defs>
+<linearGradient id="gWallV" x1="0" y1="0" x2="0" gradientUnits="userSpaceOnUse" y2="${f1(yh+.35*f)}"><stop offset="0" stop-color="#9fb3c9"/><stop offset=".55" stop-color="#d6e1ec"/><stop offset="1" stop-color="#eef3f8"/></linearGradient>
+<linearGradient id="gFloorV" x1="0" y1="${f1(yh+.25*f)}" x2="0" y2="${f1(H)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e7d9c6"/><stop offset="1" stop-color="#cdb393"/></linearGradient>
+</defs><rect x="-50" y="-50" width="1100" height="${f1(H+100)}" fill="url(#gWallV)"/>`;
+ // fila di blocchi: anelli orizzontali + giunti verticali sfalsati
+ const YK=[0,.3,.6,.9,1.18,1.43,1.65,1.83,1.96,2.05];
+ let J='';
+ for(let k=0;k<YK.length-1;k++){const y0=YK[k],y1=YK[k+1],r0=domeR(y0),n=Math.max(6,Math.round(2*Math.PI*r0/.62));
+  for(let j=0;j<n;j++){const a=(j+(k%2?.5:0))*2*Math.PI/n,x0=r0*Math.sin(a),z0=r0*Math.cos(a),r1=domeR(y1),x1=r1*Math.sin(a),z1=r1*Math.cos(a);
+   if(!vis(x0,z0)||!vis(x1,z1))continue;const [X0,Y0]=proj(x0,y0,z0),[X1,Y1]=proj(x1,y1,z1);J+=`M${f1(X0)} ${f1(Y0)}L${f1(X1)} ${f1(Y1)}`}}
+ A+=`<path d="${J}" stroke="#7a93b0" stroke-opacity=".38" stroke-width="2"/>`;
+ for(const y of YK.slice(1)){A+=`<path d="${ring(y)}" fill="none" stroke="#7a93b0" stroke-opacity=".45" stroke-width="2.4"/><path d="${ring(y-.012)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>`}
+ {const [X,Y]=proj(0,DH,0);A+=`<circle cx="${f1(X)}" cy="${f1(Y)}" r="${f1(f*.32/1.45)}" fill="#a9bdd2" opacity=".5"/>`}
+ // bagliore del camino
+ {const [X,Y,d]=proj(...atAz(-12.5,{inset:.3,y:.5}));A+=`<ellipse class="flick" cx="${f1(X)}" cy="${f1(Y)}" rx="${f1(f*1.6/d)}" ry="${f1(f*1.1/d)}" fill="url(#gGlowF)"/>`}
+ // pavimento
+ {const r=RD;let pts=[];for(let a=-180;a<=180;a+=1){const x=r*Math.sin(a*DEG),z=r*Math.cos(a*DEG);if(vis(x,z))pts.push(proj(x,0,z))}
+  pts.sort((p,q)=>p[0]-q[0]);
+  const fl=`M-60 ${f1(H+60)}L-60 ${f1(pts[0][1])}`+pts.map(p=>`L${f1(p[0])} ${f1(p[1])}`).join('')+`L1060 ${f1(pts[pts.length-1][1])}L1060 ${f1(H+60)}Z`;
+  A+=`<path d="${pts.map((p,i)=>(i?'L':'M')+f1(p[0])+' '+f1(p[1]-6)).join('')}" fill="none" stroke="#8ea7c2" stroke-opacity=".35" stroke-width="16"/>`;
+  A+=`<path d="${fl}" fill="url(#gFloorV)"/>`;
+  A+=`<path d="${pts.map((p,i)=>(i?'L':'M')+f1(p[0])+' '+f1(p[1])).join('')}" fill="none" stroke="#a9927a" stroke-opacity=".5" stroke-width="2"/>`}
+ // tappeti
+ const rugAt=(cx,cz,rx,rz,fill,trim)=>{let s='';for(let a=0;a<360;a+=6){const [X,Y]=proj(cx+rx*Math.cos(a*DEG),0,cz+rz*Math.sin(a*DEG));s+=(a?'L':'M')+f1(X)+' '+f1(Y)}
+  let t='';if(trim){for(let a=0;a<=360;a+=6){const [X,Y]=proj(cx+rx*.88*Math.cos(a*DEG),0,cz+rz*.88*Math.sin(a*DEG));t+=(a?'L':'M')+f1(X)+' '+f1(Y)}}
+  return `<path d="${s}Z" fill="${fill}"/>`+(trim?`<path d="${t}" fill="none" stroke="${trim}" stroke-width="2.2" stroke-dasharray="7 6"/>`:'')};
+ {const [x,,z]=atAz(-21,{d:2.45});A+=rugAt(x,z,.62,.42,'#b3202c','#ffc94a')}
+ A+=rugAt(0,-.5,1.05,.68,'#f1e8dc','#d8c9b5');
+ // finestrella
+ {const [X,Y,d]=proj(...atAz(8,{y:1.38,inset:.02})),r=f*.17/d;
+  A+=`<g transform="translate(${f1(X)} ${f1(Y)}) scale(${(r/36).toFixed(3)})"><circle r="44" fill="#eef6ff"/><circle r="36" fill="url(#gNight)"/><circle cx="-12" cy="-12" r="1.8" fill="#fff"/><circle cx="12" cy="-18" r="1.4" fill="#fff"/><circle cx="6" cy="14" r="1.2" fill="#cfe8ff"/><circle cx="-10" cy="8" r="1" fill="#fff"/><circle r="44" fill="none" stroke="#9cb4cf" stroke-width="1.5"/></g>`}
+ // porta (tunnel d'ingresso)
+ {const [X,Y,d]=proj(...atAz(-29,{inset:.02})),s=f*.7/d/116;
+  A+=`<g transform="translate(${f1(X)} ${f1(Y)}) scale(${s.toFixed(3)})"><path d="M-58 0V-90A58 58 0 0 1 58 -90V0Z" fill="#eef6ff"/><path d="M-58 -54H58M-30 -90V-54M30 -90V-54M0 -124V-90" stroke="#9cb4cf" stroke-width="2"/>
 <path id="idoorP" d="M-44 0V-84A44 44 0 0 1 44 -84V0Z" fill="url(#gTunnel)"/>
-<g transform="translate(0 -108)"><circle r="13" fill="none" stroke="#1f7a4d" stroke-width="7"/><circle r="13" fill="none" stroke="#2e9e62" stroke-width="2" stroke-dasharray="3 5"/><circle cx="-9" cy="-9" r="2.2" fill="#d62839"/><circle cx="10" cy="-6" r="2.2" fill="#d62839"/><circle cx="-11" cy="6" r="2.2" fill="#ffc94a"/><circle cx="9" cy="9" r="2.2" fill="#d62839"/><path d="M0 12l-7 5 2-8zM0 12l7 5-2-8z" fill="#d62839"/><circle cy="12" r="2.6" fill="#b3202c"/></g></g>`;
-const GB=[];for(let a=30;a<=150;a+=6){const r=a*Math.PI/180;GB.push([500+438*Math.cos(r),yb-ry*.93*Math.sin(r)+10*Math.sin(a/6*Math.PI)**2])}
-A+=`<path d="M${GB.map(([x,y])=>f1(x)+' '+f1(y-6)).join('L')}" fill="none" stroke="#3a4257" stroke-width="2"/>`+GB.map(([x,y],i)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="13" fill="${C[i%4]}" opacity=".25" class="ib" style="animation-delay:${(i%4)*.35}s"/><circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="${C[i%4]}" class="ib" style="animation-delay:${(i%4)*.35}s"/>`).join('');
-const arch=$('#arch');arch.setAttribute('viewBox',`0 0 1000 ${H}`);arch.innerHTML=A;
-$('#wallClip path').setAttribute('d',dome(470,ry,1));
+<g transform="translate(0 -108)"><circle r="13" fill="none" stroke="#1f7a4d" stroke-width="7"/><circle r="13" fill="none" stroke="#2e9e62" stroke-width="2" stroke-dasharray="3 5"/><circle cx="-9" cy="-9" r="2.2" fill="#d62839"/><circle cx="10" cy="-6" r="2.2" fill="#d62839"/><circle cx="-11" cy="6" r="2.2" fill="#ffc94a"/><circle cx="9" cy="9" r="2.2" fill="#d62839"/><path d="M0 12l-7 5 2-8zM0 12l7 5-2-8z" fill="#d62839"/><circle cy="12" r="2.6" fill="#b3202c"/></g></g>`}
+ // ghirlanda di luci, ferma
+ {const y=1.64,sag=a=>.06*Math.sin(Math.PI*a/12)**2;A+=`<path d="${ring(y,1,sag)}" fill="none" stroke="#3a4257" stroke-width="2"/>`;
+  const r=domeR(y);let i=0;for(let a=-174;a<=180;a+=12,i++){const x=r*Math.sin((a+6)*DEG),z=r*Math.cos((a+6)*DEG);if(!vis(x,z))continue;
+   const [X,Y,d]=proj(x,y-.06-.035,z),c=C[i%4];A+=`<circle cx="${f1(X)}" cy="${f1(Y)}" r="${f1(f*.085/d)}" fill="${c}" opacity=".22"/><circle cx="${f1(X)}" cy="${f1(Y)}" r="${f1(f*.034/d)}" fill="${c}"/><circle cx="${f1(X-f*.01/d)}" cy="${f1(Y-f*.012/d)}" r="${f1(f*.01/d)}" fill="#fff" opacity=".7"/>`}}
+ // festone di bandierine sotto la cupola
+ {const y=1.93,r=domeR(y),FC=['#d62839','#1f7a4d','#ffc94a','#f4f9ff'];let w='',F='',on=false;
+  for(let a=-180,i=0;a<180;a+=7,i++){const a1=a*DEG,a2=(a+7)*DEG,am=(a+3.5)*DEG,
+   p1=[r*Math.sin(a1),y,r*Math.cos(a1)],p2=[r*Math.sin(a2),y,r*Math.cos(a2)],pm=[r*Math.sin(am),y-.15,r*Math.cos(am)];
+   if(!vis(p1[0],p1[2])||!vis(p2[0],p2[2])){on=false;continue}
+   const [X1,Y1]=proj(...p1),[X2,Y2]=proj(...p2),[Xm,Ym]=proj(...pm);
+   w+=(on?'L':'M')+f1(X1)+' '+f1(Y1)+'L'+f1(X2)+' '+f1(Y2);on=true;
+   F+=`<path d="M${f1(X1)} ${f1(Y1)}L${f1(X2)} ${f1(Y2)}L${f1(Xm)} ${f1(Ym)}Z" fill="${FC[(i%4+4)%4]}" stroke="#00000022" stroke-width="1"/>`}
+  A+=`<path d="${w}" fill="none" stroke="#5a4636" stroke-width="1.6"/>`+F}
+ const arch=$('#arch');arch.setAttribute('viewBox',`0 0 1000 ${f1(H)}`);arch.innerHTML=A;
+ // arredi: [id, azimut°, opzioni posizione, larghezza in metri]
+ const place=(id,pos,w)=>{const [X,Y,d]=proj(...pos),wu=f*w/d,e=$('#'+id).style;
+  e.left=(X-wu/2)/10+'%';e.width=wu/10+'%';e.bottom=(H-Y)/H*100+'%';e.zIndex=200-Math.round(d*40);return d};
+ place('lantern',atAz(-21.5,{inset:.3}),.2);
+ place('fire',atAz(-12.5,{inset:.3}),.95);
+ place('deer2',atAz(-21,{d:2.45}),.8);
+ place('logs',atAz(28,{inset:.3}),.45);
+ place('itree',atAz(19,{inset:.45}),1.0);
+ place('deer1',atAz(-40,{d:2.2}),.7);
+ place('sofa',atAz(38,{inset:.35}),1.1);
+ const pd=place('ipw',atAz(0,{d:1.55,y:.2}),.85);
+ {const [X,Y]=proj(0,2.08,.1),m=$('#mist').style;m.left=X/10+'%';m.top=Y/H*100+'%';m.height=f*.55/1.55/H*100+'%';m.zIndex=200-Math.round(1.55*40)+1}
+ // tavolo vicino a chi guarda
+ const TZ=-.62,TR=.45,TY=.45;
+ const circ=(r,y)=>{let s='';for(let a=0;a<360;a+=3){const [X,Y]=proj(r*Math.cos(a*DEG),y,TZ+r*Math.sin(a*DEG));s+=(a?'L':'M')+f1(X)+' '+f1(Y)}return s+'Z'};
+ const T=`<defs><linearGradient id="gTopV" x1="0" y1="${f1(yh+.4*f)}" x2="0" y2="${f1(yh+1.5*f)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a0632f"/><stop offset="1" stop-color="#7a4520"/></linearGradient></defs>
+<path d="${circ(TR,TY-.06)}" fill="#4a2510"/><path d="${circ(TR,TY)}" fill="url(#gTopV)"/><path d="${circ(TR-.03,TY)}" fill="none" stroke="#c48a52" stroke-opacity=".5" stroke-width="2"/>
+<path d="${circ(.37,TY)}" fill="#b3202c"/><path d="${circ(.345,TY)}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="7 6"/>`;
+ const tv=$('#tblv');tv.setAttribute('viewBox',`0 0 1000 ${f1(H)}`);tv.innerHTML=T;
+ // carte appoggiate sul tavolo in prospettiva
+ const cw=.16,cd=.22,gx=.03,gz=.03,sc=V.sc;
+ tcs.forEach((c,i)=>{const cx=(i%2?1:-1)*(cw+gx)/2,cz=TZ+(i<2?1:-1)*(cd+gz)/2;
+  const q=[[cx-cw/2,cz+cd/2],[cx+cw/2,cz+cd/2],[cx+cw/2,cz-cd/2],[cx-cw/2,cz-cd/2]].map(([x,z])=>{const [X,Y]=proj(x,TY+.002,z);return [X*sc,Y*sc]});
+  c.style.transform=sq2quad(100,140,q)});
 }
-let lastLay='';
-function layoutRoom(){
- const iw=innerWidth,ih=innerHeight,port=iw/ih<.8,key=port?`p${iw}x${ih}`:'l';
- if(key===lastLay)return;lastLay=key;
- const ins=$('#inside'),room=$('#room');ins.classList.toggle('port',port);
- let P,L,H,yb,fry,u;
- const fy=(x,d)=>yb+d*fry*Math.sqrt(Math.max(0,1-((x-500)/470)**2));
- if(!port){
-  room.style.width=room.style.height='';
-  H=700;yb=560;fry=112;u=1;
-  P={H,yb,ry:520,fry,u,door:[125,fy(125,-1)+5],win:[645,300],glow:[310,400],rug1:[795,fy(790,.4)-10],rug2:[624,250,56],ground:false};
-  L={lantern:[193,fy(193,-1)+6,30,3],fire:[310,fy(310,-1)+8,190,3],logs:[590,fy(590,-.85),56,3],itree:[815,fy(815,-1)+6,170,3],deer1:[680,fy(680,-.55),115,4],
-     sofa:[215,fy(215,.4),200,5],deer2:[790,fy(790,.4),160,5],tableArea:[500,670,460,6],mist:[35,189]};
- }else{
-  const w=Math.max(iw*1.2,ih/1.44);H=Math.round(1000*ih/w);u=Math.min(1,H/1440);
-  room.style.width=w+'px';room.style.height=ih+'px';
-  yb=H-Math.round(390*u);fry=Math.round(300*u);const ry=Math.round(790*u);
-  P={H,yb,ry,fry,u,door:[235,fy(235,-1)+5*u],win:[650,yb-555*u],glow:[430,yb-fry-120*u],rug1:[480,fy(470,-.72)-6*u],rug2:[yb+.88*fry-60*u,330,80*u],ground:true};
-  L={lantern:[318,fy(318,-1)+6*u,36*u,3],fire:[435,fy(435,-1)+8*u,190*u,3],logs:[595,fy(595,-.93),70*u,3],itree:[735,fy(735,-1)+6*u,185*u,3],
-     sofa:[300,fy(300,-.35),230*u,4],deer1:[705,fy(705,-.3),140*u,4],deer2:[470,fy(470,-.72),165*u,4],tableArea:[500,yb+.88*fry,660,6],mist:[yb-ry-5,260*u]};
- }
- buildArch(P);
- for(const k of ['lantern','fire','logs','itree','deer1','deer2','sofa','tableArea']){const [cx,base,w,z]=L[k],e=$('#'+k).style;
-  e.left=(cx-w/2)/10+'%';e.width=w/10+'%';e.bottom=(P.H-base)/P.H*100+'%';e.zIndex=z}
- const m=$('#mist').style;m.top=L.mist[0]/P.H*100+'%';m.height=L.mist[1]/P.H*100+'%';
-}
-{let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(layoutRoom,150)})}
+function sq2quad(w,h,[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]){
+ const dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,det=dx1*dy2-dx2*dy1;
+ const g=(sx*dy2-dx2*sy)/det,k=(dx1*sy-sx*dy1)/det;
+ const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;
+ return `matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`}
+{let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(buildRoom,150)})}
 $('#istars').innerHTML=Array.from({length:60},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(2,60)}%;animation-delay:-${rnd(0,3)}s"></i>`).join('');
 {const au=$('#aurora').cloneNode(true);au.removeAttribute('id');au.className='aurora';$('#inside').prepend(au)}
 const head=`<g class="hd">
@@ -624,7 +645,7 @@ $('#deer2').innerHTML=`<ellipse cx="90" cy="108" rx="78" ry="6" fill="#000" opac
 <ellipse cx="58" cy="102" rx="20" ry="7" fill="#8a5530"/><ellipse cx="112" cy="102" rx="22" ry="7" fill="#8a5530"/><ellipse cx="132" cy="103" rx="6" ry="4" fill="#3b2a1e"/><ellipse cx="40" cy="103" rx="6" ry="4" fill="#3b2a1e"/>
 <g transform="translate(14 8)">${head}</g>`;
 $('#deer1').style.cssText=vars();$('#deer2').style.cssText=vars();
-layoutRoom();
+buildRoom();
 
 
 
@@ -691,7 +712,8 @@ async function enterIgloo(){
  const dr=$('#idoorP').getBoundingClientRect(),r=ipw.getBoundingClientRect();
  const dx=dr.left+dr.width/2-(r.left+r.width/2),dy=dr.bottom-r.bottom;
  ip.classList.add('walk');ipw.style.visibility='';
- await anim(ipw,[{transform:`translate(${dx}px,${dy}px) scale(.72)`,opacity:0},{transform:`translate(${dx*.93}px,${dy*.93}px) scale(.74)`,opacity:1,offset:.1},{transform:'none',opacity:1}],{duration:Math.max(2400,Math.hypot(dx,dy)*7),easing:'linear'});
+ const ds=Math.min(.9,dr.height*.8/r.height).toFixed(3),ds2=(+ds+.04).toFixed(3);
+ await anim(ipw,[{transform:`translate(${dx}px,${dy}px) scale(${ds})`,opacity:0},{transform:`translate(${dx*.92}px,${dy*.92}px) scale(${ds2})`,opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:Math.max(2600,Math.hypot(dx,dy)*7),easing:'ease-in-out'});
  ip.classList.remove('walk');
  await anim(ipw,[{transform:'none'},{transform:'translateY(-22%)',offset:.45},{transform:'translateY(5%)'}],{duration:650,easing:'ease-out'});
  await line(isay,'Eccoci!');
