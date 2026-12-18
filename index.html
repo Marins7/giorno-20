@@ -115,21 +115,24 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 #isnow{left:0;right:0;bottom:0;height:calc(var(--rb) + var(--W) * .14);background:linear-gradient(#eef5fd,#cfdeef)}
 #room{left:50%;bottom:var(--rb);width:var(--W);aspect-ratio:10/7;transform:translateX(-50%)}
 #room>*{position:absolute}
+.port #isnow{display:none}
+.port #room{bottom:0;aspect-ratio:auto}
+.port .cards{width:27%;top:11%}
 #arch{inset:0;width:100%;height:100%;overflow:visible}
 .ib{animation:blink 1.4s ease-in-out infinite}
 .flick{animation:flick 2.2s ease-in-out infinite alternate}
 @keyframes flick{to{opacity:.7}}
-#mist{left:50%;top:5%;height:27%;width:auto;transform:translateX(-50%);z-index:3;transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate}
+#mist{left:50%;width:auto;transform:translateX(-50%);z-index:3;transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate}
 @keyframes swing{from{transform:translateX(-50%) rotate(-3deg)}to{transform:translateX(-50%) rotate(3deg)}}
-#fire{left:20.5%;bottom:33%;width:19%;z-index:3}
+
 .flames path{transform-box:fill-box;transform-origin:50% 100%;animation:fl .45s ease-in-out infinite alternate}
 .flames path:nth-child(2){animation-delay:-.2s}.flames path:nth-child(3){animation-delay:-.33s}
 @keyframes fl{to{transform:scale(.9,1.14) skewX(4deg)}}
-#itree{left:73%;bottom:33.5%;width:14%;z-index:3}
-#deer1{left:61%;bottom:31%;width:13%;z-index:4}
-#deer2{left:5%;bottom:12.5%;width:18%;z-index:7}
-#sofa{left:74%;bottom:6%;width:24%;z-index:7}
-#tableArea{left:50%;bottom:3%;width:46%;transform:translateX(-50%);z-index:6}
+
+
+
+
+#tableArea{}
 #rug{position:absolute;left:-8%;right:-8%;bottom:-4%;height:42%;border-radius:50%;background:radial-gradient(ellipse,#fffdf8 0,#f1e8dc 55%,rgba(241,232,220,0) 72%)}
 .deer *{transform-box:view-box}
 .deer .ey2,.deer .ear,.deer .tail{transform-box:fill-box}
@@ -174,7 +177,8 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 
 @media(prefers-reduced-motion:reduce){#snow{display:none}.pg *,.bulbs i,.flames path,.flick,.ib,.deer *,#mist,.aurora,#stars i,#spark i,#door,#aurora{animation:none!important}}
 @media(max-width:600px){#moon{top:31%;right:7%;width:44px}}
-@media(max-height:620px){#head{top:56px}#head p{display:none}}
+@media(max-height:620px){#head{top:56px}}
+@media(max-height:540px){#scene{min-height:0}#head{top:44px}#hero{width:clamp(120px,34vmin,300px)}#layer{padding:8px}.in{padding:10px 16px}.in svg{width:30px;height:30px;margin-top:4px}h2{font-size:34px;margin:4px 0 0}#slot{margin-top:6px}}
 </style>
 </head>
 <body>
@@ -476,33 +480,66 @@ const gar=`<svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="${d}" 
 $('#garland').innerHTML=gar;
 
 const f1=v=>v.toFixed(1);
-const ex=y=>470*Math.sqrt(Math.max(0,1-((560-y)/520)**2));
-const q=y=>{const x=ex(y);return [500-x,y,500,y+(380-y)*.22,500+x,y]};
+function buildArch(P){
+const {H,yb,ry,fry,door:[dx,db],win:[wx,wy],glow,rug1,rug2,u}=P,rs=ry/520;
+const ex=y=>470*Math.sqrt(Math.max(0,1-((yb-y)/ry)**2));
+const eye=yb-.35*ry;
+const q=y=>{const x=ex(y);return [500-x,y,500,y+(eye-y)*.22,500+x,y]};
 const pt=(c,t)=>[(1-t)**2*c[0]+2*(1-t)*t*c[2]+t*t*c[4],(1-t)**2*c[1]+2*(1-t)*t*c[3]+t*t*c[5]];
-const RY=[520,468,412,352,292,234,178,126,82];
-let A=`<ellipse cx="500" cy="640" rx="540" ry="52" fill="#0b1f3a" opacity=".18"/>
-<path d="M0 560A500 548 0 0 1 1000 560Z" fill="url(#gShell)"/>`;
-for(let a=0;a<=180;a+=9){const r=a*Math.PI/180,c=Math.cos(r),sn=Math.sin(r);A+=`<path d="M${f1(500+470*c)} ${f1(560-520*sn)}L${f1(500+500*c)} ${f1(560-548*sn)}" stroke="#9cb4cf" stroke-width="2"/>`}
-A+=`<path d="M30 560A470 520 0 0 1 970 560Z" fill="url(#gIceIn)"/><g clip-path="url(#wallClip)">`;
+const RY=[.077,.177,.285,.4,.515,.627,.735,.835,.919].map(f=>Math.round(yb-f*ry));
+const dome=(rx,r,cl)=>`M${500-rx} ${yb}A${rx} ${r} 0 0 1 ${500+rx} ${yb}${cl?'Z':''}`;
+let A='';
+if(P.ground)A+=`<defs><linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef5fd"/><stop offset="1" stop-color="#cfdeef"/></linearGradient></defs><rect x="-400" y="${yb-20}" width="1800" height="${H-yb+40}" fill="url(#gGround)"/>`;
+A+=`<ellipse cx="500" cy="${f1(yb+fry*.71)}" rx="540" ry="${f1(52*fry/112)}" fill="#0b1f3a" opacity=".18"/>
+<path d="${dome(500,ry+28,1)}" fill="url(#gShell)"/>`;
+for(let a=0;a<=180;a+=9){const r=a*Math.PI/180,c=Math.cos(r),sn=Math.sin(r);A+=`<path d="M${f1(500+470*c)} ${f1(yb-ry*sn)}L${f1(500+500*c)} ${f1(yb-(ry+28)*sn)}" stroke="#9cb4cf" stroke-width="2"/>`}
+A+=`<path d="${dome(470,ry,1)}" fill="url(#gIceIn)"/><g clip-path="url(#wallClip)">`;
 RY.forEach((y,i)=>{const c=q(y);
  A+=`<path d="M${f1(c[0])} ${y}Q500 ${f1(c[3])} ${f1(c[4])} ${y}" fill="none" stroke="#6d88a6" stroke-opacity=".45" stroke-width="2.5"/><path d="M${f1(c[0])} ${y+3}Q500 ${f1(c[3]+3)} ${f1(c[4])} ${y+3}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>`;
  const yn=RY[i+1];if(!yn)return;const c2=q(yn),n=Math.max(3,Math.round(ex(y)/62));
  for(let k=0;k<n;k++){const t=(k+(i%2?.5:1))/n;if(t>=1)continue;const [x1,y1]=pt(c,t),[x2,y2]=pt(c2,t);A+=`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" stroke="#6d88a6" stroke-opacity=".38" stroke-width="2"/>`}
 });
-A+=`<ellipse class="flick" cx="300" cy="400" rx="300" ry="260" fill="url(#gGlowF)"/></g>
-<path d="M30 560A470 520 0 0 1 970 560" fill="none" stroke="#7d97b5" stroke-width="3" opacity=".6"/>
-<circle cx="160" cy="262" r="36" fill="url(#gNight)"/><circle cx="148" cy="250" r="1.8" fill="#fff"/><circle cx="172" cy="244" r="1.4" fill="#fff"/><circle cx="166" cy="276" r="1.2" fill="#cfe8ff"/><circle cx="150" cy="270" r="1" fill="#fff"/>
-<circle cx="160" cy="262" r="36" fill="none" stroke="#eef6ff" stroke-width="9"/><circle cx="160" cy="262" r="41" fill="none" stroke="#9cb4cf" stroke-width="1.5"/>
-<path d="M62 524V434A58 58 0 0 1 178 434V524Z" fill="#eef6ff"/><path d="M62 470H178M90 434V470M150 434V470M120 400V434" stroke="#9cb4cf" stroke-width="2"/>
-<path id="idoorP" d="M76 524V440A44 44 0 0 1 164 440V524Z" fill="url(#gTunnel)"/>
-<ellipse cx="500" cy="576" rx="494" ry="124" fill="url(#gRimF)"/>
-<path d="M60 604L120 620M200 654L230 672M380 690L390 698M620 698L610 690M800 672L770 654M940 604L880 620" stroke="#9cb4cf" stroke-width="2"/>
-<ellipse cx="500" cy="560" rx="470" ry="112" fill="url(#gFloor)"/>
-<ellipse cx="172" cy="602" rx="125" ry="32" fill="#b3202c"/><ellipse cx="172" cy="602" rx="112" ry="26" fill="none" stroke="#ffc94a" stroke-width="2" stroke-dasharray="7 6"/>
-<ellipse cx="500" cy="616" rx="250" ry="62" fill="url(#gFurR)"/>`;
-const GB=[];for(let a=14;a<=166;a+=7){const r=a*Math.PI/180;GB.push([500+438*Math.cos(r),560-484*Math.sin(r)+10*Math.sin(a/7*Math.PI)**2])}
+const R=36*u,s=v=>f1(v*u);
+A+=`<ellipse class="flick" cx="${glow[0]}" cy="${f1(glow[1])}" rx="${s(300)}" ry="${s(260)}" fill="url(#gGlowF)"/></g>
+<path d="${dome(470,ry)}" fill="none" stroke="#7d97b5" stroke-width="3" opacity=".6"/>
+<g transform="translate(${wx} ${f1(wy)}) scale(${f1(u*100)/100})"><circle r="36" fill="url(#gNight)"/><circle cx="-12" cy="-12" r="1.8" fill="#fff"/><circle cx="12" cy="-18" r="1.4" fill="#fff"/><circle cx="6" cy="14" r="1.2" fill="#cfe8ff"/><circle cx="-10" cy="8" r="1" fill="#fff"/>
+<circle r="36" fill="none" stroke="#eef6ff" stroke-width="9"/><circle r="41" fill="none" stroke="#9cb4cf" stroke-width="1.5"/></g>
+<g transform="translate(${dx} ${f1(db)}) scale(${f1(u*100)/100})"><path d="M-58 0V-90A58 58 0 0 1 58 -90V0Z" fill="#eef6ff"/><path d="M-58 -54H58M-30 -90V-54M30 -90V-54M0 -124V-90" stroke="#9cb4cf" stroke-width="2"/>
+<path id="idoorP" d="M-44 0V-84A44 44 0 0 1 44 -84V0Z" fill="url(#gTunnel)"/></g>
+<ellipse cx="500" cy="${yb+16}" rx="494" ry="${fry+12}" fill="url(#gRimF)"/>`;
+let J='';for(const a of [196,214,236,256,284,304,326,344]){const r=a*Math.PI/180,c=Math.cos(r),sn=-Math.sin(r);J+=`M${f1(500+472*c)} ${f1(yb+fry*sn)}L${f1(500+492*c)} ${f1(yb+16+(fry+12)*sn)}`}
+A+=`<path d="${J}" stroke="#9cb4cf" stroke-width="2"/>
+<ellipse cx="500" cy="${yb}" rx="470" ry="${fry}" fill="url(#gFloor)"/>
+<ellipse cx="${f1(rug1[0])}" cy="${f1(rug1[1])}" rx="${s(125)}" ry="${s(32)}" fill="#b3202c"/><ellipse cx="${f1(rug1[0])}" cy="${f1(rug1[1])}" rx="${s(112)}" ry="${s(26)}" fill="none" stroke="#ffc94a" stroke-width="2" stroke-dasharray="7 6"/>
+<ellipse cx="500" cy="${f1(rug2[0])}" rx="${f1(rug2[1])}" ry="${f1(rug2[2])}" fill="url(#gFurR)"/>`;
+const GB=[];for(let a=14;a<=166;a+=7){const r=a*Math.PI/180;GB.push([500+438*Math.cos(r),yb-ry*.93*Math.sin(r)+10*Math.sin(a/7*Math.PI)**2])}
 A+=`<path d="M${GB.map(([x,y])=>f1(x)+' '+f1(y-6)).join('L')}" fill="none" stroke="#3a4257" stroke-width="2"/>`+GB.map(([x,y],i)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="13" fill="${C[i%4]}" opacity=".25" class="ib" style="animation-delay:${(i%4)*.35}s"/><circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="${C[i%4]}" class="ib" style="animation-delay:${(i%4)*.35}s"/>`).join('');
-$('#arch').innerHTML=A;
+const arch=$('#arch');arch.setAttribute('viewBox',`0 0 1000 ${H}`);arch.innerHTML=A;
+$('#wallClip path').setAttribute('d',dome(470,ry,1));
+}
+let lastLay='';
+function layoutRoom(){
+ const iw=innerWidth,ih=innerHeight,port=iw/ih<.8,key=port?`p${iw}x${ih}`:'l';
+ if(key===lastLay)return;lastLay=key;
+ const ins=$('#inside'),room=$('#room');ins.classList.toggle('port',port);
+ let P,L;
+ if(!port){
+  room.style.width=room.style.height='';
+  P={H:700,yb:560,ry:520,fry:112,u:1,door:[120,524],win:[160,262],glow:[300,400],rug1:[172,602],rug2:[616,250,62],ground:false};
+  L={fire:[300,469,190,3],itree:[800,466,140,3],deer1:[675,483,130,4],deer2:[140,612,180,7],sofa:[860,658,240,7],tableArea:[500,679,460,6],mist:[35,189]};
+ }else{
+  const w=Math.max(iw*1.2,ih/1.44),H=Math.round(1000*ih/w),u=Math.min(1,H/1440);
+  room.style.width=w+'px';room.style.height=ih+'px';
+  const yb=H-Math.round(390*u),ry=Math.round(790*u),fry=Math.round(300*u),back=yb-fry+30*u;
+  P={H,yb,ry,fry,u,door:[250,back+4*u],win:[650,yb-555*u],glow:[420,back-150*u],rug1:[317,yb+20*u],rug2:[H-110*u,340,90*u],ground:true};
+  L={fire:[420,back,190*u,3],sofa:[612,back+2*u,215*u,3],itree:[765,back-4*u,112*u,3],deer1:[775,yb-25*u,135*u,4],deer2:[285,yb+10*u,200*u,7],tableArea:[500,H-45*u,660,6],mist:[yb-ry-5,260*u]};
+ }
+ buildArch(P);
+ for(const k of ['fire','itree','deer1','deer2','sofa','tableArea']){const [cx,base,w,z]=L[k],e=$('#'+k).style;
+  e.left=(cx-w/2)/10+'%';e.width=w/10+'%';e.bottom=(P.H-base)/P.H*100+'%';e.zIndex=z}
+ const m=$('#mist').style;m.top=L.mist[0]/P.H*100+'%';m.height=L.mist[1]/P.H*100+'%';
+}
+{let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(layoutRoom,150)})}
 $('#istars').innerHTML=Array.from({length:60},()=>`<i style="left:${rnd(0,100)}%;top:${rnd(2,60)}%;animation-delay:-${rnd(0,3)}s"></i>`).join('');
 {const au=$('#aurora').cloneNode(true);au.removeAttribute('id');au.className='aurora';$('#inside').prepend(au)}
 const head=`<g class="hd">
@@ -528,6 +565,7 @@ $('#deer2').innerHTML=`<ellipse cx="90" cy="108" rx="78" ry="6" fill="#000" opac
 <ellipse cx="58" cy="102" rx="20" ry="7" fill="#8a5530"/><ellipse cx="112" cy="102" rx="22" ry="7" fill="#8a5530"/><ellipse cx="132" cy="103" rx="6" ry="4" fill="#3b2a1e"/><ellipse cx="40" cy="103" rx="6" ry="4" fill="#3b2a1e"/>
 <g transform="translate(14 8)">${head}</g>`;
 $('#deer1').style.cssText=vars();$('#deer2').style.cssText=vars();
+layoutRoom();
 
 
 
