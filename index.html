@@ -1078,10 +1078,6 @@ async function notice(){
 // ---- 24: lo schiaccianoci si sveglia ----
 const nsay=document.createElement('div');nsay.className='nsay';nsay.hidden=true;nsay.setAttribute('role','status');document.body.append(nsay);
 const shake=(el,px=6,ms=500)=>el.animate([0,1,2,3,4,5,6].map(i=>({translate:i===6?'0 0':`${i%2?-px:px}px 0`})),{duration:R?1:ms});
-async function zapAt(el){const b=el.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height*.4;
- for(let n=0;n<18;n++){const z=document.createElement('span');z.className='zap';z.textContent='✦';z.style.zIndex=480;z.style.left=cx+'px';z.style.top=cy+'px';document.body.append(z);
-  const a=rnd(0,Math.PI*2),r=rnd(30,Math.max(60,b.width*.7));z.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(1.3)`,opacity:0}],{duration:R?1:1000,delay:n*45,easing:'ease-out',fill:'forwards'}).finished.then(()=>z.remove())}
- await wait(1100)}
 async function nutScene(){
  markOpened(24);
  const g=$('#nut'),bb=g.getBBox(),r0=g.getBoundingClientRect();
@@ -1092,12 +1088,13 @@ async function nutScene(){
  await line(isay,'Lo schiaccianoci?! Ehm... no no, è sempre stato così...');
  italk('');ip.getAnimations().forEach(a=>a.cancel());q.remove();
  // copia dello schiaccianoci che puo' muoversi
- const W=innerWidth,H=innerHeight,h=Math.min(H*.6,W*1.25),w=h*bb.width/bb.height;
- const L=Math.min(W*.78,W-w*.5-10)-w/2,T=H*.97-h;
- const wr=document.createElement('div');wr.className='nutw';Object.assign(wr.style,{left:L+'px',top:T+'px',width:w+'px',height:h+'px'});
+ // si ferma dall'altra parte del tavolo, di lato al pinguino (coordinate del mondo)
+ const W=innerWidth,NH=4.4*bb.height/200,NW=NH*bb.width/bb.height,tz=-.05,dzt=tz-CZ,tx=Math.min(.78,500*dzt/V.f-NW/2-.03);
+ const [FX,FY]=proj(tx,0,tz),h=V.f*NH/dzt*V.sc,w=h*bb.width/bb.height,L=FX*V.sc-w/2,T=FY*V.sc-h*(55-bb.y)/bb.height;
+ const wr=document.createElement('div');wr.className='nutw';Object.assign(wr.style,{position:'absolute',zIndex:145,left:L+'px',top:T+'px',width:w+'px',height:h+'px'});
  wr.innerHTML=`<svg viewBox="${bb.x} ${bb.y} ${bb.width} ${bb.height}" aria-label="Lo schiaccianoci si è svegliato" role="img"><g class="sleep">${g.innerHTML}</g></svg>`;
  const from=`translate(${(r0.left-L).toFixed(1)}px,${(r0.top-T).toFixed(1)}px) scale(${(r0.width/w).toFixed(4)})`;
- wr.style.transform=from;document.body.append(wr);g.style.visibility='hidden';$('#nutsh').style.visibility='hidden';
+ wr.style.transform=from;$('#room').append(wr);g.style.visibility='hidden';$('#nutsh').style.visibility='hidden';
  await wait(500);
  shake(wr.firstChild,3,700);await wait(800);
  wr.querySelector('.sleep').classList.remove('sleep');
@@ -1115,17 +1112,22 @@ async function nutScene(){
  await nl('Chi mi ha chiamato?');
  await nl('Oh! Sei tu, Asia! Finalmente qualcuno si è accorto di me!');
  await nl('Ascoltami bene: sono tenuto in ostaggio dentro un pacco...');
- await nl('...insieme a un pinguino! Ti prego, liberaci!');
+ await nl('...un pacco che ha come simbolo un pinguino! Ti prego, liberami!');
  nsay.hidden=true;
- // il pinguino stregone si arrabbia
+ // il pinguino stregone si arrabbia e ti accompagna fuori
  shake(ipw,8,500);
  await line(isay,'EHM! Basta così, chiacchierone!');
- italk('');ip.classList.add('ex');await zapAt(wr);ip.classList.remove('ex');
- wr.querySelector('svg>g').classList.add('sleep');shake(wr.firstChild,2,400);
- await line(isay,'Ecco, torna a dormire...');
  shake(ipw,8,500);
- await line(isay,'Asia, per oggi la visita è finita. Fuori dal mio igloo!');
+ await line(isay,'Asia, per oggi la visita è finita. Forza, ti accompagno fuori!');
  italk('');
+ await anim(ipw,[{transform:'none'},{transform:'translateY(-18%)',offset:.5},{transform:'none'}],{duration:500,easing:'ease-out'});
+ {const door=atAz(-29,{inset:.25}),deer=atAz(-21,{d:2.45}),back=[deer[0]+.45,0,deer[2]+.42];
+  const {T:TT,pts,len,kf}=pathKF([SEAT,[SEAT[0],0,SEAT[2]],back,door]);
+  const dur=R?1:Math.max(3000,TT*1300),dz=ipw.style.zIndex,i=pts.findIndex(p=>p[2]>deer[2]-.25);
+  ip.classList.add('walk');setTimeout(()=>ipw.style.zIndex=95,dur*len[Math.max(i,1)]/TT);
+  await anim(ipw,kf,{duration:dur,easing:'linear'});
+  await anim(ipw,[{opacity:1},{opacity:0}],{duration:400});
+  ip.classList.remove('walk');}
  // fuori dall'igloo
  fade.hidden=false;fade.style.zIndex=460;
  await anim(fade,[{opacity:0},{opacity:1}],{duration:900,easing:'ease-in'});
