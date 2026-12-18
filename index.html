@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Il pinguino di Natale</title>
-<meta name="claude:search" content="Una scena natalizia notturna al Polo con tanti pinguini. Un pinguino col cappello di Babbo Natale esce dall'igloo, viene verso di te e saluta Asietta e le consegna un biglietto: HAI VINTO UN BACINO, da riscattare nell'igloo. Dentro l'igloo, vista in prima persona seduti al tavolo con due tisane in tazze di pan di zenzero, il pinguino distribuisce quattro carte e si sceglie un animaletto (scimmia, koala, orsetto o mucca) da aprire oggi nel calendario dell'avvento.">
+<meta name="claude:search" content="Una scena natalizia notturna al Polo con tanti pinguini. Un pinguino col cappello di Babbo Natale esce dall'igloo, viene verso di te e saluta Asietta e le consegna un biglietto di ingresso nell'igloo magico. Dentro l'igloo, vista in prima persona seduti al tavolo con due tisane in tazze di pan di zenzero, il pinguino distribuisce quattro carte e si sceglie un animaletto (scimmia, koala, orsetto o mucca) da aprire oggi nel calendario dell'avvento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -97,9 +97,6 @@ h1{font:700 clamp(36px,6.5vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;m
 .in small{font-size:14px;color:#ffd6db;font-weight:700}
 .in svg{display:block;margin:10px auto 0;width:46px;height:46px}
 h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;margin:8px 0 4px}
-#ticket .rnote{margin:12px 0 2px;font-size:19px;font-weight:800;color:#fff}
-#go{background:none;border:0;color:#ffe3e6;font:inherit;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:5px;cursor:pointer;padding:8px 10px;animation:nudge 1.6s ease-in-out infinite}
-#go:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
 @keyframes nudge{50%{transform:translateY(-3px);opacity:.75}}
 .tap{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#8b93a7;letter-spacing:.02em;animation:tapb 1.4s ease-in-out infinite}
 @keyframes tapb{50%{opacity:.45}}
@@ -285,9 +282,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <div class="in">
    <small>Biglietto ufficiale del Polo Nord</small>
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="#ffc94a"/></svg>
-   <h2 id="win">HAI VINTO UN BACINO</h2>
-   <p class="rnote">Riscattalo nell'igloo</p>
-   <button id="go" type="button">clicca per andare nell'igloo</button>
+   <h2 id="win">Ingresso nell'igloo magico</h2>
   </div>
  </div>
 </div>
@@ -665,7 +660,7 @@ buildRoom();
 
 
 
-const hero=$('#hero'),hm=$('#hm'),hs=$('#hs'),card=$('#card'),say=$('#say'),layer=$('#layer'),tk=$('#ticket'),go=$('#go'),scene=$('#scene'),door=$('#door'),inside=$('#inside'),fade=$('#fade');
+const hero=$('#hero'),hm=$('#hm'),hs=$('#hs'),card=$('#card'),say=$('#say'),layer=$('#layer'),tk=$('#ticket'),scene=$('#scene'),door=$('#door'),inside=$('#inside'),fade=$('#fade');
 let busy=false,pos='translate(0px,0px) scale(1)';
 function waitTap(){return new Promise(res=>{
  const f=e=>{if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}
@@ -705,10 +700,11 @@ function openTicket(){
  const [cx,cy]=center(card.getBoundingClientRect()),[tx,ty]=center(tk.getBoundingClientRect());
  card.style.visibility='hidden';
  tk.animate([{transform:`translate(${cx-tx}px,${cy-ty}px) scale(.08) rotate(-14deg)`,opacity:.7},{transform:'none',opacity:1}],{duration:R?1:700,easing:'cubic-bezier(.2,1.3,.4,1)'});
- setTimeout(()=>go.focus({preventScroll:true}),700);
+ tk.tabIndex=-1;tk.focus({preventScroll:true});
+ let done=false,t;const close=()=>{if(done)return;done=true;clearTimeout(t);removeEventListener('pointerup',close);removeEventListener('keydown',close);takeBack()};
+ t=setTimeout(close,R?2000:2700);
+ setTimeout(()=>{if(!done){addEventListener('pointerup',close);addEventListener('keydown',close)}},400);
 }
-
-go.addEventListener('click',()=>{if(go.disabled)return;go.disabled=true;takeBack()});
 
 async function takeBack(){
  card.style.visibility='';
