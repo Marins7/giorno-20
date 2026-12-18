@@ -57,11 +57,11 @@ h1{font:700 clamp(36px,6.5vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;m
 .peng{position:absolute;width:calc(var(--s) * clamp(76px,12.5vmin,130px));transform:translateX(-50%);overflow:visible}
 .pg *{transform-box:view-box}
 .pg .bd{transform-origin:50px 114px;animation:breath 3.4s ease-in-out infinite var(--b)}
-.pg .ey{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite var(--b)}
+.pg .ey{transform-box:fill-box;transform-origin:center;animation:eyeblink 5s infinite var(--b)}
 .pg .wl{transform-origin:20px 55px;animation:idleL var(--w) ease-in-out infinite var(--b)}
 .pg .wr{transform-origin:80px 55px;animation:idleR var(--w) ease-in-out infinite var(--b)}
 @keyframes breath{50%{transform:scale(1.01,1.025)}}
-@keyframes blink{0%,93%,97%,100%{transform:none}95%{transform:scaleY(.1)}}
+@keyframes eyeblink{0%,93%,97%,100%{transform:none}95%{transform:scaleY(.1)}}
 @keyframes idleL{0%,84%,92%,100%{transform:none}88%,96%{transform:rotate(22deg)}}
 @keyframes idleR{0%,84%,92%,100%{transform:none}88%,96%{transform:rotate(-22deg)}}
 .pg.walk .bd{animation:rock .56s ease-in-out infinite}
@@ -122,7 +122,6 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 .port #room{bottom:0;aspect-ratio:auto}
 .port .cards{width:27%;top:11%}
 #arch{inset:0;width:100%;height:100%;overflow:visible}
-.ib{animation:blink 1.4s ease-in-out infinite}
 .flick{animation:flick 2.2s ease-in-out infinite alternate}
 @keyframes flick{to{opacity:.7}}
 #mist{left:50%;width:auto;transform:translateX(-50%);z-index:3;transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate}
@@ -178,7 +177,7 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
 #hearts i{position:absolute;bottom:30%;width:26px;height:26px;animation:up 2.4s ease-out forwards}
 @keyframes up{from{transform:translateY(0) scale(.4);opacity:1}to{transform:translate(var(--x),-55vh) scale(1.2);opacity:0}}
 
-@media(prefers-reduced-motion:reduce){#snow{display:none}.pg *,.bulbs i,.flames path,.flick,.ib,.deer *,#mist,.aurora,#stars i,#spark i,#door,#aurora{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.pg *,.bulbs i,.flames path,.flick,.deer *,#mist,.aurora,#stars i,#spark i,#door,#aurora{animation:none!important}}
 @media(max-width:600px){#moon{top:31%;right:7%;width:44px}}
 @media(max-height:620px){#head{top:56px}}
 @media(max-height:540px){#scene{min-height:0}#head{top:44px}#hero{width:clamp(120px,34vmin,300px)}#layer{padding:8px}.in{padding:10px 16px}.in svg{width:30px;height:30px;margin-top:4px}h2{font-size:34px;margin:4px 0 0}#ticket .rnote{margin-top:6px;font-size:17px}}
@@ -337,11 +336,44 @@ h2{font:700 clamp(36px,8vw,52px)/1.05 'Mountains of Christmas',Georgia,serif;mar
   <g id="sock"><path d="M0 0h18v28q0 6 6 8l9 3q6 3 3 9q-3 5-10 3l-19-6q-7-2-7-10z" fill="#d62839"/><rect x="-2" y="-2" width="22" height="9" rx="3" fill="#fff"/></g>
   <use href="#sock" x="96" y="70"/><use href="#sock" x="160" y="70"/><use href="#sock" x="36" y="70"/>
  </svg>
- <svg id="itree" viewBox="0 0 140 190" aria-hidden="true">
-  <use href="#tree" x="20" y="0" width="100" height="170"/>
-  <rect x="8" y="160" width="34" height="26" rx="2" fill="#d62839"/><path d="M25 160v26M8 172h34" stroke="#ffc94a" stroke-width="4"/>
-  <rect x="96" y="150" width="30" height="36" rx="2" fill="#1f7a4d"/><path d="M111 150v36M96 166h30" stroke="#fff" stroke-width="4"/>
-  <rect x="44" y="168" width="40" height="18" rx="2" fill="#4cc9f0"/><path d="M64 168v18" stroke="#d62839" stroke-width="4"/>
+ <svg id="itree" viewBox="0 0 200 250" role="img" aria-label="Albero di Natale con uno schiaccianoci">
+  <circle cx="100" cy="12" r="20" fill="#ffd76a" opacity=".3"/>
+  <rect x="92" y="200" width="16" height="26" fill="#5a3a26"/>
+  <path d="M100 80L18 214Q58 202 100 210Q142 202 182 214Z" fill="url(#gPine)"/>
+  <path d="M100 52L32 162Q66 152 100 158Q134 152 168 162Z" fill="url(#gPine)"/>
+  <path d="M100 26L46 114Q74 106 100 112Q126 106 154 114Z" fill="url(#gPine)"/>
+  <path d="M100 8L62 72Q82 66 100 70Q118 66 138 72Z" fill="url(#gPine)"/>
+  <path d="M18 214Q58 202 100 210Q142 202 182 214M32 162Q66 152 100 158Q134 152 168 162M46 114Q74 106 100 112Q126 106 154 114M62 72Q82 66 100 70Q118 66 138 72" fill="none" stroke="#f4f9ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 192Q100 164 166 184M50 140Q100 120 152 134M62 96Q100 80 138 92" fill="none" stroke="#ffc94a" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>
+  <g stroke="#fff" stroke-opacity=".5" stroke-width="1">
+   <circle cx="58" cy="196" r="6" fill="#d62839"/><circle cx="100" cy="194" r="6" fill="#4cc9f0"/><circle cx="144" cy="196" r="6" fill="#ffc94a"/>
+   <circle cx="78" cy="172" r="5" fill="#ffc94a"/><circle cx="124" cy="172" r="5" fill="#d62839"/>
+   <circle cx="66" cy="146" r="5" fill="#4cc9f0"/><circle cx="102" cy="140" r="5" fill="#d62839"/><circle cx="136" cy="148" r="5" fill="#e8eef7"/>
+   <circle cx="82" cy="102" r="4.5" fill="#d62839"/><circle cx="120" cy="104" r="4.5" fill="#ffc94a"/>
+   <circle cx="94" cy="62" r="4" fill="#4cc9f0"/><circle cx="110" cy="50" r="3.5" fill="#d62839"/>
+  </g>
+  <path d="M100 -4l4.4 9 10 1.3-7.3 6.9 1.8 9.8-8.9-4.8-8.9 4.8 1.8-9.8-7.3-6.9 10-1.3z" fill="#ffc94a" stroke="#e0a321" stroke-width="1"/>
+  <rect x="20" y="214" width="40" height="32" rx="2" fill="#d62839"/><path d="M40 214v32M20 228h40" stroke="#ffc94a" stroke-width="4"/>
+  <path d="M40 214q-10-10-14-2q6 4 14 2q10-10 14-2q-6 4-14 2" fill="none" stroke="#ffc94a" stroke-width="3"/>
+  <rect x="142" y="206" width="36" height="40" rx="2" fill="#1f7a4d"/><path d="M160 206v40M142 224h36" stroke="#fff" stroke-width="4"/>
+  <rect x="112" y="226" width="28" height="20" rx="2" fill="#4cc9f0"/><path d="M126 226v20" stroke="#d62839" stroke-width="4"/>
+  <ellipse cx="78" cy="248" rx="14" ry="2.5" fill="#000" opacity=".2"/>
+  <g transform="translate(66 192)">
+   <path d="M12 -6q4 2 3 7h-6q-1-5 3-7z" fill="#d62839"/>
+   <rect x="4" y="0" width="16" height="13" rx="2" fill="#16161d"/><rect x="4" y="9" width="16" height="2.5" fill="#ffc94a"/><circle cx="12" cy="5" r="1.8" fill="#ffc94a"/>
+   <rect x="5" y="12" width="14" height="11" rx="3" fill="#f3c9a0"/>
+   <circle cx="9.5" cy="16" r="1" fill="#16161d"/><circle cx="14.5" cy="16" r="1" fill="#16161d"/>
+   <circle cx="7.5" cy="18.5" r="1.3" fill="#ff8fa3" opacity=".7"/><circle cx="16.5" cy="18.5" r="1.3" fill="#ff8fa3" opacity=".7"/>
+   <path d="M7 19q5 -3 10 0q-2 2-5 1q-3 1-5-1z" fill="#fff"/><path d="M8 21q4 5 8 0v2q-4 3-8 0z" fill="#fff"/>
+   <rect x="0" y="23" width="4.5" height="12" rx="2" fill="#d62839"/><rect x="19.5" y="23" width="4.5" height="12" rx="2" fill="#d62839"/>
+   <circle cx="2.2" cy="36" r="2" fill="#f3c9a0"/><circle cx="21.8" cy="36" r="2" fill="#f3c9a0"/>
+   <rect x="3" y="22" width="18" height="17" rx="3" fill="#d62839"/>
+   <path d="M12 23v11" stroke="#ffc94a" stroke-width="1"/><circle cx="12" cy="26" r="1" fill="#ffc94a"/><circle cx="12" cy="30" r="1" fill="#ffc94a"/>
+   <rect x="3" y="33" width="18" height="3" fill="#16161d"/><rect x="10.5" y="33" width="3" height="3" fill="#ffc94a"/>
+   <rect x="5" y="36" width="6" height="13" fill="#1d3a8a"/><rect x="13" y="36" width="6" height="13" fill="#1d3a8a"/>
+   <path d="M6 37v11M18 37v11" stroke="#ffc94a" stroke-width="1"/>
+   <rect x="4" y="48" width="7.5" height="7" rx="1.5" fill="#16161d"/><rect x="12.5" y="48" width="7.5" height="7" rx="1.5" fill="#16161d"/>
+  </g>
  </svg>
  <svg id="deer1" class="deer" viewBox="0 0 170 150" role="img" aria-label="Una piccola renna"></svg>
  <svg id="deer2" class="deer" viewBox="0 0 180 115" role="img" aria-label="Una piccola renna sdraiata sul tappeto"></svg>
@@ -529,13 +561,13 @@ function layoutRoom(){
  if(!port){
   room.style.width=room.style.height='';
   P={H:700,yb:560,ry:520,fry:112,u:1,door:[120,524],win:[160,262],glow:[300,400],rug1:[172,602],rug2:[616,250,62],ground:false};
-  L={fire:[300,469,190,3],itree:[800,466,140,3],deer1:[675,483,130,4],deer2:[140,612,180,7],sofa:[860,658,240,7],tableArea:[500,679,460,6],mist:[35,189]};
+  L={fire:[300,469,190,3],itree:[805,470,175,3],deer1:[675,483,130,4],deer2:[140,612,180,7],sofa:[860,658,240,7],tableArea:[500,679,460,6],mist:[35,189]};
  }else{
   const w=Math.max(iw*1.2,ih/1.44),H=Math.round(1000*ih/w),u=Math.min(1,H/1440);
   room.style.width=w+'px';room.style.height=ih+'px';
   const yb=H-Math.round(390*u),ry=Math.round(790*u),fry=Math.round(300*u),back=yb-fry+30*u;
   P={H,yb,ry,fry,u,door:[250,back+4*u],win:[650,yb-555*u],glow:[420,back-150*u],rug1:[317,yb+20*u],rug2:[H-110*u,340,90*u],ground:true};
-  L={fire:[420,back,190*u,3],sofa:[612,back+2*u,215*u,3],itree:[765,back-4*u,112*u,3],deer1:[775,yb-25*u,135*u,4],deer2:[285,yb+10*u,200*u,7],tableArea:[500,H-45*u,660,6],mist:[yb-ry-5,260*u]};
+  L={fire:[420,back,190*u,3],sofa:[598,back+2*u,200*u,3],itree:[748,back-2*u,165*u,4],deer1:[775,yb-25*u,135*u,4],deer2:[285,yb+10*u,200*u,7],tableArea:[500,H-45*u,660,6],mist:[yb-ry-5,260*u]};
  }
  buildArch(P);
  for(const k of ['fire','itree','deer1','deer2','sofa','tableArea']){const [cx,base,w,z]=L[k],e=$('#'+k).style;
