@@ -595,6 +595,21 @@ function ring(y,stepDeg=1.5,sag=null){const r=domeR(y);let s='',on=false;
   if(!vis(x,z)){on=false;continue}
   const [X,Y]=proj(x,sag?y-sag(a):y,z);s+=(on?'L':'M')+f1(X)+' '+f1(Y);on=true}
  return s}
+// mette un disegno frontale su un piano verticale tangente alla parete della cupola (segue la curva dell'igloo)
+function wallFrame(az,inset){const a=az*DEG,t=wallT(a,RD)-inset,x=t*Math.sin(a),z=CZ+t*Math.cos(a),r=Math.hypot(x,z),n=[x/r,z/r];return {x,z,n,tg:[n[1],-n[0]]}}
+function quadOnWall(el,az,inset,w,pw,ph){
+ const {x,z,tg}=wallFrame(az,inset),h=w*ph/pw,sc=V.sc;
+ let L=[x-tg[0]*w/2,z-tg[1]*w/2],Rr=[x+tg[0]*w/2,z+tg[1]*w/2];
+ if(proj(L[0],0,L[1])[0]>proj(Rr[0],0,Rr[1])[0])[L,Rr]=[Rr,L];
+ const P=(p,y)=>{const [X,Y]=proj(p[0],y,p[1]);return [X*sc,Y*sc]};
+ const q=[P(L,h),P(Rr,h),P(Rr,0),P(L,0)];
+ const e=el.style;e.left='0';e.top='0';e.bottom='auto';e.width=pw+'px';e.height=ph+'px';e.transformOrigin='0 0';e.transform=sq2quad(pw,ph,q);
+ e.zIndex=200-Math.round(Math.hypot(x,z-CZ)*40)}
+function sq2quad(w,h,[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]){
+ const dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,det=dx1*dy2-dx2*dy1;
+ const g=(sx*dy2-dx2*sy)/det,k=(dx1*sy-sx*dy1)/det;
+ const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;
+ return `matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`}
 function buildRoom(){
  const iw=innerWidth,ih=innerHeight,key=iw+'x'+ih;
  if(key===buildRoom.k)return;buildRoom.k=key;
@@ -656,10 +671,10 @@ function buildRoom(){
  place('lantern',atAz(-21.5,{inset:.3}),.2);
  place('fire',atAz(-12.5,{inset:.3}),.95);
  place('deer2',atAz(-21,{d:2.45}),.8);
- place('logs',atAz(28,{inset:.3}),.45);
+ place('logs',atAz(46,{inset:.3}),.45);
  place('itree',atAz(19,{inset:.45}),1.0);
  place('deer1',atAz(-40,{d:2.2}),.7);
- place('sofa',atAz(38,{inset:.35}),1.1);
+ quadOnWall($('#sofa'),34,.4,1.1,280,150);
  const pd=place('ipw',atAz(0,{d:1.55,y:.2}),.85);
  {const [X,Y]=proj(0,2.08,.1),m=$('#mist').style;m.left=X/10+'%';m.top=Y/H*100+'%';m.height=f*.55/1.55/H*100+'%';m.zIndex=200-Math.round(1.55*40)+1}
  // tavolo vicino a chi guarda
@@ -800,8 +815,10 @@ const GPOS={20:[-.2,-.52],21:[.2,-.56],22:[-.05,-.78],23:[.21,-.87],24:[-.34,-.6
 var GIFTS={};
 function giftEl(d){if(GIFTS[d])return GIFTS[d];const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 100 110');el.setAttribute('class','tg');el.setAttribute('role','img');
  const i=ORDER[d-20];el.setAttribute('aria-label',`Il regalo del ${d} dicembre${i<0?'':', con '+AN[i][1]}${d<ST.t?', già aperto':''}`);el.innerHTML=giftSVG(i,d<ST.t);el.style.visibility='hidden';$('#room').append(el);GIFTS[d]=el;placeGifts();return el}
-function placeGifts(){for(const d in GIFTS){const [x,z]=GPOS[d],[X,Y,dd]=proj(x,.45,z),w=d==ST.t?.25:.21,wu=V.f*w/dd,e=GIFTS[d].style;
- e.left=(X-wu/2)/10+'%';e.width=wu/10+'%';e.bottom=(V.H-Y)/V.H*100+'%';e.zIndex=330-Math.round(dd*20)}}
+// regali gia aperti: per terra davanti al divano, lungo la parete
+function floorPos(d){const k=d-20,{x,z,n,tg}=wallFrame(34,.4),off=[[-.42,.42],[-.02,.5],[.36,.44],[-.22,.86],[.16,.9]][k];return [x+tg[0]*off[0]*(proj(x+tg[0],0,z+tg[1])[0]>proj(x,0,z)[0]?1:-1)-n[0]*off[1],z+tg[1]*off[0]*(proj(x+tg[0],0,z+tg[1])[0]>proj(x,0,z)[0]?1:-1)-n[1]*off[1]]}
+function placeGifts(){for(const d in GIFTS){const fl=+d<ST.t,[x,z]=fl?floorPos(+d):GPOS[d],[X,Y,dd]=proj(x,fl?0:.45,z),w=fl?.3:d==ST.t?.25:.21,wu=V.f*w/dd,e=GIFTS[d].style;
+ e.left=(X-wu/2)/10+'%';e.width=wu/10+'%';e.bottom=(V.H-Y)/V.H*100+'%';e.zIndex=fl?200-Math.round(dd*40):330-Math.round(dd*20)}}
 function tableGifts(){for(let d=20;d<=Math.min(24,ST.t);d++){if(d===ST.t&&!ST.done)continue;giftEl(d).style.visibility='visible'}}
 const dayStart=d=>{const n=now();return new Date(n.getFullYear(),11,d)};
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#ffd978"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#ffd978" stroke-width="2.4" fill="none"/></svg>';
